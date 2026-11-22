@@ -1,10 +1,903 @@
-getgenv()
-game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=88440")
+etgenv().Settings = {}
+local httpGet2 = game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
+local res3, res4 = string.gsub("-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023", "%s+$", "")
 print("Prepare to launch...")
+AdonisBypassed = false
 loadstring(game:HttpGet("https://raw.githubusercontent.com/SUUUUUS00000/MEGGD-Anti-kick/refs/heads/main/MEGGD%20Best%20Anti-kick.lua"))()
-local guiService4 = game:GetService("GuiService")
-local localizationService5 = game:GetService("LocalizationService")
-local players6 = game:GetService("Players")
-local runService7 = game:GetService("RunService")
-local workspace8 = game:GetService("Workspace")
-error("service 'VirtualInputManager' is not a valid member of DataModel")
+task.wait(1)
+local GuiService = game:GetService("GuiService")
+local LocalizationService = game:GetService("LocalizationService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local VirtualInputManager = game:GetService("VirtualInputManager")
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local UserInputService = game:GetService("UserInputService")
+local StarterGui = game:GetService("StarterGui")
+local Lighting = game:GetService("Lighting")
+local brightness18 = Lighting.Brightness
+local localPlayer19 = Players.LocalPlayer
+getgenv().ChainAttached = true
+local placeId22 = game.PlaceId
+print("----")
+print("Loading..")
+print("----")
+Sirius = loadstring(game:HttpGet("https://sirius.menu/gen2?cb=88568"))()
+local instFolder24 = Instance.new("Folder", Workspace)
+local res25 = string.format("chain-workspace", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
+instFolder24.Name = res25
+local instHighlight26 = Instance.new("Highlight", instFolder24)
+instHighlight26.Name = "ChainHighlight"
+instHighlight26.FillColor = Color3.fromRGB(255, 53, 53)
+instHighlight26.Adornee = nil
+instHighlight26.FillTransparency = 0.5
+instHighlight26.OutlineTransparency = 1
+instHighlight26.OutlineColor = Color3.fromRGB(255, 87, 75)
+local res29 = string.format("Version: %s", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
+local window1 = Sirius:CreateWindow({
+    subtitle = "Version: -- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023",
+    name = "CHAIN - by neko.",
+    configuration = {
+        ["autoLoad"] = true,
+        ["autoSave"] = true,
+        ["customFolder"] = "Chain",
+        ["fileName"] = "Config"
+    },
+    showIcon = 106867615613280,
+    icon = 139530294801780,
+    showName = "n-nyaa~~"
+})
+local res30 = Color3.fromRGB(251, 150, 255)
+local tag2 = window1:CreateTag({
+    color = res30,
+    icon = 106867615613280,
+    order = 0,
+    text = "^^ \xe2\x80\xa2 \xd1\x81at"
+})
+localPlayer19.CharacterAdded:Connect(function(character)
+    local players34 = game.Players
+    local players35 = game.Players
+    local localPlayer36 = Players.LocalPlayer
+    local players37 = game.Players
+    local localPlayer38 = Players.LocalPlayer
+    local character39 = localPlayer19.Character
+    getgenv().token1 = nil
+    getgenv().token2 = nil 
+end)
+task.spawn(function()
+    local mt42 = getrawmetatable(game)
+    local namecall43 = mt42.__namecall
+    mt42.__namecall = function(self, ...)
+        local res46, res47 = select(2, self, Instance_cb44arg2, Instance_cb44arg3)
+        local method48 = getnamecallmethod() 
+    end 
+end)
+local conn50 = localPlayer19.CharacterAdded:Connect(function(character)
+    local players52 = game.Players
+    local players53 = game.Players
+    local localPlayer54 = Players.LocalPlayer
+    local players55 = game.Players
+    local localPlayer56 = Players.LocalPlayer
+    local character57 = localPlayer19.Character
+    local child58 = localPlayer19:WaitForChild("PlayerGui")
+    local child59 = game.Players.LocalPlayer.PlayerGui:WaitForChild("Ingame", 3)
+    local child60 = game.Players.LocalPlayer.PlayerGui:FindFirstChild("Ingame")
+    local child61 = game.Players.LocalPlayer.PlayerGui.Ingame:FindFirstChild("MechanicsFrame")
+    local child62 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTE")
+    local child63 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTE")
+    game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTE:GetPropertyChangedSignal("Visible"):Connect(function()
+        local visible67 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTE.Visible 
+    end)
+    local child69 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEToma")
+    local child70 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEToma")
+    game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEToma:GetPropertyChangedSignal("Visible"):Connect(function()
+        local visible74 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEToma.Visible 
+    end)
+    local child76 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEXSaw")
+    local child77 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEXSaw")
+    game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEXSaw:GetPropertyChangedSignal("Visible"):Connect(function()
+        local visible81 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEXSaw.Visible 
+    end) 
+end)
+local character83 = localPlayer19.Character
+task.spawn(function(...)
+    local child84 = localPlayer19:WaitForChild("PlayerGui")
+    local child85 = child84:WaitForChild("Ingame", 3)
+    local child86 = child84:FindFirstChild("Ingame")
+    local child87 = child86:FindFirstChild("MechanicsFrame")
+    local items1 = { "QTE", "QTEToma", "QTEXSaw" }
+    for _, item1 in ipairs(items1) do
+        local child = child87:FindFirstChild(item1)
+        local child_1 = child87:FindFirstChild(item1)
+        local getPropertyChangedSignal = child_1:GetPropertyChangedSignal("Visible")
+        local cb = function()
+            local visible93 = child_1.Visible
+            local visible94 = child_1.Visible 
+        end
+        getPropertyChangedSignal:Connect(cb) 
+    end 
+end)
+DoneDodge = false
+task.spawn(function(...)
+    task.wait(1)
+    local workspace341 = game.Workspace
+    local child342 = workspace341:FindFirstChild("Misc")
+    local v343 = Workspace.Misc == Workspace.Misc
+    local child344 = child342:FindFirstChild("AI")
+    local child345 = child344:FindFirstChild("CHAIN") 
+end)
+local co222 = task.spawn(function(...) task.wait(0.8) end)
+AutoScrapCollect = false
+ProximityMaxActivationDistance = 4.5
+ProximityRequiresLineOfSight = false
+ProximityPromptExclusivity = Enum.ProximityPromptExclusivity.OneGlobally
+local misc109 = Workspace.Misc
+local Zones110 = Workspace.Misc.Zones
+local LootingItems111 = Zones110.LootingItems
+local Scrap112 = LootingItems111.Scrap
+local DescendantAdded113 = Scrap112.DescendantAdded
+local Connect114 = DescendantAdded113.Connect
+local v127 = Connect114(DescendantAdded113, function(child)
+    if child:IsA("ProximityPrompt") then
+        child.Triggered:Connect(function(prompt, player)
+            local players124 = game.Players
+            local players125 = game.Players
+            local localPlayer126 = Players.LocalPlayer 
+        end)
+    end 
+end)
+local DescendantRemoving128 = Scrap112.DescendantRemoving
+local Connect129 = DescendantRemoving128.Connect
+local v135 = Connect129(DescendantRemoving128, function(child) local isA132 = child:IsA("ProximityPrompt") end)
+local conn137 = RunService.Heartbeat:Connect(function(dt) end)
+CrucifixAbuse = false
+CrucifixAbuseDelay = 0.1
+task.spawn(function()
+    local character139 = localPlayer19.Character
+    local character140 = localPlayer19.Character
+    local child141 = character140:FindFirstChild("CharacterHandler")
+    local character142 = localPlayer19.Character
+    local child143 = character142:FindFirstChild("CharacterHandler")
+    local child144 = child143:FindFirstChild("Contents")
+    local character145 = localPlayer19.Character
+    local child146 = character145:FindFirstChild("CharacterHandler")
+    local child147 = child146:FindFirstChild("Contents")
+    local child148 = child147:FindFirstChild("Remotes")
+    local child149 = child148:FindFirstChild("Equipped")
+    local child150 = child148:FindFirstChild("Interact")
+    local genv151 = getgenv()
+    task.wait(0.5) 
+end)
+local tab3 = window1:CreateTab({ icon = 93364949241311, name = "Home" })
+local tab4 = window1:CreateTab({ icon = 123177446476980, name = "Update log" })
+local tab5 = window1:CreateTab({ icon = 121256482765090, name = "Server" })
+local tab6 = window1:CreateTab({ icon = 139039663570320, name = "Misc" })
+local tab7 = window1:CreateTab({ icon = 140606915264340, name = "Character" })
+local tab8 = window1:CreateTab({ icon = 80285251577916, name = "Teleport" })
+local tab9 = window1:CreateTab({ icon = 81473231601050, name = "Render" })
+local tab10 = window1:CreateTab({ icon = 137395749799840, name = "Settings" })
+local res152 = string.format("%dm%.2fs", 0, 0)
+print("----")
+print("Loaded! Time passed: 0m0.00s")
+local res153 = string.format("Script version: %s", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
+print(res153)
+print("----")
+local res154 = string.format("Loading took: %s\nVersion: %s", "0m0.00s", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
+window1:Notify({
+    content = "Loading took: 0m0.00s\nVersion: -- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023",
+    duration = 5,
+    title = "Script Loaded!"
+})
+local console11 = tab10:CreateConsole({
+    follow = true,
+    height = 130,
+    maxLines = 500,
+    name = "Console"
+})
+tab10:CreateButton({
+    name = "Clear console",
+    callback = function() local clear13 = console11:Clear() end
+})
+local append15 = console11:Append("script loaded! 0m0.00s")
+task.spawn(function(...)
+    local res156 = math.round(87.5)
+    local res157 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getproto"))
+    local append16 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getproto'")
+    print(res157)
+    local res158 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("filtergc"))
+    local append17 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'filtergc'")
+    print(res158)
+    local res159 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("firesignal"))
+    local append18 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'firesignal'")
+    print(res159)
+    local res160 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("makefolder"))
+    local append19 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'makefolder'")
+    print(res160)
+    local res161 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscriptclosure"))
+    local append20 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscriptclosure'")
+    print(res161)
+    local res162 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("clonefunction"))
+    local append21 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'clonefunction'")
+    print(res162)
+    local res163 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setrawmetatable"))
+    local append22 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setrawmetatable'")
+    print(res163)
+    local res164 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("checkcaller"))
+    local append23 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'checkcaller'")
+    print(res164)
+    local res165 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isscriptable"))
+    local append24 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isscriptable'")
+    print(res165)
+    local res166 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("hookmetamethod"))
+    local append25 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'hookmetamethod'")
+    print(res166)
+    local res167 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("getscriptfromthread"))
+    local append26 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'getscriptfromthread'")
+    print(res167)
+    local res168 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("lz4decompress"))
+    local append27 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'lz4decompress'")
+    print(res168)
+    local res169 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrawmetatable"))
+    local append28 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrawmetatable'")
+    print(res169)
+    local res170 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setrenderproperty"))
+    local append29 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setrenderproperty'")
+    print(res170)
+    local res171 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getinstances"))
+    local append30 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getinstances'")
+    print(res171)
+    local res172 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getstack"))
+    local append31 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getstack'")
+    print(res172)
+    local res173 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("firetouchinterest"))
+    local append32 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'firetouchinterest'")
+    print(res173)
+    local res174 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrenv"))
+    local append33 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrenv'")
+    print(res174)
+    local res175 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("compareinstances"))
+    local append34 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'compareinstances'")
+    print(res175)
+    local res176 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("newcclosure"))
+    local append35 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'newcclosure'")
+    print(res176)
+    local res177 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("delfile"))
+    local append36 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'delfile'")
+    print(res177)
+    local res178 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("request"))
+    local append37 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'request'")
+    print(res178)
+    local res179 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrenderproperty"))
+    local append38 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrenderproperty'")
+    print(res179)
+    local res180 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("readfile"))
+    local append39 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'readfile'")
+    print(res180)
+    local res181 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("gethui"))
+    local append40 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'gethui'")
+    print(res181)
+    local res182 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getupvalues"))
+    local append41 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getupvalues'")
+    print(res182)
+    local res183 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("cloneref"))
+    local append42 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'cloneref'")
+    print(res183)
+    local res184 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.setstack"))
+    local append43 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.setstack'")
+    print(res184)
+    local res185 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setscriptable"))
+    local append44 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setscriptable'")
+    print(res185)
+    local res186 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("cleardrawcache"))
+    local append45 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'cleardrawcache'")
+    print(res186)
+    local res187 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("loadstring"))
+    local append46 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'loadstring'")
+    print(res187)
+    local res188 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getconstants"))
+    local append47 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getconstants'")
+    print(res188)
+    local res189 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isexecutorclosure"))
+    local append48 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isexecutorclosure'")
+    print(res189)
+    local res190 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getnamecallmethod"))
+    local append49 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getnamecallmethod'")
+    print(res190)
+    local res191 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("hookfunction"))
+    local append50 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'hookfunction'")
+    print(res191)
+    local res192 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("delfolder"))
+    local append51 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'delfolder'")
+    print(res192)
+    local res193 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("listfiles"))
+    local append52 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'listfiles'")
+    print(res193)
+    local res194 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getupvalue"))
+    local append53 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getupvalue'")
+    print(res194)
+    local res195 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscripthash"))
+    local append54 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscripthash'")
+    print(res195)
+    local res196 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrunningscripts"))
+    local append55 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrunningscripts'")
+    print(res196)
+    local res197 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.setconstant"))
+    local append56 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.setconstant'")
+    print(res197)
+    local res198 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("fireproximityprompt"))
+    local append57 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'fireproximityprompt'")
+    print(res198)
+    local res199 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("base64decode"))
+    local append58 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'base64decode'")
+    print(res199)
+    local res200 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("replicatesignal"))
+    local append59 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'replicatesignal'")
+    print(res200)
+    local res201 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isfolder"))
+    local append60 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isfolder'")
+    print(res201)
+    local res202 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getconnections"))
+    local append61 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getconnections'")
+    print(res202)
+    local res203 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getsenv"))
+    local append62 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getsenv'")
+    print(res203)
+    local res204 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isrenderobj"))
+    local append63 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isrenderobj'")
+    print(res204)
+    local res205 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("lz4compress"))
+    local append64 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'lz4compress'")
+    print(res205)
+    local res206 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscripts"))
+    local append65 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscripts'")
+    print(res206)
+    local res207 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("appendfile"))
+    local append66 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'appendfile'")
+    print(res207)
+    local res208 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscriptbytecode"))
+    local append67 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscriptbytecode'")
+    print(res208)
+    local res209 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getloadedmodules"))
+    local append68 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getloadedmodules'")
+    print(res209)
+    local res210 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("getcallingscript"))
+    local append69 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'getcallingscript'")
+    print(res210)
+    local res211 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getnilinstances"))
+    local append70 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getnilinstances'")
+    print(res211)
+    local res212 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getgc"))
+    local append71 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getgc'")
+    print(res212)
+    local res213 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setthreadidentity"))
+    local append72 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setthreadidentity'")
+    print(res213)
+    local res214 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("iscclosure"))
+    local append73 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'iscclosure'")
+    print(res214)
+    local res215 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("restorefunction"))
+    local append74 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'restorefunction'")
+    print(res215)
+    local items3 = {
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'islclosure'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getconstant'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getthreadidentity'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getprotos'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getgenv'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'gethiddenproperty'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getcustomasset'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'fireclickdetector'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'identifyexecutor'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setreadonly'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isreadonly'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa5 - 'getfunctionhash'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.setupvalue'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isfile'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa5 - 'base64encode'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getcallbackvalue'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'sethiddenproperty'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'writefile'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getreg'",
+        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'loadfile'",
+        "[Check sUNC]: sUNC:88%",
+        "[Check sUNC]: desired sUNC:90%"
+    }
+    for _, item3 in ipairs(items3) do
+        local append = console11:Append(item3)
+        print(item3) 
+    end
+    local append97 = console11:Append("[Check sUNC]:Some functions are not supported by your executor!\nThe code might break!")
+    warn("Some functions are not supported by your executor!\nThe code might break!")
+    local popup98 = window1:Popup({
+        boxes = {
+            [1] = { ["title"] = "sUNC: 88%" },
+            [2] = { ["title"] = "desired sUNC: 90%" }
+        },
+        dismissable = false,
+        icon = 77719836282351,
+        options = {
+            [1] = {
+                ["style"] = "primary",
+                ["text"] = "Unload",
+                ["callback"] = function(state)
+                    local genv217 = getgenv()
+                    task.spawn(function() conn91:Disconnect() end)
+                    task.spawn(function() v127:Disconnect() end)
+                    task.spawn(function() conn98:Disconnect() end)
+                    task.spawn(function() conn137:Disconnect() end)
+                    task.spawn(function() v135:Disconnect() end)
+                    task.spawn(function() conn105:Disconnect() end)
+                    task.spawn(function() conn50:Disconnect() end)
+                    task.spawn(function(...) task.cancel(co222) end)
+                    window1:Notify({
+                        content = "Saving data and cleaning cache.",
+                        duration = 2.5,
+                        title = "Destroying ui...."
+                    })
+                    task.wait(0.3)
+                    instFolder24:Destroy()
+                    local save99 = window1:Save()
+                    window1:Hide()
+                    task.wait(0.1)
+                    local unload100 = window1:Unload()
+                    local items2 = {
+                        "---[WARN]----------",
+                        "[WINDOW DESTROYED]",
+                        "-------------------"
+                    }
+                    for _, item2 in ipairs(items2) do
+                        warn(item2) 
+                    end
+                    local genv224 = getgenv() 
+                end
+            },
+            [2] = { ["style"] = "danger", ["text"] = "Continue" }
+        },
+        subtitle = "Some functions are not supported by your executor!\nThe code might break!",
+        title = "NOT SUPPORTED!!!"
+    }) 
+end)
+FunNotifyEnabled = true
+tab10:CreateToggle({
+    description = "Shows/Hide QTEs and similar notifications.",
+    name = "Fun notifications.",
+    value = true,
+    callback = function(state) end
+})
+DebugModileQTE = true
+tab10:CreateToggle({
+    description = "Shows/Hide click target.",
+    name = "Mobile QTE debug.",
+    value = true,
+    callback = function(state) end
+})
+tab10:CreateDropdown({
+    flag = "Theme",
+    icon = 106166628518530,
+    multiSelect = false,
+    name = "Theme:",
+    options = {
+        [1] = "default",
+        [2] = "cobalt",
+        [3] = "ember",
+        [4] = "amethyst",
+        [5] = "frost",
+        [6] = "rose"
+    },
+    value = { [1] = "default" },
+    callback = function(option) end
+})
+local execname228, execver229 = identifyexecutor()
+local text104 = tab10:CreateText({
+    icon = 106149054261823,
+    name = "Executor",
+    text = "Seliware | 1.0"
+})
+local text105 = tab5:CreateText({
+    icon = 106149054261823,
+    name = "Server info",
+    text = "loading..."
+})
+task.spawn(function(...) end)
+tab5:CreateButton({
+    description = "After clicking \"Continue,\" you will be teleported to the same server.",
+    icon = 138795084797993,
+    name = "Rejoin",
+    callback = function() end
+})
+getgenv().LastJobId = nil
+tab5:CreateButton({
+    description = "After clicking \"Continue,\" you will be teleported to another server.",
+    icon = 138795084797993,
+    name = "Server hop",
+    callback = function() end
+})
+local placeId233 = game.PlaceId
+local jobId234 = game.JobId
+local getChildren236 = Players:GetChildren()
+tab5:CreateInput({
+    icon = 137395749799840,
+    name = "Current JobId",
+    numeric = false,
+    placeholder = "JobId",
+    value = "some-job-id",
+    callback = function(text) end
+})
+tab5:CreateButton({
+    description = "After clicking \"Continue,\" you will be teleported to current server.",
+    icon = 138795084797993,
+    name = "Telepot to current.",
+    callback = function() end
+})
+tab5:CreateButton({
+    description = "Copies your server's JobId to the clipboard..",
+    icon = 138795084797993,
+    name = "Copy server JobId.",
+    callback = function()
+        local placeId240 = game.PlaceId
+        local jobId241 = game.JobId
+        local getChildren243 = Players:GetChildren()
+        setclipboard("some-job-id")
+        local placeId244 = game.PlaceId
+        local jobId245 = game.JobId
+        local getChildren247 = Players:GetChildren() 
+    end
+})
+tab3:CreateButton({
+    description = "Unload a rayfield window.",
+    icon = 98399232844580,
+    name = "Destroy window.",
+    callback = function() end
+})
+local text112 = tab3:CreateText({
+    icon = 137395749799840,
+    name = "TOKENS STATUS",
+    text = "no info."
+})
+task.spawn(function(...) end)
+tab7:CreateButton({
+    icon = 98399232844580,
+    name = "Reset character",
+    callback = function()
+        local character250 = localPlayer19.Character
+        local character251 = localPlayer19.Character
+        local child252 = character145:FindFirstChild("Humanoid")
+        local character253 = localPlayer19.Character
+        game.Players.LocalPlayer.Character.Humanoid.Health = 0
+        local breakJointsOnDeath254 = game.Players.LocalPlayer.Character.Humanoid.BreakJointsOnDeath
+        local getDescendants255 = character145:GetDescendants() 
+    end
+})
+tab7:CreateSection({ icon = 93364949241311, name = "Combat" })
+local items5 = {
+    "Infinity stamina",
+    "Infinity combat stamina",
+    "Infinity clash strength",
+    "Infinity WinchesterBar"
+}
+for _, item5 in ipairs(items5) do
+    local cb_1 = function(state) if state then task.spawn(function(...) end) end end
+    tab7:CreateToggle({
+        icon = 80677206010115,
+        name = item5,
+        value = false,
+        callback = cb_1
+    }) 
+end
+tab7:CreateToggle({
+    icon = 80677206010115,
+    name = "Infinity XSaw",
+    value = false,
+    callback = function(state) end
+})
+tab7:CreateSection({ icon = 93364949241311, name = "I LOVE THAT :3" })
+QTEMINTIME = 100
+QTEMAXTIME = 200
+tab7:CreateSlider({
+    Name = "QTE max time.",
+    CurrentValue = 200,
+    Range = { [1] = 50, [2] = 400 },
+    Increment = 10,
+    Suffix = "ms",
+    Callback = function(value) end
+})
+tab7:CreateSlider({
+    Name = "QTE min time.",
+    CurrentValue = 50,
+    Range = { [1] = 50, [2] = 400 },
+    Increment = 10,
+    Suffix = "ms",
+    Callback = function(value) end
+})
+tab7:CreateSlider({
+    Name = "QTE Press speed.",
+    Range = { [1] = 10, [2] = 200 },
+    Increment = 5,
+    Suffix = "ms",
+    Callback = function(value) PRESSSPEED = 0.05 end
+})
+tab7:CreateToggle({
+    description = "Executes QTEs for you like a pro.",
+    icon = 137206434449622,
+    name = "Auto QTE",
+    value = false,
+    callback = function(state) end
+})
+tab7:CreateSlider({
+    description = "The distance from the CHAIN \xe2\x80\x8b\xe2\x80\x8bat which the dodge triggers.",
+    increment = 1,
+    name = "Dodge distance.",
+    range = { [1] = 5, [2] = 25 },
+    suffix = "studs",
+    value = 15,
+    callback = function(value) end
+})
+tab7:CreateToggle({
+    description = "It dodges for you automatically.",
+    icon = 137206434449622,
+    name = "Auto dodge",
+    value = false,
+    callback = function(state) end
+})
+tab9:CreateSection({ icon = 93364949241311, name = "Visual" })
+local res267 = Color3.fromRGB(255, 96, 96)
+tab9:CreateColorPicker({
+    alpha = 0.5,
+    color = res267,
+    icon = 106166628518530,
+    name = "Highlight settings.",
+    callback = function(color)
+        instHighlight26.FillColor = Color3.fromRGB(255, 0, 0)
+        local v269 = 1 - Instance_cb268arg2 
+    end
+})
+tab9:CreateToggle({
+    flag = "HighlightChain",
+    name = "Highlight Chain",
+    value = false,
+    callback = function(state) end
+})
+task.spawn(function() instHighlight26.Adornee = nil end)
+tab9:CreateToggle({
+    flag = "scrapesp",
+    name = "ESP Scrap",
+    value = false,
+    callback = function(state) end
+})
+task.spawn(function(...) end)
+tab9:CreateSection({ icon = 106166628518530, name = "Ambient" })
+tab9:CreateSlider({
+    increment = 0.5,
+    name = "Fullbtight brightness.",
+    range = { [1] = 0, [2] = 10 },
+    suffix = "",
+    value = 5,
+    callback = function(value) end
+})
+tab9:CreateToggle({
+    name = "Fullbright",
+    value = false,
+    callback = function(state)
+        if state then
+            task.spawn(function(...) end)
+        else
+            Lighting.Brightness = Lighting.Brightness
+            local v274 = Lighting.Brightness == Lighting.Brightness
+        end 
+    end
+})
+task.spawn(function(...)
+    Lighting.Brightness = Lighting.Brightness
+    local v276 = Lighting.Brightness == Lighting.Brightness 
+end)
+local child277 = Lighting:FindFirstChild("Misc")
+tab9:CreateToggle({
+    name = "No fog.",
+    value = false,
+    callback = function(state)
+        if state then
+            child277.Parent = localPlayer19
+        else
+            child277.Parent = Lighting
+        end 
+    end
+})
+task.spawn(function(...) child277.Parent = Lighting end)
+tab8:CreateToggle({
+    icon = 140606915264340,
+    name = "Use tween",
+    value = false,
+    callback = function(state) end
+})
+tab8:CreateSlider({
+    description = "How fast you moves.",
+    increment = 50,
+    name = "Tween speed (stud per sec)",
+    range = { [1] = 100, [2] = 1500 },
+    suffix = "stud/s",
+    value = 500,
+    callback = function(value) end
+})
+local res281 = CFrame.new(77.62, -99, 536.17)
+local res282 = CFrame.new(513.85, -112.26, -94.54)
+local res283 = CFrame.new(-125.73, -107.41, 249.64)
+local res284 = CFrame.new(177.28, -110.25, -42.87)
+local res285 = CFrame.new(317.29, -114.5, -262.73)
+local res286 = CFrame.new(-15.19, -107.64, -234.81)
+local res287 = CFrame.new(-299.93, -107.19, -221.5)
+local res288 = CFrame.new(284.51, -111.53, 163.85)
+local res289 = CFrame.new(163.1, -106.31, 221.98)
+local res290 = CFrame.new(-319.33, -106.69, 267.82)
+local res291 = CFrame.new(503.16, -112.87, 27.69)
+local res292 = CFrame.new(43.71, -99.02, 355.48)
+local res293 = CFrame.new(-372.47, -113.93, 37.94)
+tab8:CreateButton({
+    icon = 80285251577916,
+    name = "Safe zone",
+    callback = function()
+        local character295 = localPlayer19.Character
+        local child296 = character145:FindFirstChild("HumanoidRootPart")
+        local position297 = game.Players.LocalPlayer.Character.HumanoidRootPart.Position 
+    end
+})
+local items6 = {
+    "Alt Safe zone",
+    "Shop",
+    "Workshop",
+    "Warehouse",
+    "Ritual",
+    "Generators",
+    "Informant",
+    "Small cabin",
+    "Storage shed",
+    "Maintenance tunnel",
+    "Gates",
+    "Radio station"
+}
+for _, item6 in ipairs(items6) do
+    local cb_2 = function() end
+    tab8:CreateButton({ icon = 80285251577916, name = item6, callback = cb_2 }) 
+end
+local genv311 = getgenv()
+local res312 = os.time()
+getgenv().SessionFirstTime = 1795342058
+local stat150 = tab3:CreateStat({
+    changeMode = "absolute",
+    description = "Minutes elapsed since first execution.",
+    icon = 106149054261823,
+    name = "Session Time. ^^",
+    suffix = " min",
+    value = 0
+})
+task.spawn(function(...) end)
+local text151 = tab3:CreateText({
+    icon = 106149054261823,
+    name = "Player stats ",
+    text = "loading..."
+})
+task.spawn(function(...) end)
+tab6:CreateSection({ icon = 76456649349401, name = "Blueprints" })
+local dropdown153 = tab6:CreateDropdown({
+    icon = 76456649349401,
+    multiSelect = true,
+    name = "Blueprints",
+    options = {},
+    value = {},
+    callback = function(option) end
+})
+task.spawn(function(...)
+    local child314 = localPlayer19:FindFirstChild("PlayerStats")
+    local child315 = child314:FindFirstChild("Blueprints")
+    local getAttributes316 = child315:GetAttributes()
+    dropdown153:Refresh({}) 
+end)
+tab6:CreateButton({
+    icon = 140606915264340,
+    name = "Unlock current blueprints.",
+    callback = function() end
+})
+tab6:CreateSection({ icon = 76456649349401, name = "Gui opener" })
+local gameStuff318 = ReplicatedStorage.GameStuff
+local Remotes319 = ReplicatedStorage.GameStuff.Remotes
+local Network320 = Remotes319.Network
+task.spawn(function(...)
+    local items4 = { "Open Shop", "Open Workbench", "Open Deconstructor" }
+    for _, item4 in ipairs(items4) do
+        local cb = function()
+            local OnClientEvent322 = Network320.OnClientEvent
+            warn("[FireEvent]: attempt to call a nil value") 
+        end
+        tab6:CreateButton({ icon = 139039663570320, name = item4, callback = cb }) 
+    end 
+end)
+tab6:CreateSection({ icon = 137206434449622, name = "Scrap collection" })
+tab6:CreateDropdown({
+    multiSelect = false,
+    name = "Exclusivity ",
+    options = {
+        [1] = "AlwaysShow",
+        [2] = "OneGlobally",
+        [3] = "OnePerButton"
+    },
+    placeholder = "nothing",
+    value = "OneGlobally",
+    callback = function(option) end
+})
+tab6:CreateSlider({
+    icon = 137395749799840,
+    increment = 0.5,
+    name = "Collect distance",
+    range = { [1] = 4.5, [2] = 7 },
+    suffix = "studs",
+    value = 4.5,
+    callback = function(value) end
+})
+tab6:CreateToggle({
+    icon = 137206434449622,
+    name = "Auto collect near scrap",
+    value = false,
+    callback = function(state) end
+})
+tab6:CreateSection({
+    icon = 80677206010115,
+    name = "Crucifix abuse (PATCHED!!!)"
+})
+local slider164 = tab6:CreateSlider({
+    icon = 137395749799840,
+    increment = 0.1,
+    name = "Abuse delay",
+    range = { [1] = 0.1, [2] = 5 },
+    suffix = "sec",
+    value = 0.5,
+    callback = function(value) end
+})
+local lock165 = slider164:Lock("Patched")
+local toggle166 = tab6:CreateToggle({
+    icon = 80677206010115,
+    name = "Crucifix abuse",
+    value = false,
+    callback = function(state) end
+})
+local lock167 = toggle166:Lock("Patched")
+tab6:CreateSection({ icon = 80677206010115, name = "Give item" })
+local dropdown169 = tab6:CreateDropdown({
+    icon = 137395749799840,
+    multiSelect = false,
+    name = "Items",
+    options = {},
+    placeholder = "None",
+    callback = function(option) end
+})
+task.spawn(function(...)
+    dropdown169:Refresh({
+        [1] = "M1911",
+        [2] = "Deagle",
+        [3] = "Crucifix",
+        [4] = "AK47",
+        [5] = "DoubleBarrel",
+        [6] = "BearTrap"
+    }) 
+end)
+tab6:CreateButton({
+    icon = 98399232844580,
+    name = "Give current",
+    callback = function() end
+})
+tab4:CreateButton({
+    description = "This button closes a window and launch lastest version.",
+    icon = 138795084797993,
+    name = "Load last version.",
+    callback = function() end
+})
+task.spawn(function()
+    local httpGet338 = game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=35055")
+    local httpGet339 = game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/changelog.txt?cb=60213")
+    local text172 = tab4:CreateText({
+        icon = 123177446476980,
+        name = "Current version: -- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=35055"
+    })
+    local res340 = string.gmatch("-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/changelog.txt?cb=60213", "[^\r\n]+")() 
+end)
+task.spawn(function(...) end)
