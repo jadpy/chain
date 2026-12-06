@@ -1,903 +1,2533 @@
-etgenv().Settings = {}
-local httpGet2 = game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
-local res3, res4 = string.gsub("-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023", "%s+$", "")
+local upv_18, upv_24, upv_25, GuiService, Players, RunService, Workspace, VirtualInputManager, TweenService, ReplicatedStorage, UserInputService, Lighting, upv_35, upv_36, localPlayer, upv_38, upv_39, upv_40, upv_41, upv_42, upv_43, upv_44, upv_45, upv_46, upv_47, upv_48, upv_49, upv_50, upv_51, upv_52, upv_53, upv_54, upv_55, upv_56, upv_57, upv_58, upv_59, upv_60, upv_61, upv_62, upv_63, upv_64, upv_65, upv_66, upv_67, upv_68, upv_69, upv_70, upv_71, upv_72, upv_73, upv_74, upv_75, upv_76, upv_77, upv_78, upv_79, upv_80, upv_81, upv_82, upv_83, upv_84, upv_85, upv_86, upv_87, upv_88, upv_89, upv_90, upv_91, upv_92, upv_93, upv_94, upv_95, upv_96, upv_97, upv_98, upv_99, upv_100, upv_101, upv_102, upv_103, upv_104, upv_105, misc, upv_107, upv_108, upv_109, upv_110, upv_111, upv_112, upv_113, upv_114, upv_115, upv_116, upv_117, upv_118, upv_119, upv_120, upv_121, W, YT, r, ET, hT, bT, GT, IT, AT, UT, MT, strFormat, qT, DT, WT, xT, kT, VT, QT, BT, gT, sT, yT, fT, cT, aT, HT, eT, RT, NT, typeText, XT, JT, TT, Yx, vx, zx, nx, hx, bx, Ax, Ex, Gx, Mx, Ox, Ux, r_1, r_2, r_3, r_4, r_6, r_7, r_8, r_9, r_10, r_11, r_12, r_13, r_14, strFormat_2, r_16, r_17, r_5, r_18, r_19, r_20, r_21, r_22, r_23, r_24, r_25, r_26, r_27, r_28, r_29, r_30, r_31, r_32, r_33, r_34, r_35, r_36, r_37, r_38, r_39, r_40, r_41, r_42, r_43, r_44, r_45, r_46, r_47, r_48, r_49, r_50, r_51, r_52, r_53, r_54, r_55, r_56, r_57, r_58, r_59, r_60, r_61, r_62, r_63, r_64, r_65, r_66, r_67, r_68, r_69, r_70, r_71, r_72, r_73, r_74, r_75, r_76, r_77, r_78, r_79, r_80, r_81
+upv_18 = {  }
+M = string.char
+V = table.remove
+g = 256
+Q = math.random
+y = {  }
+f = 1
+u = false
+s = 0
+while true do
+    s = f + s
+    if not (u and s >= g or not u and s <= g) then
+        break
+    end
+    y[s] = s
+end
+while true do
+    s = V(y, Q(1, #y))
+    upv_18[s] = M(s - 1)
+    if #y == 0 then
+        break
+    end
+end
+B = {  }
+r = {  }
+upv_24 = (function()
+    local h, W, H
+    local A = getgenv()
+    if type(A.Settings) ~= "table" then
+        h = {  }
+        A.Settings = h
+    end
+    local config = { LoadGlobalVersion = true, DebugSettings = false, UseLocalhostLoad = false }
+    for k, v in pairs(config) do
+        H = k
+        if A.Settings[k] ~= nil then
+            continue
+        end
+        A.Settings[H] = v
+    end
+    return A.Settings
+end)()
+q = function(arg1)
+    local W, k, Q, B, V
+    local G = {  }
+    for key, v in pairs(arg1) do
+        t = table.insert
+        k = string.format
+        Q = "%s = %s"
+        B = { tostring(v) }
+        V = { string.format(Q, key, unpack(B)) }
+        table.insert(G, unpack(V))
+    end
+    table.sort(G)
+    q = { string.format("[SETTINGS] (%d):\n%s", #G, unpack({ table.concat(G, "\n") })) }
+    print(unpack(q))
+end
+if upv_24.DebugSettings then
+    q(upv_24)
+end
+upv_25 = "0.0.0-LOCAL-MODE"
+B = { pcall(function()
+    local G = "https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb="
+    local H = { math.random(1, 100000) }
+    return game:HttpGet(G .. tostring(unpack(H)))
+end) }
+Q = B[2]
+V = B[1]
+W = V
+if V then
+    B = Q and upv_24.LoadGlobalVersion
+    W = B
+end
+if W then
+    W = string.gsub
+    upv_25 = string.gsub(Q, "%s+$", "")
+end
 print("Prepare to launch...")
-AdonisBypassed = false
-loadstring(game:HttpGet("https://raw.githubusercontent.com/SUUUUUS00000/MEGGD-Anti-kick/refs/heads/main/MEGGD%20Best%20Anti-kick.lua"))()
+B = "AdonisBypassed"
+g = function()
+    local G = { game:HttpGet("https://raw.githubusercontent.com/SUUUUUS00000/MEGGD-Anti-kick/refs/heads/main/MEGGD%20Best%20Anti-kick.lua") }
+    loadstring(unpack(G))()
+end
+_G[B] = false
+f = { pcall(g) }
+if not f[1] then
+    warn("Failed to bypass.")
+    _G.AdonisBypassed = false
+else
+    _G.AdonisBypassed = true
+end
 task.wait(1)
-local GuiService = game:GetService("GuiService")
-local LocalizationService = game:GetService("LocalizationService")
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local Workspace = game:GetService("Workspace")
-local VirtualInputManager = game:GetService("VirtualInputManager")
-local TweenService = game:GetService("TweenService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local ProximityPromptService = game:GetService("ProximityPromptService")
-local UserInputService = game:GetService("UserInputService")
-local StarterGui = game:GetService("StarterGui")
-local Lighting = game:GetService("Lighting")
-local brightness18 = Lighting.Brightness
-local localPlayer19 = Players.LocalPlayer
+GuiService = game:GetService("GuiService")
+game:GetService("LocalizationService")
+Players = game:GetService("Players")
+RunService = game:GetService("RunService")
+Workspace = game:GetService("Workspace")
+VirtualInputManager = game:GetService("VirtualInputManager")
+TweenService = game:GetService("TweenService")
+ReplicatedStorage = game:GetService("ReplicatedStorage")
+game:GetService("ProximityPromptService")
+UserInputService = game:GetService("UserInputService")
+YT = cloneref(unpack({ game:GetService("StarterGui") }))
+Lighting = game:GetService("Lighting")
+upv_35 = Lighting.Brightness or 2
+localPlayer = Players.LocalPlayer
+upv_36 = true
+upv_38 = function(arg1)
+    local G, k, Q, V
+    local h = arg1
+    if not arg1 then
+        G = {  }
+        h = G
+    end
+    local A = h
+    local M = game:GetService("HttpService"):JSONEncode(upv_24)
+    local W = getgenv().LastJobId
+    local q = W
+    if W then
+        W = string.format
+        k = "%q"
+        Q = { tostring(getgenv().LastJobId) }
+        q = string.format(k, unpack(Q))
+    end
+    local U = q or "nil"
+    q = "PlaceId"
+    local H = game.PlaceId
+    W = "JobId"
+    k = "usequeue"
+    local t = { [q] = H, [W] = nil, usequeue = false, queue = string.format("            getgenv().Settings = game:GetService(\"HttpService\"):JSONDecode(%q)\n            getgenv().LastJobId = %s\n            wait(3)\n            loadstring(game:HttpGet(\n                \"https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/source.lua?cb=\"\n                .. tostring(math.random(1, 100000))\n            ))()\n        ", M, U) }
+    for key, v in pairs(t) do
+        k = key
+        if A[key] ~= nil then
+            continue
+        end
+        A[k] = v
+    end
+    if upv_24.UseLocalhostLoad then
+        t = "queue"
+        H = string.format
+        A[t] = string.format("            getgenv().Settings = game:GetService(\"HttpService\"):JSONDecode(%q)\n            getgenv().LastJobId = %s\n            wait(3)\n            loadstring(game:HttpGet(\n                \"http://localhost:5500/source.lua?cb=\"\n                .. tostring(math.random(1, 100000))\n            ))()\n        ", M, U)
+    end
+    H = queue_on_teleport or queueonteleport
+    if A.usequeue and not H then
+        A.usequeue = false
+        warn("[PlaceTP]: can't use queue | unsupported")
+    end
+    if type(A.PlaceId) == "number" then
+        if A.usequeue then
+            print("[PlaceTP] Queue:")
+            print(A.queue)
+            H(A.queue)
+        end
+        if A.JobId then
+            game:GetService("TeleportService"):TeleportToPlaceInstance(A.PlaceId, A.JobId)
+        else
+            game:GetService("TeleportService"):Teleport(A.PlaceId)
+        end
+    else
+        warn("[PlaceTP]: unsupported placeid format")
+    end
+end
+if getgenv().ChainAttached == true then
+    print("Script already running!")
+    ET = "SendNotification"
+    hT = YT.SetCore
+    bT = { Title = "[ERROR]", Text = "Script already running!", Duration = 5, Button1 = "OK" }
+    hT(YT, ET, bT)
+    return
+end
 getgenv().ChainAttached = true
-local placeId22 = game.PlaceId
-print("----")
-print("Loading..")
-print("----")
-Sirius = loadstring(game:HttpGet("https://sirius.menu/gen2?cb=88568"))()
-local instFolder24 = Instance.new("Folder", Workspace)
-local res25 = string.format("chain-workspace", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
-instFolder24.Name = res25
-local instHighlight26 = Instance.new("Highlight", instFolder24)
-instHighlight26.Name = "ChainHighlight"
-instHighlight26.FillColor = Color3.fromRGB(255, 53, 53)
-instHighlight26.Adornee = nil
-instHighlight26.FillTransparency = 0.5
-instHighlight26.OutlineTransparency = 1
-instHighlight26.OutlineColor = Color3.fromRGB(255, 87, 75)
-local res29 = string.format("Version: %s", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
-local window1 = Sirius:CreateWindow({
-    subtitle = "Version: -- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023",
-    name = "CHAIN - by neko.",
-    configuration = {
-        ["autoLoad"] = true,
-        ["autoSave"] = true,
-        ["customFolder"] = "Chain",
-        ["fileName"] = "Config"
-    },
-    showIcon = 106867615613280,
-    icon = 139530294801780,
-    showName = "n-nyaa~~"
-})
-local res30 = Color3.fromRGB(251, 150, 255)
-local tag2 = window1:CreateTag({
-    color = res30,
-    icon = 106867615613280,
-    order = 0,
-    text = "^^ \xe2\x80\xa2 \xd1\x81at"
-})
-localPlayer19.CharacterAdded:Connect(function(character)
-    local players34 = game.Players
-    local players35 = game.Players
-    local localPlayer36 = Players.LocalPlayer
-    local players37 = game.Players
-    local localPlayer38 = Players.LocalPlayer
-    local character39 = localPlayer19.Character
-    getgenv().token1 = nil
-    getgenv().token2 = nil 
-end)
-task.spawn(function()
-    local mt42 = getrawmetatable(game)
-    local namecall43 = mt42.__namecall
-    mt42.__namecall = function(self, ...)
-        local res46, res47 = select(2, self, Instance_cb44arg2, Instance_cb44arg3)
-        local method48 = getnamecallmethod() 
-    end 
-end)
-local conn50 = localPlayer19.CharacterAdded:Connect(function(character)
-    local players52 = game.Players
-    local players53 = game.Players
-    local localPlayer54 = Players.LocalPlayer
-    local players55 = game.Players
-    local localPlayer56 = Players.LocalPlayer
-    local character57 = localPlayer19.Character
-    local child58 = localPlayer19:WaitForChild("PlayerGui")
-    local child59 = game.Players.LocalPlayer.PlayerGui:WaitForChild("Ingame", 3)
-    local child60 = game.Players.LocalPlayer.PlayerGui:FindFirstChild("Ingame")
-    local child61 = game.Players.LocalPlayer.PlayerGui.Ingame:FindFirstChild("MechanicsFrame")
-    local child62 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTE")
-    local child63 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTE")
-    game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTE:GetPropertyChangedSignal("Visible"):Connect(function()
-        local visible67 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTE.Visible 
-    end)
-    local child69 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEToma")
-    local child70 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEToma")
-    game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEToma:GetPropertyChangedSignal("Visible"):Connect(function()
-        local visible74 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEToma.Visible 
-    end)
-    local child76 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEXSaw")
-    local child77 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame:FindFirstChild("QTEXSaw")
-    game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEXSaw:GetPropertyChangedSignal("Visible"):Connect(function()
-        local visible81 = game.Players.LocalPlayer.PlayerGui.Ingame.MechanicsFrame.QTEXSaw.Visible 
-    end) 
-end)
-local character83 = localPlayer19.Character
-task.spawn(function(...)
-    local child84 = localPlayer19:WaitForChild("PlayerGui")
-    local child85 = child84:WaitForChild("Ingame", 3)
-    local child86 = child84:FindFirstChild("Ingame")
-    local child87 = child86:FindFirstChild("MechanicsFrame")
-    local items1 = { "QTE", "QTEToma", "QTEXSaw" }
-    for _, item1 in ipairs(items1) do
-        local child = child87:FindFirstChild(item1)
-        local child_1 = child87:FindFirstChild(item1)
-        local getPropertyChangedSignal = child_1:GetPropertyChangedSignal("Visible")
-        local cb = function()
-            local visible93 = child_1.Visible
-            local visible94 = child_1.Visible 
+hT = { ["13977939077"] = true, ["10204250851"] = false, ["13977939077"] = true }
+if hT[tostring(game.PlaceId)] == true then
+    bT = "home"
+    GT = "cross"
+    IT = "play"
+    ET = { [bT] = 93364949241311, [GT] = 98399232844580, play = 140606915264340, umm = 139530294801780, inf = 80677206010115, kitty = 106867615613280, error = 77719836282351, online = 138795084797993, move = 80285251577916, bot = 137206434449622, news = 123177446476980, eye = 81473231601050, palette = 106166628518530, config = 137395749799840, blueprint = 76456649349401, misc = 139039663570320, link = 91080394240158, stats = 106149054261823, server = 121256482765090 }
+    upv_39 = ET
+    print("----")
+    print("Loading..")
+    print("----")
+    AT = tick()
+    UT = { pcall(function()
+        local G = { game:HttpGet("https://sirius.menu/gen2?cb=" .. tostring(unpack({ math.random(1, 100000) }))) }
+        return loadstring(unpack(G))()
+    end) }
+    upv_40 = UT[2]
+    if not UT[1] then
+        warn("[Rayfield] Failed to load:", upv_40)
+        getgenv().ChainAttached = false
+        return
+    elseif not upv_40 then
+        warn("[Rayfield] Loaded, but returned nil")
+        getgenv().ChainAttached = false
+        return
+    else
+        upv_41 = {  }
+        upv_41.sw = Instance.new("Folder", Workspace)
+        MT = upv_41.sw
+        UT = "Name"
+        strFormat = string.format
+        MT[UT] = string.format("chain-workspace", upv_25)
+        upv_46 = {  }
+        upv_42 = {  }
+        upv_43 = {  }
+        upv_45 = {  }
+        MT = {  }
+        upv_47 = MT
+        upv_44 = nil
+        upv_49 = function()
+            local chainhighlight = Instance.new("Highlight", upv_41.sw)
+            chainhighlight.Name = "ChainHighlight"
+            chainhighlight.FillColor = Color3.fromRGB(255, 53, 53)
+            chainhighlight.Adornee = nil
+            chainhighlight.FillTransparency = 0.5
+            chainhighlight.OutlineTransparency = 1
+            chainhighlight.OutlineColor = Color3.fromRGB(255, 87, 75)
+            return chainhighlight
         end
-        getPropertyChangedSignal:Connect(cb) 
-    end 
-end)
-DoneDodge = false
-task.spawn(function(...)
-    task.wait(1)
-    local workspace341 = game.Workspace
-    local child342 = workspace341:FindFirstChild("Misc")
-    local v343 = Workspace.Misc == Workspace.Misc
-    local child344 = child342:FindFirstChild("AI")
-    local child345 = child344:FindFirstChild("CHAIN") 
-end)
-local co222 = task.spawn(function(...) task.wait(0.8) end)
-AutoScrapCollect = false
-ProximityMaxActivationDistance = 4.5
-ProximityRequiresLineOfSight = false
-ProximityPromptExclusivity = Enum.ProximityPromptExclusivity.OneGlobally
-local misc109 = Workspace.Misc
-local Zones110 = Workspace.Misc.Zones
-local LootingItems111 = Zones110.LootingItems
-local Scrap112 = LootingItems111.Scrap
-local DescendantAdded113 = Scrap112.DescendantAdded
-local Connect114 = DescendantAdded113.Connect
-local v127 = Connect114(DescendantAdded113, function(child)
-    if child:IsA("ProximityPrompt") then
-        child.Triggered:Connect(function(prompt, player)
-            local players124 = game.Players
-            local players125 = game.Players
-            local localPlayer126 = Players.LocalPlayer 
-        end)
-    end 
-end)
-local DescendantRemoving128 = Scrap112.DescendantRemoving
-local Connect129 = DescendantRemoving128.Connect
-local v135 = Connect129(DescendantRemoving128, function(child) local isA132 = child:IsA("ProximityPrompt") end)
-local conn137 = RunService.Heartbeat:Connect(function(dt) end)
-CrucifixAbuse = false
-CrucifixAbuseDelay = 0.1
-task.spawn(function()
-    local character139 = localPlayer19.Character
-    local character140 = localPlayer19.Character
-    local child141 = character140:FindFirstChild("CharacterHandler")
-    local character142 = localPlayer19.Character
-    local child143 = character142:FindFirstChild("CharacterHandler")
-    local child144 = child143:FindFirstChild("Contents")
-    local character145 = localPlayer19.Character
-    local child146 = character145:FindFirstChild("CharacterHandler")
-    local child147 = child146:FindFirstChild("Contents")
-    local child148 = child147:FindFirstChild("Remotes")
-    local child149 = child148:FindFirstChild("Equipped")
-    local child150 = child148:FindFirstChild("Interact")
-    local genv151 = getgenv()
-    task.wait(0.5) 
-end)
-local tab3 = window1:CreateTab({ icon = 93364949241311, name = "Home" })
-local tab4 = window1:CreateTab({ icon = 123177446476980, name = "Update log" })
-local tab5 = window1:CreateTab({ icon = 121256482765090, name = "Server" })
-local tab6 = window1:CreateTab({ icon = 139039663570320, name = "Misc" })
-local tab7 = window1:CreateTab({ icon = 140606915264340, name = "Character" })
-local tab8 = window1:CreateTab({ icon = 80285251577916, name = "Teleport" })
-local tab9 = window1:CreateTab({ icon = 81473231601050, name = "Render" })
-local tab10 = window1:CreateTab({ icon = 137395749799840, name = "Settings" })
-local res152 = string.format("%dm%.2fs", 0, 0)
-print("----")
-print("Loaded! Time passed: 0m0.00s")
-local res153 = string.format("Script version: %s", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
-print(res153)
-print("----")
-local res154 = string.format("Loading took: %s\nVersion: %s", "0m0.00s", "-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023")
-window1:Notify({
-    content = "Loading took: 0m0.00s\nVersion: -- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=6023",
-    duration = 5,
-    title = "Script Loaded!"
-})
-local console11 = tab10:CreateConsole({
-    follow = true,
-    height = 130,
-    maxLines = 500,
-    name = "Console"
-})
-tab10:CreateButton({
-    name = "Clear console",
-    callback = function() local clear13 = console11:Clear() end
-})
-local append15 = console11:Append("script loaded! 0m0.00s")
-task.spawn(function(...)
-    local res156 = math.round(87.5)
-    local res157 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getproto"))
-    local append16 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getproto'")
-    print(res157)
-    local res158 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("filtergc"))
-    local append17 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'filtergc'")
-    print(res158)
-    local res159 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("firesignal"))
-    local append18 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'firesignal'")
-    print(res159)
-    local res160 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("makefolder"))
-    local append19 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'makefolder'")
-    print(res160)
-    local res161 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscriptclosure"))
-    local append20 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscriptclosure'")
-    print(res161)
-    local res162 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("clonefunction"))
-    local append21 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'clonefunction'")
-    print(res162)
-    local res163 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setrawmetatable"))
-    local append22 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setrawmetatable'")
-    print(res163)
-    local res164 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("checkcaller"))
-    local append23 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'checkcaller'")
-    print(res164)
-    local res165 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isscriptable"))
-    local append24 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isscriptable'")
-    print(res165)
-    local res166 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("hookmetamethod"))
-    local append25 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'hookmetamethod'")
-    print(res166)
-    local res167 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("getscriptfromthread"))
-    local append26 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'getscriptfromthread'")
-    print(res167)
-    local res168 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("lz4decompress"))
-    local append27 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'lz4decompress'")
-    print(res168)
-    local res169 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrawmetatable"))
-    local append28 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrawmetatable'")
-    print(res169)
-    local res170 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setrenderproperty"))
-    local append29 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setrenderproperty'")
-    print(res170)
-    local res171 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getinstances"))
-    local append30 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getinstances'")
-    print(res171)
-    local res172 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getstack"))
-    local append31 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getstack'")
-    print(res172)
-    local res173 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("firetouchinterest"))
-    local append32 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'firetouchinterest'")
-    print(res173)
-    local res174 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrenv"))
-    local append33 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrenv'")
-    print(res174)
-    local res175 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("compareinstances"))
-    local append34 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'compareinstances'")
-    print(res175)
-    local res176 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("newcclosure"))
-    local append35 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'newcclosure'")
-    print(res176)
-    local res177 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("delfile"))
-    local append36 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'delfile'")
-    print(res177)
-    local res178 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("request"))
-    local append37 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'request'")
-    print(res178)
-    local res179 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrenderproperty"))
-    local append38 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrenderproperty'")
-    print(res179)
-    local res180 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("readfile"))
-    local append39 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'readfile'")
-    print(res180)
-    local res181 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("gethui"))
-    local append40 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'gethui'")
-    print(res181)
-    local res182 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getupvalues"))
-    local append41 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getupvalues'")
-    print(res182)
-    local res183 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("cloneref"))
-    local append42 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'cloneref'")
-    print(res183)
-    local res184 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.setstack"))
-    local append43 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.setstack'")
-    print(res184)
-    local res185 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setscriptable"))
-    local append44 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setscriptable'")
-    print(res185)
-    local res186 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("cleardrawcache"))
-    local append45 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'cleardrawcache'")
-    print(res186)
-    local res187 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("loadstring"))
-    local append46 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'loadstring'")
-    print(res187)
-    local res188 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getconstants"))
-    local append47 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getconstants'")
-    print(res188)
-    local res189 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isexecutorclosure"))
-    local append48 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isexecutorclosure'")
-    print(res189)
-    local res190 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getnamecallmethod"))
-    local append49 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getnamecallmethod'")
-    print(res190)
-    local res191 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("hookfunction"))
-    local append50 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'hookfunction'")
-    print(res191)
-    local res192 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("delfolder"))
-    local append51 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'delfolder'")
-    print(res192)
-    local res193 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("listfiles"))
-    local append52 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'listfiles'")
-    print(res193)
-    local res194 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.getupvalue"))
-    local append53 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getupvalue'")
-    print(res194)
-    local res195 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscripthash"))
-    local append54 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscripthash'")
-    print(res195)
-    local res196 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getrunningscripts"))
-    local append55 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getrunningscripts'")
-    print(res196)
-    local res197 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("debug.setconstant"))
-    local append56 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.setconstant'")
-    print(res197)
-    local res198 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("fireproximityprompt"))
-    local append57 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'fireproximityprompt'")
-    print(res198)
-    local res199 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("base64decode"))
-    local append58 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'base64decode'")
-    print(res199)
-    local res200 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("replicatesignal"))
-    local append59 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'replicatesignal'")
-    print(res200)
-    local res201 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isfolder"))
-    local append60 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isfolder'")
-    print(res201)
-    local res202 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getconnections"))
-    local append61 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getconnections'")
-    print(res202)
-    local res203 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getsenv"))
-    local append62 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getsenv'")
-    print(res203)
-    local res204 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("isrenderobj"))
-    local append63 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isrenderobj'")
-    print(res204)
-    local res205 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("lz4compress"))
-    local append64 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'lz4compress'")
-    print(res205)
-    local res206 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscripts"))
-    local append65 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscripts'")
-    print(res206)
-    local res207 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("appendfile"))
-    local append66 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'appendfile'")
-    print(res207)
-    local res208 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getscriptbytecode"))
-    local append67 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getscriptbytecode'")
-    print(res208)
-    local res209 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getloadedmodules"))
-    local append68 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getloadedmodules'")
-    print(res209)
-    local res210 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("getcallingscript"))
-    local append69 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'getcallingscript'")
-    print(res210)
-    local res211 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getnilinstances"))
-    local append70 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getnilinstances'")
-    print(res211)
-    local res212 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("getgc"))
-    local append71 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getgc'")
-    print(res212)
-    local res213 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("setthreadidentity"))
-    local append72 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setthreadidentity'")
-    print(res213)
-    local res214 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa9", tostring("iscclosure"))
-    local append73 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa9 - 'iscclosure'")
-    print(res214)
-    local res215 = string.format("[Check sUNC]: %s - '%s'", "\xf0\x9f\x9f\xa5", tostring("restorefunction"))
-    local append74 = console11:Append("[Check sUNC]: \xf0\x9f\x9f\xa5 - 'restorefunction'")
-    print(res215)
-    local items3 = {
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'islclosure'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getconstant'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getthreadidentity'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.getprotos'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getgenv'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'gethiddenproperty'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getcustomasset'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'fireclickdetector'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'identifyexecutor'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'setreadonly'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isreadonly'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa5 - 'getfunctionhash'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'debug.setupvalue'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'isfile'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa5 - 'base64encode'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getcallbackvalue'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'sethiddenproperty'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'writefile'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'getreg'",
-        "[Check sUNC]: \xf0\x9f\x9f\xa9 - 'loadfile'",
-        "[Check sUNC]: sUNC:88%",
-        "[Check sUNC]: desired sUNC:90%"
-    }
-    for _, item3 in ipairs(items3) do
-        local append = console11:Append(item3)
-        print(item3) 
-    end
-    local append97 = console11:Append("[Check sUNC]:Some functions are not supported by your executor!\nThe code might break!")
-    warn("Some functions are not supported by your executor!\nThe code might break!")
-    local popup98 = window1:Popup({
-        boxes = {
-            [1] = { ["title"] = "sUNC: 88%" },
-            [2] = { ["title"] = "desired sUNC: 90%" }
-        },
-        dismissable = false,
-        icon = 77719836282351,
-        options = {
-            [1] = {
-                ["style"] = "primary",
-                ["text"] = "Unload",
-                ["callback"] = function(state)
-                    local genv217 = getgenv()
-                    task.spawn(function() conn91:Disconnect() end)
-                    task.spawn(function() v127:Disconnect() end)
-                    task.spawn(function() conn98:Disconnect() end)
-                    task.spawn(function() conn137:Disconnect() end)
-                    task.spawn(function() v135:Disconnect() end)
-                    task.spawn(function() conn105:Disconnect() end)
-                    task.spawn(function() conn50:Disconnect() end)
-                    task.spawn(function(...) task.cancel(co222) end)
-                    window1:Notify({
-                        content = "Saving data and cleaning cache.",
-                        duration = 2.5,
-                        title = "Destroying ui...."
-                    })
-                    task.wait(0.3)
-                    instFolder24:Destroy()
-                    local save99 = window1:Save()
-                    window1:Hide()
-                    task.wait(0.1)
-                    local unload100 = window1:Unload()
-                    local items2 = {
-                        "---[WARN]----------",
-                        "[WINDOW DESTROYED]",
-                        "-------------------"
-                    }
-                    for _, item2 in ipairs(items2) do
-                        warn(item2) 
-                    end
-                    local genv224 = getgenv() 
+        qT = { pcall(upv_49) }
+        DT = qT[2]
+        if qT[1] then
+            upv_44 = DT
+        else
+            WT = { tostring(DT) }
+            warn(unpack(WT))
+        end
+        WT = "name"
+        xT = "CHAIN - by neko."
+        kT = "subtitle"
+        QT = string.format("Version: %s", upv_25)
+        VT = "icon"
+        BT = upv_39.umm
+        gT = "showName"
+        sT = "n-nyaa~~"
+        yT = "showIcon"
+        fT = upv_39.kitty
+        cT = "configuration"
+        qT = upv_40:CreateWindow({ [WT] = xT, [kT] = QT, [VT] = BT, [gT] = sT, [yT] = fT, configuration = { autoSave = true, autoLoad = true, fileName = "Config", customFolder = "Chain" } })
+        upv_50 = qT
+        xT = "text"
+        kT = "^^ \226\128\162 \209\129at"
+        VT = "color"
+        HT = upv_50.CreateTag
+        QT = Color3.fromRGB
+        eT = function(arg1)
+            local q
+            local M = { string.gsub(arg1, "%s+", "") }
+            local upv_122 = string.upper(unpack(M))
+            if upv_122 == "SPACE" then
+                return Enum.KeyCode.Space
+            end
+            if #upv_122 == 1 then
+                q = { pcall(function()
+                    return Enum.KeyCode[upv_122]
+                end) }
+                M = q[2]
+                if q[1] then
+                    return M
                 end
-            },
-            [2] = { ["style"] = "danger", ["text"] = "Continue" }
-        },
-        subtitle = "Some functions are not supported by your executor!\nThe code might break!",
-        title = "NOT SUPPORTED!!!"
-    }) 
-end)
-FunNotifyEnabled = true
-tab10:CreateToggle({
-    description = "Shows/Hide QTEs and similar notifications.",
-    name = "Fun notifications.",
-    value = true,
-    callback = function(state) end
-})
-DebugModileQTE = true
-tab10:CreateToggle({
-    description = "Shows/Hide click target.",
-    name = "Mobile QTE debug.",
-    value = true,
-    callback = function(state) end
-})
-tab10:CreateDropdown({
-    flag = "Theme",
-    icon = 106166628518530,
-    multiSelect = false,
-    name = "Theme:",
-    options = {
-        [1] = "default",
-        [2] = "cobalt",
-        [3] = "ember",
-        [4] = "amethyst",
-        [5] = "frost",
-        [6] = "rose"
-    },
-    value = { [1] = "default" },
-    callback = function(option) end
-})
-local execname228, execver229 = identifyexecutor()
-local text104 = tab10:CreateText({
-    icon = 106149054261823,
-    name = "Executor",
-    text = "Seliware | 1.0"
-})
-local text105 = tab5:CreateText({
-    icon = 106149054261823,
-    name = "Server info",
-    text = "loading..."
-})
-task.spawn(function(...) end)
-tab5:CreateButton({
-    description = "After clicking \"Continue,\" you will be teleported to the same server.",
-    icon = 138795084797993,
-    name = "Rejoin",
-    callback = function() end
-})
-getgenv().LastJobId = nil
-tab5:CreateButton({
-    description = "After clicking \"Continue,\" you will be teleported to another server.",
-    icon = 138795084797993,
-    name = "Server hop",
-    callback = function() end
-})
-local placeId233 = game.PlaceId
-local jobId234 = game.JobId
-local getChildren236 = Players:GetChildren()
-tab5:CreateInput({
-    icon = 137395749799840,
-    name = "Current JobId",
-    numeric = false,
-    placeholder = "JobId",
-    value = "some-job-id",
-    callback = function(text) end
-})
-tab5:CreateButton({
-    description = "After clicking \"Continue,\" you will be teleported to current server.",
-    icon = 138795084797993,
-    name = "Telepot to current.",
-    callback = function() end
-})
-tab5:CreateButton({
-    description = "Copies your server's JobId to the clipboard..",
-    icon = 138795084797993,
-    name = "Copy server JobId.",
-    callback = function()
-        local placeId240 = game.PlaceId
-        local jobId241 = game.JobId
-        local getChildren243 = Players:GetChildren()
-        setclipboard("some-job-id")
-        local placeId244 = game.PlaceId
-        local jobId245 = game.JobId
-        local getChildren247 = Players:GetChildren() 
-    end
-})
-tab3:CreateButton({
-    description = "Unload a rayfield window.",
-    icon = 98399232844580,
-    name = "Destroy window.",
-    callback = function() end
-})
-local text112 = tab3:CreateText({
-    icon = 137395749799840,
-    name = "TOKENS STATUS",
-    text = "no info."
-})
-task.spawn(function(...) end)
-tab7:CreateButton({
-    icon = 98399232844580,
-    name = "Reset character",
-    callback = function()
-        local character250 = localPlayer19.Character
-        local character251 = localPlayer19.Character
-        local child252 = character145:FindFirstChild("Humanoid")
-        local character253 = localPlayer19.Character
-        game.Players.LocalPlayer.Character.Humanoid.Health = 0
-        local breakJointsOnDeath254 = game.Players.LocalPlayer.Character.Humanoid.BreakJointsOnDeath
-        local getDescendants255 = character145:GetDescendants() 
-    end
-})
-tab7:CreateSection({ icon = 93364949241311, name = "Combat" })
-local items5 = {
-    "Infinity stamina",
-    "Infinity combat stamina",
-    "Infinity clash strength",
-    "Infinity WinchesterBar"
-}
-for _, item5 in ipairs(items5) do
-    local cb_1 = function(state) if state then task.spawn(function(...) end) end end
-    tab7:CreateToggle({
-        icon = 80677206010115,
-        name = item5,
-        value = false,
-        callback = cb_1
-    }) 
-end
-tab7:CreateToggle({
-    icon = 80677206010115,
-    name = "Infinity XSaw",
-    value = false,
-    callback = function(state) end
-})
-tab7:CreateSection({ icon = 93364949241311, name = "I LOVE THAT :3" })
-QTEMINTIME = 100
-QTEMAXTIME = 200
-tab7:CreateSlider({
-    Name = "QTE max time.",
-    CurrentValue = 200,
-    Range = { [1] = 50, [2] = 400 },
-    Increment = 10,
-    Suffix = "ms",
-    Callback = function(value) end
-})
-tab7:CreateSlider({
-    Name = "QTE min time.",
-    CurrentValue = 50,
-    Range = { [1] = 50, [2] = 400 },
-    Increment = 10,
-    Suffix = "ms",
-    Callback = function(value) end
-})
-tab7:CreateSlider({
-    Name = "QTE Press speed.",
-    Range = { [1] = 10, [2] = 200 },
-    Increment = 5,
-    Suffix = "ms",
-    Callback = function(value) PRESSSPEED = 0.05 end
-})
-tab7:CreateToggle({
-    description = "Executes QTEs for you like a pro.",
-    icon = 137206434449622,
-    name = "Auto QTE",
-    value = false,
-    callback = function(state) end
-})
-tab7:CreateSlider({
-    description = "The distance from the CHAIN \xe2\x80\x8b\xe2\x80\x8bat which the dodge triggers.",
-    increment = 1,
-    name = "Dodge distance.",
-    range = { [1] = 5, [2] = 25 },
-    suffix = "studs",
-    value = 15,
-    callback = function(value) end
-})
-tab7:CreateToggle({
-    description = "It dodges for you automatically.",
-    icon = 137206434449622,
-    name = "Auto dodge",
-    value = false,
-    callback = function(state) end
-})
-tab9:CreateSection({ icon = 93364949241311, name = "Visual" })
-local res267 = Color3.fromRGB(255, 96, 96)
-tab9:CreateColorPicker({
-    alpha = 0.5,
-    color = res267,
-    icon = 106166628518530,
-    name = "Highlight settings.",
-    callback = function(color)
-        instHighlight26.FillColor = Color3.fromRGB(255, 0, 0)
-        local v269 = 1 - Instance_cb268arg2 
-    end
-})
-tab9:CreateToggle({
-    flag = "HighlightChain",
-    name = "Highlight Chain",
-    value = false,
-    callback = function(state) end
-})
-task.spawn(function() instHighlight26.Adornee = nil end)
-tab9:CreateToggle({
-    flag = "scrapesp",
-    name = "ESP Scrap",
-    value = false,
-    callback = function(state) end
-})
-task.spawn(function(...) end)
-tab9:CreateSection({ icon = 106166628518530, name = "Ambient" })
-tab9:CreateSlider({
-    increment = 0.5,
-    name = "Fullbtight brightness.",
-    range = { [1] = 0, [2] = 10 },
-    suffix = "",
-    value = 5,
-    callback = function(value) end
-})
-tab9:CreateToggle({
-    name = "Fullbright",
-    value = false,
-    callback = function(state)
-        if state then
-            task.spawn(function(...) end)
-        else
-            Lighting.Brightness = Lighting.Brightness
-            local v274 = Lighting.Brightness == Lighting.Brightness
-        end 
-    end
-})
-task.spawn(function(...)
-    Lighting.Brightness = Lighting.Brightness
-    local v276 = Lighting.Brightness == Lighting.Brightness 
-end)
-local child277 = Lighting:FindFirstChild("Misc")
-tab9:CreateToggle({
-    name = "No fog.",
-    value = false,
-    callback = function(state)
-        if state then
-            child277.Parent = localPlayer19
-        else
-            child277.Parent = Lighting
-        end 
-    end
-})
-task.spawn(function(...) child277.Parent = Lighting end)
-tab8:CreateToggle({
-    icon = 140606915264340,
-    name = "Use tween",
-    value = false,
-    callback = function(state) end
-})
-tab8:CreateSlider({
-    description = "How fast you moves.",
-    increment = 50,
-    name = "Tween speed (stud per sec)",
-    range = { [1] = 100, [2] = 1500 },
-    suffix = "stud/s",
-    value = 500,
-    callback = function(value) end
-})
-local res281 = CFrame.new(77.62, -99, 536.17)
-local res282 = CFrame.new(513.85, -112.26, -94.54)
-local res283 = CFrame.new(-125.73, -107.41, 249.64)
-local res284 = CFrame.new(177.28, -110.25, -42.87)
-local res285 = CFrame.new(317.29, -114.5, -262.73)
-local res286 = CFrame.new(-15.19, -107.64, -234.81)
-local res287 = CFrame.new(-299.93, -107.19, -221.5)
-local res288 = CFrame.new(284.51, -111.53, 163.85)
-local res289 = CFrame.new(163.1, -106.31, 221.98)
-local res290 = CFrame.new(-319.33, -106.69, 267.82)
-local res291 = CFrame.new(503.16, -112.87, 27.69)
-local res292 = CFrame.new(43.71, -99.02, 355.48)
-local res293 = CFrame.new(-372.47, -113.93, 37.94)
-tab8:CreateButton({
-    icon = 80285251577916,
-    name = "Safe zone",
-    callback = function()
-        local character295 = localPlayer19.Character
-        local child296 = character145:FindFirstChild("HumanoidRootPart")
-        local position297 = game.Players.LocalPlayer.Character.HumanoidRootPart.Position 
-    end
-})
-local items6 = {
-    "Alt Safe zone",
-    "Shop",
-    "Workshop",
-    "Warehouse",
-    "Ritual",
-    "Generators",
-    "Informant",
-    "Small cabin",
-    "Storage shed",
-    "Maintenance tunnel",
-    "Gates",
-    "Radio station"
-}
-for _, item6 in ipairs(items6) do
-    local cb_2 = function() end
-    tab8:CreateButton({ icon = 80285251577916, name = item6, callback = cb_2 }) 
-end
-local genv311 = getgenv()
-local res312 = os.time()
-getgenv().SessionFirstTime = 1795342058
-local stat150 = tab3:CreateStat({
-    changeMode = "absolute",
-    description = "Minutes elapsed since first execution.",
-    icon = 106149054261823,
-    name = "Session Time. ^^",
-    suffix = " min",
-    value = 0
-})
-task.spawn(function(...) end)
-local text151 = tab3:CreateText({
-    icon = 106149054261823,
-    name = "Player stats ",
-    text = "loading..."
-})
-task.spawn(function(...) end)
-tab6:CreateSection({ icon = 76456649349401, name = "Blueprints" })
-local dropdown153 = tab6:CreateDropdown({
-    icon = 76456649349401,
-    multiSelect = true,
-    name = "Blueprints",
-    options = {},
-    value = {},
-    callback = function(option) end
-})
-task.spawn(function(...)
-    local child314 = localPlayer19:FindFirstChild("PlayerStats")
-    local child315 = child314:FindFirstChild("Blueprints")
-    local getAttributes316 = child315:GetAttributes()
-    dropdown153:Refresh({}) 
-end)
-tab6:CreateButton({
-    icon = 140606915264340,
-    name = "Unlock current blueprints.",
-    callback = function() end
-})
-tab6:CreateSection({ icon = 76456649349401, name = "Gui opener" })
-local gameStuff318 = ReplicatedStorage.GameStuff
-local Remotes319 = ReplicatedStorage.GameStuff.Remotes
-local Network320 = Remotes319.Network
-task.spawn(function(...)
-    local items4 = { "Open Shop", "Open Workbench", "Open Deconstructor" }
-    for _, item4 in ipairs(items4) do
-        local cb = function()
-            local OnClientEvent322 = Network320.OnClientEvent
-            warn("[FireEvent]: attempt to call a nil value") 
+            end
+            return nil
         end
-        tab6:CreateButton({ icon = 139039663570320, name = item4, callback = cb }) 
-    end 
-end)
-tab6:CreateSection({ icon = 137206434449622, name = "Scrap collection" })
-tab6:CreateDropdown({
-    multiSelect = false,
-    name = "Exclusivity ",
-    options = {
-        [1] = "AlwaysShow",
-        [2] = "OneGlobally",
-        [3] = "OnePerButton"
-    },
-    placeholder = "nothing",
-    value = "OneGlobally",
-    callback = function(option) end
-})
-tab6:CreateSlider({
-    icon = 137395749799840,
-    increment = 0.5,
-    name = "Collect distance",
-    range = { [1] = 4.5, [2] = 7 },
-    suffix = "studs",
-    value = 4.5,
-    callback = function(value) end
-})
-tab6:CreateToggle({
-    icon = 137206434449622,
-    name = "Auto collect near scrap",
-    value = false,
-    callback = function(state) end
-})
-tab6:CreateSection({
-    icon = 80677206010115,
-    name = "Crucifix abuse (PATCHED!!!)"
-})
-local slider164 = tab6:CreateSlider({
-    icon = 137395749799840,
-    increment = 0.1,
-    name = "Abuse delay",
-    range = { [1] = 0.1, [2] = 5 },
-    suffix = "sec",
-    value = 0.5,
-    callback = function(value) end
-})
-local lock165 = slider164:Lock("Patched")
-local toggle166 = tab6:CreateToggle({
-    icon = 80677206010115,
-    name = "Crucifix abuse",
-    value = false,
-    callback = function(state) end
-})
-local lock167 = toggle166:Lock("Patched")
-tab6:CreateSection({ icon = 80677206010115, name = "Give item" })
-local dropdown169 = tab6:CreateDropdown({
-    icon = 137395749799840,
-    multiSelect = false,
-    name = "Items",
-    options = {},
-    placeholder = "None",
-    callback = function(option) end
-})
-task.spawn(function(...)
-    dropdown169:Refresh({
-        [1] = "M1911",
-        [2] = "Deagle",
-        [3] = "Crucifix",
-        [4] = "AK47",
-        [5] = "DoubleBarrel",
-        [6] = "BearTrap"
-    }) 
-end)
-tab6:CreateButton({
-    icon = 98399232844580,
-    name = "Give current",
-    callback = function() end
-})
-tab4:CreateButton({
-    description = "This button closes a window and launch lastest version.",
-    icon = 138795084797993,
-    name = "Load last version.",
-    callback = function() end
-})
-task.spawn(function()
-    local httpGet338 = game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=35055")
-    local httpGet339 = game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/changelog.txt?cb=60213")
-    local text172 = tab4:CreateText({
-        icon = 123177446476980,
-        name = "Current version: -- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb=35055"
-    })
-    local res340 = string.gmatch("-- Mock HttpGet response for: https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/changelog.txt?cb=60213", "[^\r\n]+")() 
-end)
-task.spawn(function(...) end)
+        WT = { [xT] = kT, [VT] = QT(251, 150, 255), icon = upv_39.kitty, order = 0 }
+        xT = function(arg1, arg2)
+            local Q, B, s, f
+            local G = arg2
+            local t = { sUNC = 0, desired = 0, functions = {  } }
+            local M = t
+            local function U(arg1)
+                local H
+                local G = getfenv()
+                local q = { arg1:gmatch("[^%.]+") }
+                local M = q[3]
+                local t = q[1]
+                q = q[2]
+                local U = t
+                while true do
+                    M = U(q, M)
+                    if not M then
+                        break
+                    end
+                    H = M
+                    if type(G) ~= "table" then
+                        return nil
+                    end
+                    G = G[H]
+                end
+                return G
+            end
+            local q = 0
+            local H = 0
+            for i, val in ipairs(arg1) do
+                t = 1
+                -- [unhandled CompoundAssignmentStatement]
+                B = type(U(val)) == "function"
+                M.functions[val] = B
+                if not B then
+                    continue
+                end
+                t = 1
+                -- [unhandled CompoundAssignmentStatement]
+            end
+            local V = "sUNC"
+            k = H > 0 and math.round(q / H * 100)
+            x = 0
+            M[V] = k or 0
+            W = 0
+            for i, val in ipairs(G) do
+                s = 1
+                -- [unhandled CompoundAssignmentStatement]
+                s = M.functions[val]
+                if s == nil then
+                    s = type(getfenv()[val]) == "function"
+                    M.functions[val] = s
+                end
+                if not s then
+                    continue
+                end
+                f = 1
+                -- [unhandled CompoundAssignmentStatement]
+            end
+            k = "desired"
+            y = x > 0 and math.floor(W / x * 100 + 0.5)
+            local h = { M }
+            M[k] = y or 0
+            return unpack(h)
+        end
+        HT = HT(upv_50, WT)
+        upv_52 = HT
+        upv_53 = function()
+            local upv_123, upv_124
+            upv_36 = false
+            getgenv().ChainAttached = false
+            for k, val in pairs(upv_46) do
+                upv_123 = val
+                task.spawn(function()
+                    if upv_123 then
+                        upv_123:Disconnect()
+                    end
+                end)
+            end
+            table.clear(upv_46)
+            for k, val in pairs(upv_47) do
+                upv_124 = val
+                task.spawn(function()
+                    if upv_124 then
+                        task.cancel(upv_124)
+                    end
+                end)
+            end
+            table.clear(upv_47)
+            G = { title = "Destroying ui....", content = "Saving data and cleaning cache.", duration = 2.5 }
+            upv_50:Notify(G)
+            task.wait(0.3)
+            for k, val in pairs(upv_41) do
+                if not val then
+                    continue
+                end
+                val:Destroy()
+            end
+            table.clear(upv_41)
+            upv_50:Save()
+            upv_50:Hide()
+            task.wait(0.1)
+            upv_50:Unload()
+            upv_40 = nil
+            upv_50 = nil
+            warn("---[WARN]----------")
+            warn("[WINDOW DESTROYED]")
+            warn("-------------------")
+        end
+        upv_54 = xT
+        upv_55 = function(arg1)
+            local t, M, q, x, H, W, V, k
+            local A = arg1
+            if type(arg1) == "string" then
+                t = { title = A }
+                A = t
+            end
+            local h = A
+            if not A then
+                M = {  }
+                h = M
+            end
+            A = h
+            if not h.important and not _G.FunNotifyEnabled then
+                return
+            end
+            G = upv_50
+            q = "title"
+            H = A.title or "[Neko hub]"
+            W = "content"
+            x = A.content or ""
+            k = "icon"
+            V = A.icon or upv_39.kitty
+            M = G.Notify
+            U = { [q] = H, [W] = x, [k] = V, duration = A.duration or 3 }
+            M(G, U)
+            return
+        end
+        upv_56 = function()
+            getgenv().token1 = nil
+            getgenv().token2 = nil
+        end
+        upv_51 = nil
+        upv_51 = localPlayer.CharacterAdded:Connect(function()
+            upv_56()
+            if not upv_36 then
+                print("Script not run. Stoping connection")
+                if upv_51 then
+                    upv_51:Disconnect()
+                end
+            end
+        end)
+        gT = "Interact"
+        aT = { 3 }
+        sT = { interest = true, args = aT, callback = function(arg1, arg2)
+            getgenv().token1 = arg2[3]
+        end }
+        yT = "CTS"
+        RT = { 1, 2 }
+        fT = { interest = true, args = RT, callback = function(arg1, arg2)
+            local U = arg2[2]
+            if arg2[1] == "DoneDodge1" then
+                _G.DoneDodge = true
+            end
+            getgenv().token2 = U
+        end }
+        upv_57 = { [gT] = sT, [yT] = fT }
+        upv_58 = nil
+        VT = function()
+            if not _G.AdonisBypassed then
+                upv_56()
+                warn("Risky!")
+                return
+            end
+            upv_58 = hookmetamethod(game, "__namecall", function(...)
+                local upv_155, upv_156, h, U, t
+                local G = { select(2, ...) }
+                local upv_154 = select(1, ...)
+                local M = getnamecallmethod()
+                if not upv_36 then
+                    return upv_58(upv_154, unpack(G))
+                elseif checkcaller() then
+                    return upv_58(upv_154, unpack(G))
+                else
+                    U = M ~= "FireServer"
+                    h = U and M ~= "InvokeServer"
+                    if h then
+                        return upv_58(upv_154, unpack(G))
+                    elseif typeof(upv_154) ~= "Instance" then
+                        return upv_58(upv_154, unpack(G))
+                    else
+                        upv_155 = upv_57[upv_154.Name]
+                        h = not upv_155
+                        if upv_155 then
+                            h = not upv_155.interest
+                        end
+                        if h then
+                            return upv_58(upv_154, unpack(G))
+                        end
+                        t = G
+                        upv_156 = t
+                        task.spawn(function()
+                            local upv_161, M, H
+                            if not upv_36 then
+                                return
+                            end
+                            upv_161 = {  }
+                            for i, val in ipairs(upv_155.args) do
+                                upv_161[val] = upv_156[val]
+                            end
+                            pcall(function()
+                                upv_155.callback(upv_154.Name, upv_161)
+                            end)
+                            return
+                        end)
+                        return upv_58(upv_154, unpack(G))
+                    end
+                end
+            end)
+            return
+        end
+        NT = function(arg1, arg2)
+            local upv_125 = arg1
+            local upv_126 = arg2
+            if upv_42[upv_125] == true then
+                return
+            end
+            upv_42[upv_125] = true
+            task.spawn(function()
+                local h, character, G, M
+                while true do
+                    if not (upv_36 and upv_42[upv_125] == true) then
+                        break
+                    end
+                    character = localPlayer.Character
+                    h = character and character:FindFirstChild("Stats")
+                    G = h
+                    h = h
+                    if G then
+                        h = G:FindFirstChild(upv_125)
+                    end
+                    M = h
+                    h = h
+                    if M then
+                        h = M:IsA("ValueBase")
+                    end
+                    if h then
+                        M.Value = upv_126
+                    end
+                    task.wait(0.05)
+                end
+                upv_42[upv_125] = nil
+            end)
+            return
+        end
+        task.spawn(VT)
+        upv_59 = function()
+            local A, h
+            if GuiService:IsTenFootInterface() then
+                return "Console"
+            elseif UserInputService.VREnabled then
+                return "VR"
+            else
+                if UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
+                    return "Mobile"
+                end
+                A = UserInputService.GamepadEnabled
+                h = A and not UserInputService.KeyboardEnabled
+                if h then
+                    return "Gamepad"
+                end
+                return "PC"
+            end
+        end
+        upv_60 = function(arg1, arg2)
+            local clickdebug, W, frame, frame_2, uIStroke
+            local A = arg1
+            local G = arg2
+            local t = { platform = upv_59(), keycode = Enum.KeyCode.E, button = nil }
+            for key, val in pairs(t) do
+                W = key
+                frame = not A[key]
+                frame_2 = frame or A[W] == nil
+                if not frame_2 then
+                    continue
+                end
+                A[W] = val
+            end
+            U = not G
+            if G then
+                U = G <= 0
+            end
+            if U then
+                G = 0.1
+            end
+            if A.platform == "PC" then
+                VirtualInputManager:SendKeyEvent(true, A.keycode, false, game)
+                task.wait(G)
+                VirtualInputManager:SendKeyEvent(false, A.keycode, false, game)
+            elseif A.platform == "Mobile" then
+                U = A.button
+                H = GuiService:GetGuiInset()
+                q = U.AbsolutePosition + U.AbsoluteSize / 2 + H
+                if _G.DebugModileQTE then
+                    clickdebug = Instance.new("ScreenGui")
+                    clickdebug.Name = "ClickDebug"
+                    clickdebug.IgnoreGuiInset = true
+                    clickdebug.DisplayOrder = 999999
+                    clickdebug.ResetOnSpawn = false
+                    clickdebug.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+                    frame_2 = Instance.new("Frame")
+                    frame_2.Size = UDim2.fromOffset(16, 16)
+                    frame_2.AnchorPoint = Vector2.new(0.5, 0.5)
+                    frame_2.Position = UDim2.fromOffset(q.X, q.Y)
+                    frame_2.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+                    frame_2.BorderSizePixel = 0
+                    frame_2.ZIndex = 10
+                    Instance.new("UICorner", frame_2).CornerRadius = UDim.new(1, 0)
+                    frame_2.Parent = clickdebug
+                    frame = Instance.new("Frame")
+                    frame.Position = UDim2.fromOffset(U.AbsolutePosition.X, U.AbsolutePosition.Y + H.Y)
+                    frame.Size = UDim2.fromOffset(U.AbsoluteSize.X, U.AbsoluteSize.Y)
+                    frame.BackgroundTransparency = 1
+                    frame.ZIndex = 10
+                    uIStroke = Instance.new("UIStroke")
+                    uIStroke.Color = Color3.fromRGB(0, 255, 0)
+                    uIStroke.Thickness = 2
+                    uIStroke.Parent = frame
+                    frame.Parent = clickdebug
+                    task.delay(2, function()
+                        ui:Destroy()
+                    end)
+                end
+                firesignal(U.Activated)
+                firesignal(U.MouseButton1Click)
+                task.wait(G)
+            else
+                return
+            end
+            return true
+        end
+        upv_62 = function(arg1, arg2)
+            local character, t, U
+            local G = arg2
+            local A = arg1
+            if not upv_36 then
+                return math.huge
+            end
+            if not G then
+                if not upv_36 then
+                    return math.huge
+                end
+                character = localPlayer.Character
+                if not character then
+                    return
+                end
+                t = character:FindFirstChild("HumanoidRootPart")
+                U = t
+                t = not t
+                if t then
+                    return
+                end
+                G = U.Position
+            end
+            return math.round((A - G).Magnitude)
+        end
+        upv_63 = function(arg1)
+            local M
+            local A = arg1
+            local G = upv_45[arg1]
+            if not G then
+                return
+            end
+            M = G.Billboard
+            if M then
+                M:Destroy()
+            end
+            upv_45[A] = nil
+            return
+        end
+        upv_64 = function()
+            for key in pairs(upv_45) do
+                upv_63(key)
+            end
+        end
+        typeText = function(arg1)
+            local U, q, h, x, H, V, accentColor
+            local upv_127 = arg1
+            local M = upv_45[upv_127]
+            if not M then
+                return
+            end
+            U = M.Billboard
+            q = M.TextLabel
+            h = not U
+            if U then
+                x = not U.Parent
+                H = x or not q
+                h = H
+            end
+            if h then
+                upv_63(upv_127)
+                return
+            end
+            h = not upv_127
+            if upv_127 then
+                h = not upv_127.Parent
+            end
+            if h then
+                upv_63(upv_127)
+                return
+            end
+            x = { pcall(function()
+                return upv_127:GetPivot().Position
+            end) }
+            H = x[2]
+            if not x[1] or not H then
+                q.Text = "Scrap. distance: ???"
+                return
+            end
+            V = { pcall(upv_62, H) }
+            x = V[2]
+            if not V[1] then
+                q.Text = "Scrap. distance: ???"
+                return
+            end
+            V = "Scrap. distance: " .. tostring(x)
+            if q.Text ~= V then
+                q.Text = V
+            end
+            if x <= 100 then
+                accentColor = Color3.fromRGB(49, 255, 0)
+            elseif x <= 300 then
+                accentColor = Color3.fromRGB(255, 196, 0)
+            else
+                accentColor = Color3.fromRGB(255, 56, 0)
+            end
+            if q.TextColor3 ~= accentColor then
+                q.TextColor3 = accentColor
+            end
+            return
+        end
+        XT = function(arg1)
+            if upv_42[arg1] ~= nil then
+                upv_42[A] = false
+            end
+        end
+        upv_65 = typeText
+        JT = function(arg1)
+            local U, h, q, W
+            local A = arg1
+            local t = arg1:FindFirstChild("Values")
+            local G = t
+            t = not t
+            if t then
+                upv_63(A)
+                return
+            elseif not G:GetAttribute("Available") then
+                upv_63(A)
+                return
+            else
+                U = upv_45[A]
+                h = U and U.Billboard
+                q = h
+                if not h then
+                    upv_66(A)
+                    return
+                end
+                h = "LastUpdate"
+                t = q.SetAttribute
+                W = { os.clock() }
+                t(q, h, unpack(W))
+                upv_65(A)
+                return
+            end
+        end
+        upv_66 = function(arg1)
+            local nekohubEsp, textlabel, config
+            local A = arg1
+            upv_63(arg1)
+            local values = arg1:FindFirstChild("Values")
+            if not values then
+                return
+            elseif not G:GetAttribute("Available") then
+                return
+            else
+                nekohubEsp = Instance.new("BillboardGui")
+                nekohubEsp.Name = "NekoHub-ESP"
+                nekohubEsp.Size = UDim2.new(0, 150, 0, 50)
+                nekohubEsp.AlwaysOnTop = true
+                nekohubEsp.Adornee = A
+                nekohubEsp.Parent = upv_41.sw
+                textlabel = Instance.new("TextLabel")
+                textlabel.Name = "TextLabel"
+                textlabel.Size = UDim2.new(1, 0, 1, 0)
+                textlabel.BackgroundTransparency = 1
+                textlabel.Font = Enum.Font.SourceSansBold
+                textlabel.TextSize = 14
+                textlabel.TextStrokeTransparency = 0
+                textlabel.Text = "Scrap. distance: ???"
+                textlabel.Parent = nekohubEsp
+                config = { Billboard = nekohubEsp, TextLabel = textlabel }
+                upv_45[A] = config
+                return
+            end
+        end
+        upv_67 = JT
+        upv_68 = XT
+        upv_69 = NT
+        upv_61 = false
+        upv_70 = eT
+        eT = { "QTE", "QTEToma", "QTEXSaw" }
+        upv_71 = eT
+        upv_72 = function()
+            local upv_129, upv_130, ingame, G, H, M, q, W
+            local playergui = localPlayer:WaitForChild("PlayerGui")
+            local h = playergui
+            if playergui then
+                ingame = playergui:WaitForChild("Ingame", 3)
+                G = ingame and playergui:FindFirstChild("Ingame"):FindFirstChild("MechanicsFrame")
+                h = G
+            end
+            local upv_128 = h
+            if not upv_128 then
+                warn("[Auto QTE] Error while load. MF not found.")
+                return
+            end
+            for key, val in pairs(upv_71) do
+                upv_129 = val
+                if not upv_128:FindFirstChild(upv_129) then
+                    return
+                end
+                upv_130 = upv_128:FindFirstChild(upv_129)
+                upv_46["QTE_Event" .. upv_129] = upv_130:GetPropertyChangedSignal("Visible"):Connect(function()
+                    local upv_157, A, h, q, M, U, H, W, t, x, y, k, s, Q, contents, B, remotes, g, V
+                    if not upv_36 then
+                        if upv_46["QTE_Event" .. upv_129] then
+                            upv_46["QTE_Event" .. upv_129]:Disconnect()
+                        end
+                        return
+                    end
+                    A = upv_130.Visible
+                    h = A
+                    if A then
+                        A = upv_61 and upv_128.Visible
+                        h = A
+                    end
+                    if h then
+                        A = upv_130
+                        if upv_130 then
+                            q = upv_130.ImageButton
+                            M = q and upv_130.ImageButton.PC
+                            A = M
+                        end
+                        if A then
+                            h = upv_130.ImageButton.PC
+                        else
+                            h = nil
+                        end
+                        if not h then
+                            return
+                        end
+                        U = { title = "QTE: '" .. upv_129 .. "' Detected.", duration = 5, icon = upv_39.bot }
+                        upv_55(U)
+                        U = math.random(_G.QTEMINTIME, _G.QTEMAXTIME) / 1000
+                        q = false
+                        H = os.clock()
+                        W = ":3"
+                        task.wait(U)
+                        t = localPlayer.Character
+                        x = t
+                        h = t
+                        if t then
+                            y = workspace:FindFirstChild(localPlayer.Name)
+                            k = y
+                            if y then
+                                s = workspace[localPlayer.Name]:FindFirstChild("CharacterHandler")
+                                Q = s
+                                if s then
+                                    contents = workspace[localPlayer.Name].CharacterHandler:FindFirstChild("Contents")
+                                    B = contents
+                                    if contents then
+                                        remotes = workspace[localPlayer.Name].CharacterHandler.Contents:FindFirstChild("Remotes")
+                                        g = remotes and workspace[localPlayer.Name].CharacterHandler.Contents.Remotes:FindFirstChild("Interact")
+                                        B = g
+                                    end
+                                    Q = B
+                                end
+                                k = Q
+                            end
+                            h = k
+                        end
+                        k = h
+                        while true do
+                            h = upv_36
+                            if upv_36 then
+                                V = upv_61
+                                if upv_61 then
+                                    s = upv_128.Visible
+                                    y = s and upv_130.Visible
+                                    V = y
+                                end
+                                h = V
+                            end
+                            if not h then
+                                break
+                            end
+                            V = "Simulate"
+                            if false then
+                                k:FireServer("MacheteQTECorrect", nil, getgenv().token1)
+                                Q = x:FindFirstChild("Stats")
+                                h = Q and Q:FindFirstChild("ClashStrength")
+                                if h then
+                                    Q.ClashStrength.Value = 100
+                                end
+                                task.wait(_G.PRESSSPEED)
+                            elseif V == "Simulate" then
+                                t = { platform = upv_59(), keycode = upv_70(upv_130.ImageButton.PC.Text), button = upv_130.ImageButton }
+                                upv_157 = t
+                                s = { pcall(function()
+                                    upv_60(upv_157, _G.PRESSSPEED)
+                                end) }
+                            end
+                            y = upv_128:FindFirstChild("ClashStrength")
+                            h = y and upv_128:FindFirstChild("ClashStrength").Visible
+                            if not h then
+                                continue
+                            end
+                            q = true
+                        end
+                        V = os.clock() - H
+                        if q then
+                            h = string.format
+                            W = string.format("Bar accuracy: %.2f%s", localPlayer.Character:GetAttribute("ClashStrength") or 0, "%")
+                        else
+                            h = string.format
+                            W = string.format("Reaction time: %.2fs", V)
+                        end
+                        s = { title = "QTE: '" .. upv_129 .. "' Completed.", duration = 5, icon = upv_39.bot, content = W }
+                        upv_55(s)
+                    end
+                    return
+                end)
+            end
+            return
+        end
+        upv_46.autoQte_CharAdd = localPlayer.CharacterAdded:Connect(function()
+            upv_72()
+        end)
+        if localPlayer.Character then
+            task.spawn(function()
+                upv_72()
+            end)
+        end
+        TT = { usetween = false, customname = "[Untitled]", speed = 500 }
+        upv_73 = TT
+        upv_74 = false
+        upv_75 = function(arg1, arg2)
+            local M, H, x, k, V, strFormat_3
+            local h = arg2
+            local A = arg1
+            if not arg2 then
+                M = {  }
+                h = M
+            end
+            local G = h
+            for key, val in pairs(upv_73) do
+                H = key
+                if G[key] ~= nil then
+                    continue
+                end
+                G[H] = val
+            end
+            if upv_74 then
+                U = { title = "WAIT!", content = "You are already in the process of teleportation.\nTeleporting too frequently will result in a kick.", duration = 5, important = true, icon = upv_39.error }
+                upv_55(U)
+                return
+            end
+            M = localPlayer.Character
+            U = M and M:FindFirstChild("HumanoidRootPart")
+            if U then
+                upv_74 = true
+                if G.usetween then
+                    x = TweenInfo.new((U.Position - A.Position).Magnitude / G.speed, Enum.EasingStyle.Linear)
+                    k = TweenService.Create
+                    V = { CFrame = A }
+                    k = k(TweenService, U, x, V)
+                    k:Play()
+                    k.Completed:Wait()
+                else
+                    U.CFrame = A
+                end
+                x = "title"
+                k = "Teleported!"
+                V = "content"
+                strFormat_3 = string.format
+                W = { [x] = k, [V] = string.format("Location: %s", G.customname), duration = 5, icon = upv_39.move }
+                upv_55(W)
+                task.wait(3)
+                upv_74 = false
+            end
+            return
+        end
+        _G.DoneDodge = false
+        upv_76 = false
+        upv_77 = function()
+            local U, G, q
+            task.wait(math.random(30, 60) / 1000)
+            local t = localPlayer.Character
+            local A = t
+            local h = t
+            if t then
+                U = A.CharacterMobility
+                G = U and A.CharacterMobility.CTS
+                h = G
+            end
+            G = h
+            h = h
+            if G then
+                h = getgenv().token2
+            end
+            if h then
+                t = { [1] = "Dodge1", [2] = getgenv().token2 }
+                U = t
+                G:FireServer(unpack(U))
+                _G.DoneDodge = false
+                task.wait(5)
+                if _G.DoneDodge == false then
+                    U = { [1] = "DoneDodge1", [2] = getgenv().token2 }
+                    t = G.FireServer
+                    q = U
+                    t(G, unpack(q))
+                    _G.DoneDodge = true
+                end
+            else
+                t = { keycode = Enum.KeyCode.Q }
+                upv_60(t)
+            end
+        end
+        Yx = "rbxassetid://131931231828130"
+        vx = { delay = 0.3 }
+        zx = "rbxassetid://95858548841780"
+        nx = { delay = 0 }
+        hx = "rbxassetid://101884994488773"
+        bx = { delay = 0 }
+        Ax = "rbxassetid://78440647847406"
+        Ex = { delay = 0 }
+        Gx = "rbxassetid://88813113168837"
+        Ox = { [Yx] = vx, [zx] = nx, [hx] = bx, [Ax] = Ex, ["rbxassetid://88813113168837"] = { delay = 0 } }
+        upv_78 = Ox
+        upv_79 = 10
+        task.spawn(function()
+            local upv_131, h, A, G, U, q
+            while upv_36 do
+                task.wait(1)
+                h = game.Workspace:FindFirstChild("Misc")
+                A = h
+                h = h
+                if A then
+                    h = A:FindFirstChild("AI")
+                end
+                G = h
+                h = h
+                if G then
+                    h = G:FindFirstChild("CHAIN")
+                end
+                upv_131 = h
+                h = upv_131
+                if upv_131 then
+                    U = upv_36 and not upv_46.chainAminationTracker
+                    h = U
+                end
+                if h then
+                    h = upv_131:FindFirstChild("Humanoid")
+                    U = h
+                    h = h
+                    if U then
+                        h = U:FindFirstChild("Animator")
+                    end
+                    q = h
+                    if h then
+                        upv_46.chainAminationTracker = q.AnimationPlayed:Connect(function(arg1)
+                            local upv_159, upv_160
+                            local upv_158 = arg1
+                            local h = not upv_36
+                            if upv_36 then
+                                h = not upv_76
+                            end
+                            if h then
+                                if upv_46.chainAminationTracker then
+                                    upv_46.chainAminationTracker:Disconnect()
+                                    upv_46.chainAminationTracker = nil
+                                end
+                                return
+                            end
+                            if upv_78[upv_158.Animation.AnimationId] then
+                                upv_160 = true
+                                upv_159 = nil
+                                upv_159 = upv_158.Stopped:Connect(function()
+                                    upv_160 = false
+                                    if upv_159 then
+                                        upv_159:Disconnect()
+                                    end
+                                end)
+                                task.spawn(function()
+                                    local h, A, M, q, G, U
+                                    while true do
+                                        h = upv_36
+                                        if upv_36 then
+                                            A = upv_160
+                                            if upv_160 then
+                                                M = upv_131 and upv_76
+                                                A = M
+                                            end
+                                            h = A
+                                        end
+                                        if h then
+                                            h = upv_131:FindFirstChild("HumanoidRootPart")
+                                            A = h
+                                            if h then
+                                                q = { pcall(upv_62, A.Position) }
+                                                G = q[2]
+                                                M = q[1]
+                                                h = M
+                                                if M then
+                                                    U = G and G <= upv_79
+                                                    h = U
+                                                end
+                                                if h then
+                                                    break
+                                                end
+                                            end
+                                            RunService.Heartbeat:Wait()
+                                            continue
+                                        end
+                                        upv_160 = false
+                                        return
+                                    end
+                                    task.wait(upv_78[upv_158.Animation.AnimationId].delay or 0)
+                                    local H = { title = "Auto-dodge", content = "Succesfuly dodged!.", duration = 5, icon = upv_39.bot }
+                                    upv_55(H)
+                                    task.spawn(upv_77)
+                                    upv_160 = false
+                                end)
+                            end
+                            return
+                        end)
+                    end
+                end
+                if upv_131 then
+                    continue
+                end
+                if not upv_46.chainAminationTracker then
+                    continue
+                end
+                upv_46.chainAminationTracker:Disconnect()
+                upv_46.chainAminationTracker = nil
+            end
+        end)
+        upv_80 = function()
+            task.spawn(function()
+                task.wait(1)
+                local G = { game:HttpGet("https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/source.lua?cb=" .. tostring(unpack({ math.random(1, 100000) }))) }
+                loadstring(unpack(G))()
+            end)
+            upv_53()
+        end
+        upv_81 = function(arg1, arg2)
+            local k, y, x
+            local upv_132 = arg1
+            local upv_133 = arg2
+            local h = localPlayer:FindFirstChild("PlayerStats")
+            local M = h
+            h = h
+            if M then
+                h = M:FindFirstChild("Blueprints")
+            end
+            local upv_134 = h
+            if not upv_134 then
+                warn("Blueprints not found.")
+            end
+            local W = { pcall(function()
+                upv_134:SetAttribute(upv_132, upv_133)
+            end) }
+            local q = W[2]
+            local H = W[1]
+            if H then
+                W = string.format
+                k = "A blueprint %s value succesfully changed to %s"
+                y = { tostring(upv_133) }
+                x = { string.format(k, upv_132, unpack(y)) }
+                print(unpack(x))
+                return H
+            end
+            x = { string.format("Error while retrieving the blueprint: %s", unpack({ tostring(q) })) }
+            warn(unpack(x))
+            return H
+        end
+        upv_82 = false
+        upv_47.startXsaw = task.spawn(function()
+            local character, G, h
+            while upv_36 do
+                if upv_82 then
+                    character = localPlayer.Character
+                    if character then
+                        h = character:FindFirstChild("Items") and character.Items:FindFirstChild("XSaw")
+                        G = h
+                        if h then
+                            G:SetAttribute("Gas", 99)
+                        end
+                    end
+                    task.wait(0.2)
+                    continue
+                end
+                task.wait(0.8)
+            end
+        end)
+        upv_84 = function(arg1, arg2, arg3)
+            local H, U
+            local upv_136 = arg1
+            local upv_135 = arg2
+            local upv_137 = arg3
+            if not upv_136 then
+                return false
+            end
+            H = { pcall(function()
+                upv_136[upv_135] = upv_137
+            end) }
+            if not H[1] then
+                warn("[setprop]: " .. tostring(U))
+                return false
+            end
+            return true
+        end
+        Mx = function()
+            local W, k, H
+            local q = { pcall(function(arg1, arg2)
+                return firesignal(arg1, arg2)
+            end) }
+            local M = q[2]
+            local U = q[1]
+            if not U then
+                q = string.format
+                W = "[FireEvent]: %s"
+                k = { tostring(M) }
+                H = { string.format(W, unpack(k)) }
+                warn(unpack(H))
+            end
+            return U
+        end
+        Ux = {  }
+        upv_85 = function(arg1)
+            upv_43[arg1] = nil
+        end
+        upv_87 = function(arg1, arg2)
+            local upv_140 = arg1
+            local upv_141 = arg2
+            local h = not upv_140
+            if upv_140 then
+                h = type(upv_141) ~= "table"
+            end
+            if h then
+                return
+            end
+            upv_85(upv_140)
+            upv_43[upv_140] = upv_141
+            task.spawn(function()
+                local h, G, q
+                while true do
+                    h = upv_36 and upv_43[upv_140] == upv_141
+                    if not h then
+                        break
+                    end
+                    for key, val in pairs(upv_141) do
+                        upv_84(upv_140, key, val)
+                    end
+                    task.wait(0.1)
+                end
+            end)
+            return
+        end
+        upv_88 = Mx
+        Mx = nil
+        upv_83 = Ux
+        Ux = {  }
+        upv_86 = Ux
+        _G.AutoScrapCollect = false
+        _G.ProximityMaxActivationDistance = 4.5
+        _G.ProximityRequiresLineOfSight = false
+        r_1 = "ProximityPromptExclusivity"
+        r_2 = Enum.ProximityPromptExclusivity.OneGlobally
+        r_3 = function()
+            return Workspace.Misc.Zones.LootingItems.Scrap
+        end
+        _G[r_1] = r_2
+        r_4 = { pcall(r_3) }
+        r_2 = r_4[2]
+        if r_4[1] then
+            Mx = r_2
+        end
+        if Mx then
+            upv_46.prox_a = Mx.DescendantAdded:Connect(function(arg1)
+                local A = arg1
+                local h = not upv_36
+                if upv_36 then
+                    h = not A:IsA("ProximityPrompt")
+                end
+                if h then
+                    return
+                end
+                upv_83[A] = true
+                upv_86[A] = A.Triggered:Connect(function() end)
+                return
+            end)
+            upv_46.prox_r = Mx.DescendantRemoving:Connect(function(arg1)
+                local G
+                local A = arg1
+                if not arg1:IsA("ProximityPrompt") then
+                    return
+                end
+                upv_83[A] = nil
+                G = upv_86[A]
+                if G then
+                    G:Disconnect()
+                    upv_86[A] = nil
+                end
+                return
+            end)
+            upv_46.prox_loop = RunService.Heartbeat:Connect(function()
+                local U, G, q, W, H, Q, x
+                local h = not upv_36
+                if upv_36 then
+                    h = not _G.AutoScrapCollect
+                end
+                if h then
+                    return
+                end
+                for key in pairs(upv_83) do
+                    U = key
+                    if not key.Parent then
+                        continue
+                    end
+                    q = U.Parent
+                    U.MaxActivationDistance = _G.ProximityMaxActivationDistance
+                    U.RequiresLineOfSight = _G.ProximityRequiresLineOfSight
+                    U.Exclusivity = _G.ProximityPromptExclusivity
+                    W = q:IsA("BasePart")
+                    H = W
+                    if W then
+                        Q = upv_62(q.Position)
+                        x = Q or math.huge
+                        H = x <= _G.ProximityMaxActivationDistance
+                    end
+                    if not H then
+                        continue
+                    end
+                    fireproximityprompt(U)
+                end
+                return
+            end)
+        end
+        _G.CrucifixAbuse = false
+        _G.CrucifixAbuseDelay = 0.1
+        task.spawn(function()
+            local upv_142, upv_143, upv_144, A, h, characterhandler, q, M, W, k
+            while upv_36 do
+                A = localPlayer.Character
+                h = A
+                if A then
+                    characterhandler = localPlayer.Character:FindFirstChild("CharacterHandler")
+                    A = characterhandler
+                    if characterhandler then
+                        q = localPlayer.Character:FindFirstChild("CharacterHandler"):FindFirstChild("Contents")
+                        M = q and localPlayer.Character:FindFirstChild("CharacterHandler"):FindFirstChild("Contents"):FindFirstChild("Remotes")
+                        A = M
+                    end
+                    h = A
+                end
+                A = h
+                h = h
+                if A then
+                    h = A:FindFirstChild("Equipped")
+                end
+                upv_142 = h
+                upv_143 = A and A:FindFirstChild("Interact")
+                upv_144 = getgenv().token1
+                q = _G.CrucifixAbuse
+                h = q
+                if q then
+                    W = type(upv_144) == "string"
+                    q = W
+                    if W then
+                        W = A
+                        if A then
+                            k = upv_142 and upv_143
+                            W = k
+                        end
+                        q = W
+                    end
+                    h = q
+                end
+                if h then
+                    pcall(function()
+                        upv_142:FireServer("Crucifix")
+                        task.wait(0.05)
+                        upv_143:FireServer("CrucifixBegin", nil, upv_144)
+                        upv_143:FireServer("CrucifixEmit", nil, upv_144)
+                        upv_143:FireServer("CrucifixSuccess", nil, upv_144)
+                        upv_143:FireServer("CrucifixFinished", nil, upv_144)
+                        upv_143:FireServer("CrucifixUsed", nil, upv_144)
+                        task.wait(0.05)
+                        upv_142:FireServer("UnequipCrucifix")
+                    end)
+                    task.wait(_G.CrucifixAbuseDelay)
+                    continue
+                end
+                task.wait(0.5)
+            end
+        end)
+        r_4 = "items"
+        r_5 = { Crucifix = { name = "Crucifix", icon = "rbxassetid://15903361925" }, AK47 = { name = "AK47", icon = "rbxassetid://17812936812" }, Deagle = { name = "Deagle", icon = "rbxassetid://15410404828" }, DoubleBarrel = { name = "DoubleBarrel", icon = "rbxassetid://16190395023" }, M1911 = { name = "M1911", icon = "rbxassetid://17812938452" }, BearTrap = { name = "BearTrap", icon = "rbxassetid://15409917323" } }
+        r_3 = { [r_4] = r_5, give = function(arg1)
+            local W, t, x, k, V, Q
+            local A = arg1
+            local ingame = localPlayer.PlayerGui:FindFirstChild("Ingame")
+            local M = ingame and ingame:FindFirstChild("Inventory")
+            h = ingame and ingame:FindFirstChild("Contents")
+            local U = h
+            h = h
+            if U then
+                h = U:FindFirstChild("Assets")
+            end
+            local q = h
+            h = h
+            if q then
+                h = q:FindFirstChild("SlotItem")
+            end
+            local H = h
+            h = not M
+            if M then
+                h = not H
+            end
+            if h then
+                return
+            end
+            W = 1
+            while true do
+                t = M.FindFirstChild
+                x = { tostring(W) }
+                t = t(M, unpack(x))
+                if not t then
+                    break
+                end
+                t = 1
+                -- [unhandled CompoundAssignmentStatement]
+            end
+            x = H:Clone()
+            x.Name = tostring(W)
+            x.Visible = true
+            t = x:FindFirstChild("Values")
+            k = t
+            if t then
+                t = k:FindFirstChild("ItemName")
+                V = t
+                if t then
+                    V.Value = A.name
+                end
+                Q = k:FindFirstChild("TakesSlots")
+                if Q then
+                    Q.Value = false
+                end
+            end
+            V = x:FindFirstChild("Icon")
+            if V and A.icon then
+                V.Image = A.icon
+            end
+            Q = x:FindFirstChild("Number")
+            if Q then
+                Q.Text = W
+            end
+            x.Parent = M
+            return x
+        end }
+        upv_89 = r_3
+        r_5 = upv_50:CreateTab({ name = "Home", icon = upv_39.home })
+        r_6 = upv_50:CreateTab({ name = "Update log", icon = upv_39.news })
+        upv_90 = r_6
+        r_7 = upv_50:CreateTab({ name = "Server", icon = upv_39.server })
+        r_8 = upv_50:CreateTab({ name = "Misc", icon = upv_39.misc })
+        upv_91 = r_8
+        r_9 = upv_50:CreateTab({ name = "Character", icon = upv_39.play })
+        upv_92 = upv_50:CreateTab({ name = "Teleport", icon = upv_39.move })
+        r_11 = upv_50:CreateTab({ name = "Render", icon = upv_39.eye })
+        r_12 = upv_50.CreateTab
+        r_13 = { name = "Settings", icon = upv_39.config }
+        r_12 = r_12(upv_50, r_13)
+        r_10 = tick() - AT
+        r_14 = math.floor(r_10 / 60)
+        strFormat_2 = string.format
+        r_16 = string.format("%dm%.2fs", r_14, r_10 % 60)
+        print("----")
+        print("Loaded! Time passed: " .. r_16)
+        r_19 = { string.format("Script version: %s", upv_25) }
+        print(unpack(r_19))
+        print("----")
+        r_19 = "title"
+        r_20 = "Script Loaded!"
+        r_21 = "content"
+        r_17 = upv_50.Notify
+        r_18 = { [r_19] = r_20, [r_21] = string.format("Loading took: %s\nVersion: %s", r_16, upv_25), duration = 5 }
+        r_17(upv_50, r_18)
+        upv_48 = r_12:CreateConsole({ name = "Console", height = 130, follow = true, maxLines = 500 })
+        r_18 = { name = "Clear console", callback = function()
+            upv_48:Clear()
+        end }
+        r_12:CreateButton(r_18)
+        upv_48:Append("script loaded! " .. r_16)
+        r_18 = "checkcaller"
+        r_19 = "clonefunction"
+        r_20 = "getfunctionhash"
+        r_21 = "getfunctionhash"
+        r_22 = "hookfunction"
+        r_23 = "hookmetamethod"
+        r_24 = "iscclosure"
+        r_25 = "isexecutorclosure"
+        r_26 = "islclosure"
+        r_27 = "loadstring"
+        r_28 = "newcclosure"
+        r_29 = "restorefunction"
+        r_30 = "debug.getconstant"
+        r_31 = "debug.getconstants"
+        r_32 = "debug.getproto"
+        r_33 = "debug.getprotos"
+        r_34 = "debug.getstack"
+        r_35 = "debug.getupvalue"
+        r_36 = "debug.getupvalues"
+        r_37 = "debug.setconstant"
+        r_38 = "debug.setstack"
+        r_39 = "debug.setupvalue"
+        r_40 = "cleardrawcache"
+        r_41 = "getrenderproperty"
+        r_42 = "isrenderobj"
+        r_43 = "setrenderproperty"
+        r_44 = "base64decode"
+        r_45 = "base64encode"
+        r_46 = "lz4compress"
+        r_47 = "lz4decompress"
+        r_48 = "getgc"
+        r_49 = "getgenv"
+        r_50 = "getreg"
+        r_51 = "getrenv"
+        r_52 = "filtergc"
+        r_53 = "appendfile"
+        r_54 = "delfile"
+        r_55 = "delfolder"
+        r_56 = "getcustomasset"
+        r_57 = "isfile"
+        r_58 = "isfolder"
+        r_59 = "listfiles"
+        r_60 = "loadfile"
+        r_61 = "makefolder"
+        r_62 = "readfile"
+        r_63 = "writefile"
+        r_64 = "cloneref"
+        r_65 = "compareinstances"
+        r_66 = "fireclickdetector"
+        r_67 = "fireproximityprompt"
+        r_68 = "firetouchinterest"
+        r_69 = "getcallbackvalue"
+        r_70 = "gethui"
+        r_71 = "getinstances"
+        r_72 = "getnilinstances"
+        r_73 = "getnamecallmethod"
+        r_74 = "getrawmetatable"
+        r_75 = "isreadonly"
+        r_76 = "setrawmetatable"
+        r_77 = "setreadonly"
+        r_78 = "identifyexecutor"
+        r_79 = "request"
+        r_80 = "gethiddenproperty"
+        r_81 = "getthreadidentity"
+        upv_93 = { r_18, r_19, r_20, r_21, r_22, r_23, r_24, r_25, r_26, r_27, r_28, r_29, r_30, r_31, r_32, r_33, r_34, r_35, r_36, r_37, r_38, r_39, r_40, r_41, r_42, r_43, r_44, r_45, r_46, r_47, r_48, r_49, r_50, r_51, r_52, r_53, r_54, r_55, r_56, r_57, r_58, r_59, r_60, r_61, r_62, r_63, r_64, r_65, r_66, r_67, r_68, r_69, r_70, r_71, r_72, r_73, r_74, r_75, r_76, r_77, r_78, r_79, r_80, "getthreadidentity", "isscriptable", "sethiddenproperty", "setscriptable", "setthreadidentity", "getcallingscript", "getloadedmodules", "getrunningscripts", "getscriptbytecode", "getscriptclosure", "getscriptfromthread", "getscripthash", "getscripts", "getsenv", "firesignal", "getconnections", "replicatesignal" }
+        r_17 = { "loadstring", "firesignal", "fireclickdetector", "fireproximityprompt", "firetouchinterest", "cloneref", "getgenv", "hookmetamethod", "getnamecallmethod", "checkcaller" }
+        upv_94 = r_17
+        task.spawn(function()
+            local H, U, M, W, strFormat_3, k, y, B, Q, V, x, g, a, S, c, R, f
+            local q = { pcall(upv_54, upv_93, upv_94) }
+            local A = q[2]
+            if q[1] then
+                for key, val in pairs(A.functions) do
+                    H = key
+                    strFormat_3 = string.format
+                    k = "[Check sUNC]: %s - '%s'"
+                    y = val
+                    B = string.format
+                    Q = string.format
+                    if val then
+                        y = "\240\159\159\169"
+                    end
+                    V = y or "\240\159\159\165"
+                    y = { tostring(H) }
+                    x = Q(k, V, unpack(y))
+                    upv_48:Append(x)
+                    print(x)
+                end
+                M = string.format("[Check sUNC]: sUNC:%s%%", A.sUNC)
+                upv_48:Append(M)
+                print(M)
+                strFormat_3 = string.format
+                U = string.format("[Check sUNC]: desired sUNC:%s%%", A.desired)
+                upv_48:Append(U)
+                print(U)
+                if A.desired < 100 then
+                    strFormat_3 = string.format
+                    q = string.format("Some functions are not supported by your executor!\nThe code might break!")
+                    upv_48:Append("[Check sUNC]:" .. q)
+                    warn(q)
+                    x = "title"
+                    k = "NOT SUPPORTED!!!"
+                    V = "subtitle"
+                    Q = "icon"
+                    y = upv_39.error
+                    B = "dismissable"
+                    g = "boxes"
+                    c = { title = string.format("sUNC: %s%%", A.sUNC) }
+                    S = "title"
+                    H = upv_50.Popup
+                    f = { c, { [S] = string.format("desired sUNC: %s%%", A.desired) } }
+                    c = "options"
+                    S = { text = "Unload", style = "primary", callback = function()
+                        upv_53()
+                    end }
+                    R = { text = "Continue", style = "danger" }
+                    a = { S, R }
+                    W = { [x] = k, [V] = q, [Q] = y, [B] = false, [g] = f, [c] = a }
+                    H(upv_50, W)
+                end
+            else
+                strFormat_3 = string.format
+                U = "[Check sUNC]: %s"
+                H = { tostring(A) }
+                M = string.format(U, unpack(H))
+                upv_48:Append(M)
+                warn(M)
+            end
+        end)
+        _G.FunNotifyEnabled = true
+        r_20 = r_12.CreateToggle
+        r_21 = { name = "Fun notifications.", description = "Shows/Hide QTEs and similar notifications.", value = true, callback = function(arg1)
+            _G.FunNotifyEnabled = arg1
+        end }
+        r_20(r_12, r_21)
+        _G.DebugModileQTE = true
+        r_20 = r_12.CreateToggle
+        r_21 = { name = "Mobile QTE debug.", description = "Shows/Hide click target.", value = true, callback = function(arg1)
+            _G.DebugModileQTE = arg1
+        end }
+        r_20(r_12, r_21)
+        r_22 = "name"
+        r_23 = "Theme:"
+        r_24 = "multiSelect"
+        r_26 = "options"
+        r_27 = { "default", "cobalt", "ember", "amethyst", "frost", "rose" }
+        r_28 = "value"
+        r_29 = { "default" }
+        r_20 = r_12.CreateDropdown
+        r_21 = { [r_22] = r_23, [r_24] = false, [r_26] = r_27, [r_28] = r_29, flag = "Theme", icon = upv_39.palette, callback = function(arg1)
+            upv_50:ChangeTheme(arg1)
+            local G = { title = "Theme applied.", content = string.format("Now it is: '%s' :3", arg1), duration = 5 }
+            upv_55(G)
+        end }
+        r_20(r_12, r_21)
+        r_23 = { identifyexecutor() }
+        r_22 = r_23[2]
+        r_21 = r_23[1]
+        r_24 = "name"
+        r_25 = "Executor"
+        r_26 = "icon"
+        r_27 = upv_39.stats
+        r_28 = "text"
+        r_20 = r_12.CreateText
+        r_23 = { [r_24] = r_25, [r_26] = r_27, [r_28] = string.format("%s | %s", tostring(r_21), unpack({ tostring(r_22) })) }
+        r_20(r_12, r_23)
+        upv_95 = function()
+            local t = {  }
+            t.PlaceId = game.PlaceId
+            t.JobId = game.JobId
+            t.Players = game:GetService("Players"):GetChildren()
+            return t
+        end
+        r_24 = r_7.CreateText
+        r_25 = { name = "Server info", text = "loading...", icon = upv_39.stats }
+        upv_96 = r_24(r_7, r_25)
+        task.spawn(function()
+            local h, A, G, M, q, H, t, x
+            while true do
+                h = upv_36 and task.wait(5)
+                if not h then
+                    break
+                end
+                h = upv_96 and upv_96.Set
+                if not h then
+                    continue
+                end
+                M = ""
+                A = tostring(upv_95().PlaceId)
+                G = tostring(upv_95().JobId)
+                q = tostring(#upv_95().Players)
+                H = ""
+                t = table.concat
+                x = { "\226\128\162 PlaceId: " .. tostring(A), "\226\128\162 JobId: " .. tostring(G), "\226\128\162 Players: " .. tostring(q) }
+                upv_96:Set(table.concat(x, "\n"))
+            end
+        end)
+        r_24 = r_7.CreateButton
+        r_26 = { name = "Rejoin", description = "After clicking \"Continue,\" you will be teleported to the same server.", icon = upv_39.online, callback = function()
+            local G = "title"
+            local M = "Rejoin?"
+            local U = "content"
+            local q = "After clicking \"Continue,\" you will be teleported to the same server."
+            local h = upv_50.Popup
+            local A = { [G] = M, [U] = q, icon = upv_39.error, options = { { text = "Cancel" }, { text = "Continue", style = "danger", callback = function()
+                local M = { PlaceId = upv_95().PlaceId, JobId = upv_95().JobId, usequeue = true }
+                local U = { pcall(upv_38, M) }
+                if not U[1] then
+                    warn("[Server hop]: " .. tostring(A))
+                    M = { content = "Teleport error!\nCheck console.", icon = upv_39.error, important = true }
+                    upv_55(M)
+                end
+            end } } }
+            h(upv_50, A)
+        end }
+        r_24(r_7, r_26)
+        getgenv().LastJobId = nil
+        r_26 = { name = "Server hop", description = "After clicking \"Continue,\" you will be teleported to another server.", icon = upv_39.online, callback = function()
+            local G = "title"
+            local M = "Hop server?"
+            local U = "content"
+            local q = "After clicking \"Continue,\" you will be teleported to another server."
+            local H = "icon"
+            local W = upv_39.error
+            local x = "options"
+            local V = { text = "Cancel" }
+            local h = upv_50.Popup
+            local A = { [G] = M, [U] = q, [H] = W, [x] = { V, { text = "Continue", style = "danger", callback = function()
+                local M = { pcall(function()
+                    local x, V, k, Q, y
+                    local M = {  }
+                    t = ipairs
+                    for i, val in ipairs(game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/" .. tostring(game.PlaceId) .. "/servers/Public?sortOrder=Asc&limit=100")).data) do
+                        V = val.id ~= upv_95().JobId
+                        k = V
+                        if V then
+                            Q = t
+                            y = val.id ~= getgenv().LastJobId
+                            V = y and val.playing < val.maxPlayers
+                            t = Q
+                            k = V
+                        end
+                        if not k then
+                            continue
+                        end
+                        t = table.insert
+                        table.insert(M, val.id)
+                    end
+                    if #M == 0 then
+                        warn("[ServerHop]: No suitable server found")
+                        return "No suitable server found"
+                    end
+                    U = M[math.random(1, #M)]
+                    getgenv().LastJobId = upv_95().JobId
+                    H = { PlaceId = upv_95().PlaceId, JobId = U, usequeue = true }
+                    upv_38(H)
+                    return
+                end) }
+                if not M[1] then
+                    warn("[Server hop]: " .. tostring(A))
+                    M = { content = "Teleport error!\nCheck console.", icon = upv_39.error, important = true }
+                    upv_55(M)
+                end
+            end } } }
+            h(upv_50, A)
+        end }
+        r_7:CreateButton(r_26)
+        upv_97 = nil
+        r_24 = r_7.CreateInput
+        r_27 = { name = "Current JobId", numeric = false, icon = upv_39.config, value = upv_95().JobId, placeholder = "JobId", callback = function(arg1)
+            upv_97 = arg1
+        end }
+        r_24(r_7, r_27)
+        r_24 = r_7.CreateButton
+        r_27 = { name = "Telepot to current.", description = "After clicking \"Continue,\" you will be teleported to current server.", icon = upv_39.online, callback = function()
+            local A
+            local h = not upv_97
+            if upv_97 then
+                h = upv_97 == ""
+            end
+            if h then
+                A = { content = "First, enter the JobId!", icon = upv_39.error, important = true }
+                upv_55(A)
+            end
+            local G = "title"
+            local M = "Teleport?"
+            local U = "content"
+            local q = "After clicking \"Continue,\" you will be teleported to current server."
+            local H = "icon"
+            h = upv_50.Popup
+            A = { [G] = M, [U] = q, [H] = upv_39.error, options = { { text = "Cancel" }, { text = "Continue", style = "danger", callback = function()
+                local M = { PlaceId = upv_95().PlaceId, JobId = upv_97, usequeue = true }
+                local U = { pcall(upv_38, M) }
+                if not U[1] then
+                    warn("[Server hop]: " .. tostring(A))
+                    M = { content = "Teleport error!\nCheck console.", icon = upv_39.error, important = true }
+                    upv_55(M)
+                end
+            end } } }
+            h(upv_50, A)
+        end }
+        r_24(r_7, r_27)
+        r_27 = { name = "Copy server JobId.", description = "Copies your server's JobId to the clipboard..", icon = upv_39.online, callback = function()
+            local strFormat_3, M
+            local U = { pcall(setclipboard, upv_95().JobId) }
+            if U[1] then
+                U = "content"
+                strFormat_3 = string.format
+                M = { [U] = string.format("JobId copied to clipboard.\n%s", upv_95().JobId), icon = upv_39.kitty, important = true }
+                upv_55(M)
+            end
+        end }
+        r_7:CreateButton(r_27)
+        r_24 = r_5.CreateButton
+        r_27 = { name = "Destroy window.", description = "Unload a rayfield window.", icon = upv_39.cross, callback = function()
+            local G = "title"
+            local M = "Destroy?"
+            local U = "content"
+            local q = "This option close a menu."
+            local H = "options"
+            local h = upv_50.Popup
+            local A = { [G] = M, [U] = q, [H] = { { text = "Cancel" }, { text = "Destroy", style = "danger", callback = function()
+                upv_53()
+            end } } }
+            h(upv_50, A)
+        end }
+        r_24(r_5, r_27)
+        r_24 = r_5.CreateText
+        r_27 = { name = "TOKENS STATUS", text = "no info.", icon = upv_39.config }
+        upv_98 = r_24(r_5, r_27)
+        task.spawn(function()
+            local h, A, G, M, strFormat_3, H, x
+            while true do
+                h = upv_36 and _G.AdonisBypassed
+                if not h then
+                    break
+                end
+                task.wait(5)
+                A = ""
+                G = getgenv().token1
+                M = getgenv().token2
+                if type(G) == "string" then
+                    strFormat_3 = string.format
+                    A = string.format("\240\159\159\169 Token1: \n%s", G)
+                else
+                    strFormat_3 = string.format
+                    A = string.format("\240\159\159\165 Token1:\nPlease swing any weapon.")
+                    H = { content = "Token1 missing!\nPlease swing any weapon.", icon = upv_39.error, duration = 5.5, important = true }
+                    upv_55(H)
+                end
+                if type(M) == "string" then
+                    strFormat_3 = string.format
+                    A = string.format("%s\n\240\159\159\169 Token2:\n%s", A, M)
+                else
+                    strFormat_3 = string.format
+                    A = string.format("%s\n\240\159\159\165 Token2:\n%s", A, "Use a DODGE to get token.")
+                    x = { content = "Token2 missing!\nUse a DODGE to get token.", icon = upv_39.error, duration = 5.5, important = true }
+                    upv_55(x)
+                end
+                upv_98:Set(A)
+            end
+        end)
+        r_24 = r_9.CreateButton
+        r_28 = { name = "Reset character", icon = upv_39.cross, callback = function()
+            local h = localPlayer.Character and localPlayer.Character:FindFirstChild("Humanoid")
+            if h then
+                localPlayer.Character.Humanoid.Health = 0
+            end
+        end }
+        r_24(r_9, r_28)
+        r_28 = { name = "Combat", icon = upv_39.home }
+        r_9:CreateSection(r_28)
+        r_28 = r_9.CreateToggle
+        r_29 = { name = "Infinity stamina", icon = upv_39.inf, value = false, callback = function(arg1)
+            if arg1 then
+                upv_69("Stamina", 100)
+            else
+                upv_68("Stamina")
+            end
+        end }
+        r_28(r_9, r_29)
+        r_29 = { name = "Infinity combat stamina", icon = upv_39.inf, value = false, callback = function(arg1)
+            if arg1 then
+                upv_69("CombatStamina", 100)
+            else
+                upv_68("CombatStamina")
+            end
+        end }
+        r_9:CreateToggle(r_29)
+        r_28 = r_9.CreateToggle
+        r_29 = { name = "Infinity clash strength", icon = upv_39.inf, value = false, callback = function(arg1)
+            if arg1 then
+                upv_69("ClashStrength", 100)
+            else
+                upv_68("ClashStrength")
+            end
+        end }
+        r_28(r_9, r_29)
+        r_28 = r_9.CreateToggle
+        r_29 = { name = "Infinity WinchesterBar", icon = upv_39.inf, value = false, callback = function(arg1)
+            if arg1 then
+                upv_69("WinchesterBar", 100)
+            else
+                upv_68("WinchesterBar")
+            end
+        end }
+        r_28(r_9, r_29)
+        r_28 = r_9.CreateToggle
+        r_29 = { name = "Infinity XSaw", icon = upv_39.inf, value = false, callback = function(arg1)
+            upv_82 = arg1
+        end }
+        r_28(r_9, r_29)
+        r_28 = r_9.CreateSection
+        r_29 = { name = "I LOVE THAT :3", icon = upv_39.home }
+        r_28(r_9, r_29)
+        _G.QTEMINTIME = 100
+        _G.QTEMAXTIME = 200
+        upv_99 = nil
+        r_35 = { 50, 400 }
+        r_29 = r_9.CreateSlider
+        r_31 = { Name = "QTE max time.", Range = r_35, Increment = 10, CurrentValue = _G.QTEMAXTIME, Suffix = "ms", Callback = function(arg1)
+            _G.QTEMAXTIME = arg1
+            if _G.QTEMAXTIME < _G.QTEMINTIME then
+                _G.QTEMINTIME = _G.QTEMAXTIME
+                if upv_99 then
+                    upv_99:Set(_G.QTEMINTIME)
+                end
+            end
+        end }
+        r_29 = r_29(r_9, r_31)
+        upv_100 = r_29
+        r_36 = { 50, 400 }
+        upv_99 = r_9:CreateSlider({ Name = "QTE min time.", Range = r_36, Increment = 10, CurrentValue = _G.QTEMINTIME, Suffix = "ms", Callback = function(arg1)
+            _G.QTEMINTIME = arg1
+            if _G.QTEMINTIME > _G.QTEMAXTIME then
+                _G.QTEMAXTIME = _G.QTEMINTIME
+                if upv_100 then
+                    upv_100:Set(_G.QTEMAXTIME)
+                end
+            end
+        end })
+        r_37 = { 10, 200 }
+        r_32 = r_9.CreateSlider
+        r_33 = { Name = "QTE Press speed.", Range = r_37, Increment = 5, CurrentValue = _G.PRESSSPEED, Suffix = "ms", Callback = function(arg1)
+            _G.PRESSSPEED = arg1 / 1000
+        end }
+        r_32(r_9, r_33)
+        r_32 = r_9.CreateToggle
+        r_33 = { name = "Auto QTE", description = "Executes QTEs for you like a pro.", icon = upv_39.bot, value = false, callback = function(arg1)
+            upv_61 = arg1
+        end }
+        r_32(r_9, r_33)
+        r_39 = { 5, 25 }
+        r_32 = r_9.CreateSlider
+        r_33 = { name = "Dodge distance.", description = "The distance from the CHAIN \226\128\139\226\128\139at which the dodge triggers.", range = r_39, increment = 1, value = 15, suffix = "studs", callback = function(arg1)
+            upv_79 = arg1
+        end }
+        r_32(r_9, r_33)
+        r_32 = r_9.CreateToggle
+        r_33 = { name = "Auto dodge", description = "It dodges for you automatically.", icon = upv_39.bot, value = false, callback = function(arg1)
+            upv_76 = arg1
+        end }
+        r_32(r_9, r_33)
+        r_32 = r_11.CreateSection
+        r_33 = { name = "Visual", icon = upv_39.home }
+        r_32(r_11, r_33)
+        r_32 = r_11.CreateColorPicker
+        r_33 = { name = "Highlight settings.", color = Color3.fromRGB(255, 96, 96), alpha = 0.5, icon = upv_39.palette, callback = function(arg1, arg2)
+            local h, strFormat_3, U
+            local G = arg2
+            local A = arg1
+            if not upv_44 then
+                h = upv_48.Append
+                strFormat_3 = string.format
+                U = { string.format("[Highlight settings]: Highlight is nil.") }
+                h(upv_48, unpack(U))
+            end
+            upv_44.FillColor = A
+            upv_44.FillTransparency = tonumber(unpack({ string.format("%.2f", 1 - G) }))
+            q = { string.format("%.2f", 1 - G) }
+            if tonumber(unpack(q)) >= 0.75 then
+                upv_44.OutlineTransparency = 0
+            else
+                upv_44.OutlineTransparency = 1
+            end
+        end }
+        r_32(r_11, r_33)
+        r_32 = r_11.CreateToggle
+        r_33 = { name = "Highlight Chain", flag = "HighlightChain", value = false, callback = function() end }
+        upv_101 = r_32(r_11, r_33)
+        task.spawn(function()
+            local M, G, A, q, strFormat_3, x, V, W, h
+            while upv_36 do
+                if upv_101.value == true then
+                    M = { pcall(function()
+                        return Workspace.Misc.AI:FindFirstChildWhichIsA("Model")
+                    end) }
+                    G = M[1]
+                    A = M[2]
+                    if not upv_44 then
+                        q = { pcall(upv_49) }
+                        M = q[2]
+                        if q[1] then
+                            upv_44 = M
+                        else
+                            strFormat_3 = string.format
+                            x = "[Failed to load Highlight]: %s"
+                            q = upv_48.Append
+                            V = { tostring(M) }
+                            W = { string.format(x, unpack(V)) }
+                            q(upv_48, unpack(W))
+                        end
+                    end
+                    h = G and A
+                    if h then
+                        upv_44.Adornee = A
+                    else
+                        upv_44.Adornee = nil
+                    end
+                else
+                    upv_44.Adornee = nil
+                end
+                task.wait(0.5)
+            end
+            upv_44.Adornee = nil
+        end)
+        r_32 = r_11.CreateToggle
+        r_34 = { name = "ESP Scrap", flag = "scrapesp", value = false, callback = function() end }
+        upv_102 = r_32(r_11, r_34)
+        upv_103 = nil
+        task.spawn(function()
+            local character, h, G, M, H, U, x
+            while upv_36 do
+                if upv_102.value then
+                    character = localPlayer.Character
+                    h = character and character:FindFirstChild("HumanoidRootPart")
+                    G = h
+                    if h then
+                        M = G.Position
+                        h = not upv_103
+                        if upv_103 then
+                            h = not upv_103.Parent
+                        end
+                        if h then
+                            H = { pcall(function()
+                                return Workspace.Misc.Zones.LootingItems.Scrap
+                            end) }
+                            U = H[2]
+                            if H[1] then
+                                upv_103 = U
+                            end
+                        end
+                        if upv_103 then
+                            for i, val in ipairs(upv_103:GetChildren()) do
+                                if val.Name ~= "ScrapNormal" then
+                                    continue
+                                end
+                                upv_67(val, M)
+                            end
+                        end
+                    end
+                else
+                    upv_64()
+                end
+                task.wait(0.5)
+            end
+            upv_64()
+        end)
+        r_32 = r_11.CreateSection
+        r_36 = { name = "Ambient", icon = upv_39.palette }
+        r_32(r_11, r_36)
+        upv_105 = false
+        upv_104 = {  }
+        r_32 = r_11.CreateSlider
+        r_42 = { 0, 10 }
+        r_38 = { name = "Fullbtight brightness.", range = r_42, increment = 0.5, value = 5, suffix = "", callback = function(arg1)
+            upv_104.Brightness = arg1
+        end }
+        r_32(r_11, r_38)
+        r_38 = { name = "Fullbright", value = false, callback = function(arg1)
+            upv_105 = arg1
+            if arg1 then
+                upv_87(Lighting, upv_104)
+            else
+                upv_85(Lighting)
+                upv_84(Lighting, "Brightness", upv_35)
+            end
+        end }
+        r_11:CreateToggle(r_38)
+        task.spawn(function()
+            while upv_36 do
+                task.wait(0.5)
+            end
+            upv_84(Lighting, "Brightness", upv_35)
+        end)
+        misc = Lighting:FindFirstChild("Misc")
+        upv_107 = localPlayer
+        r_38 = r_11.CreateToggle
+        r_40 = { name = "No fog.", value = false, callback = function(arg1)
+            local G, U
+            local A = arg1
+            if not misc then
+                G = { title = "Fog obj not found.", icon = upv_39.error, important = true }
+                upv_55(G)
+                U = { pcall(function()
+                    return Lighting:FindFirstChild("Misc") or upv_107:FindFirstChild("Misc")
+                end) }
+                G = U[2]
+                if U[1] then
+                    misc = G
+                end
+            end
+            if A then
+                misc.Parent = upv_107
+            else
+                misc.Parent = Lighting
+            end
+        end }
+        r_38(r_11, r_40)
+        task.spawn(function()
+            while upv_36 do
+                task.wait(0.5)
+            end
+            misc.Parent = Lighting
+        end)
+        r_40 = upv_92:CreateToggle({ name = "Use tween", value = false, icon = upv_39.play, callback = function() end })
+        upv_108 = r_40
+        r_48 = { 100, 1500 }
+        upv_109 = upv_92:CreateSlider({ name = "Tween speed (stud per sec)", description = "How fast you moves.", range = r_48, increment = 50, value = 500, suffix = "stud/s", callback = function() end })
+        r_42 = { name = "Safe zone", pos = CFrame.new(77.62, -99, 536.17) }
+        r_43 = { name = "Alt Safe zone", pos = CFrame.new(513.85, -112.26, -94.54) }
+        r_44 = { name = "Shop", pos = CFrame.new(-125.73, -107.41, 249.64) }
+        r_45 = { name = "Workshop", pos = CFrame.new(177.28, -110.25, -42.87) }
+        r_46 = { name = "Warehouse", pos = CFrame.new(317.29, -114.5, -262.73) }
+        r_47 = { name = "Ritual", pos = CFrame.new(-15.19, -107.64, -234.81) }
+        r_48 = { name = "Generators", pos = CFrame.new(-299.93, -107.19, -221.5) }
+        r_49 = { name = "Informant", pos = CFrame.new(284.51, -111.53, 163.85) }
+        r_50 = { name = "Small cabin", pos = CFrame.new(163.1, -106.31, 221.98) }
+        r_41 = { r_42, r_43, r_44, r_45, r_46, r_47, r_48, r_49, r_50, { name = "Storage shed", pos = CFrame.new(-319.33, -106.69, 267.82) }, { name = "Maintenance tunnel", pos = CFrame.new(503.16, -112.87, 27.69) }, { name = "Gates", pos = CFrame.new(43.71, -99.02, 355.48) }, { name = "Radio station", pos = CFrame.new(-372.47, -113.93, 37.94) } }
+        upv_110 = r_41
+        (function()
+            local upv_145, upv_146, q, x, k
+            for i, val in ipairs(upv_110) do
+                upv_145 = val.pos
+                upv_146 = val.name
+                x = upv_92.CreateButton
+                k = { icon = upv_39.move, name = upv_146, callback = function()
+                    local G = { usetween = upv_108.value, speed = upv_109.value, customname = upv_146 }
+                    upv_75(upv_145, G)
+                end }
+                x(upv_92, k)
+            end
+        end)()
+        if not getgenv().SessionFirstTime then
+            getgenv().SessionFirstTime = os.time()
+        end
+        r_43 = r_5.CreateStat
+        r_44 = { name = "Session Time. ^^", description = "Minutes elapsed since first execution.", icon = upv_39.stats, value = 0, suffix = " min", changeMode = "absolute" }
+        r_43 = r_43(r_5, r_44)
+        upv_111 = r_43
+        task.spawn(function()
+            local G, h
+            while upv_36 do
+                G = math.floor((os.time() - getgenv().SessionFirstTime) / 60)
+                h = upv_111 and upv_111.Set
+                if h then
+                    upv_111:Set(G)
+                end
+                task.wait(1)
+            end
+        end)
+        r_45 = { name = "Player stats ", text = "loading...", icon = upv_39.stats }
+        upv_112 = r_5:CreateText(r_45)
+        task.spawn(function()
+            local h, character, G, playerstats, q, t, W, H, x, Q, k, V, a, S, u
+            while true do
+                h = upv_36 and task.wait(5)
+                if not h then
+                    break
+                end
+                if not (upv_112 and upv_112.Set) then
+                    continue
+                end
+                character = localPlayer.Character
+                h = character and character:FindFirstChild("Items")
+                G = h
+                if character then
+                    character:FindFirstChild("Stats")
+                end
+                playerstats = localPlayer:FindFirstChild("PlayerStats")
+                t = ""
+                q = G:GetAttribute("Scrap")
+                H = playerstats:GetAttribute("Points")
+                W = playerstats:GetAttribute("Level")
+                x = playerstats:GetAttribute("XP")
+                Q = playerstats:GetAttribute("RequiredXP")
+                k = playerstats:GetAttribute("DamageDealt")
+                V = playerstats.ServerStats:GetAttribute("Survivals")
+                if k then
+                    k = math.round(k * 100) / 100
+                end
+                a = ""
+                S = table.concat
+                u = { "\226\128\162 Scrap: " .. tostring(q), "\226\128\162 Points: " .. tostring(H), "\226\128\162 Level: " .. tostring(W), "\226\128\162 XP: " .. tostring(x) .. "/" .. tostring(Q), "\226\128\162 Damage Dealt: " .. tostring(k), "\226\128\162 Server survivals: " .. tostring(V) }
+                upv_112:Set(table.concat(u, "\n"))
+            end
+        end)
+        r_47 = { name = "Blueprints", icon = upv_39.blueprint }
+        upv_91:CreateSection(r_47)
+        r_53 = {  }
+        r_55 = {  }
+        r_46 = upv_91:CreateDropdown({ name = "Blueprints", multiSelect = true, options = r_53, value = r_55, icon = upv_39.blueprint, callback = function() end })
+        upv_113 = r_46
+        task.spawn(function()
+            local M, q, x
+            local h = localPlayer:FindFirstChild("PlayerStats")
+            local A = h
+            h = h
+            if A then
+                h = A:FindFirstChild("Blueprints")
+            end
+            local G = h
+            if not h then
+                warn("Blueprints not found. (researchBlueprints)")
+                return
+            end
+            M = {  }
+            for key, v in pairs(G:GetAttributes()) do
+                table.insert(M, key)
+            end
+            upv_113:Refresh(M)
+            return
+        end)
+        r_49 = { name = "Unlock current blueprints.", icon = upv_39.play, callback = function()
+            local q, U, W, H, x, strFormat_3
+            local A = 0
+            local G = upv_113.value
+            local h = G
+            if not G then
+                G = {  }
+                h = G
+            end
+            if type(h) == "table" then
+                for i, val in ipairs(G) do
+                    if type(val) ~= "string" then
+                        continue
+                    end
+                    if not upv_81(val, true) then
+                        continue
+                    end
+                    A = A + 1
+                end
+            end
+            if A > 0 then
+                H = "title"
+                W = "Success!"
+                x = "content"
+                strFormat_3 = string.format
+                q = { [H] = W, [x] = string.format("Successfully unlocked %d blueprint(s)!", A), duration = 3, icon = upv_39.kitty, important = true }
+                upv_55(q)
+            else
+                q = { title = "Error!", content = "No blueprints were selected.", duration = 3, icon = upv_39.error, important = true }
+                upv_55(q)
+            end
+        end }
+        upv_91:CreateButton(r_49)
+        r_48 = upv_91.CreateSection
+        r_49 = { name = "Gui opener", icon = upv_39.blueprint }
+        r_48(upv_91, r_49)
+        r_47 = { "Shop", "Workbench", "Deconstructor" }
+        upv_114 = r_47
+        upv_115 = { pcall(function()
+            return ReplicatedStorage.GameStuff.Remotes.Network
+        end) }[2]
+        task.spawn(function()
+            local upv_147, q, x, k, Q, B, H, W
+            for key, val in pairs(upv_114) do
+                upv_147 = val
+                x = "name"
+                k = string.format
+                Q = "Open %s"
+                B = { tostring(upv_147) }
+                H = upv_91.CreateButton
+                W = { [x] = string.format(Q, unpack(B)), icon = upv_39.misc, callback = function()
+                    local H = { pcall(upv_88, upv_115.OnClientEvent, upv_147) }
+                end }
+                H(upv_91, W)
+            end
+        end)
+        r_52 = upv_91.CreateSection
+        r_53 = { name = "Scrap collection", icon = upv_39.bot }
+        r_52(upv_91, r_53)
+        r_51 = { AlwaysShow = Enum.ProximityPromptExclusivity.AlwaysShow, OneGlobally = Enum.ProximityPromptExclusivity.OneGlobally, OnePerButton = Enum.ProximityPromptExclusivity.OnePerButton }
+        upv_116 = r_51
+        r_55 = "name"
+        r_53 = upv_91.CreateDropdown
+        r_56 = "Exclusivity "
+        r_57 = "multiSelect"
+        r_59 = "options"
+        r_60 = { "AlwaysShow", "OneGlobally", "OnePerButton" }
+        r_54 = { [r_55] = r_56, [r_57] = false, [r_59] = r_60, value = "OneGlobally", placeholder = "nothing", callback = function(arg1)
+            _G.ProximityPromptExclusivity = upv_116[arg1]
+        end }
+        r_53(upv_91, r_54)
+        r_58 = { 4.5, 7 }
+        r_53 = upv_91.CreateSlider
+        r_54 = { name = "Collect distance", range = r_58, increment = 0.5, value = 4.5, icon = upv_39.config, suffix = "studs", callback = function(arg1)
+            _G.ProximityMaxActivationDistance = arg1
+        end }
+        r_53(upv_91, r_54)
+        r_53 = upv_91.CreateToggle
+        r_54 = { name = "Auto collect near scrap", icon = upv_39.bot, value = false, callback = function(arg1)
+            _G.AutoScrapCollect = arg1
+        end }
+        r_53(upv_91, r_54)
+        r_53 = upv_91.CreateSection
+        r_54 = { name = "Crucifix abuse (PATCHED!!!)", icon = upv_39.inf }
+        r_53(upv_91, r_54)
+        r_58 = { 0.1, 5 }
+        r_53 = upv_91.CreateSlider
+        r_54 = { name = "Abuse delay", range = r_58, increment = 0.1, value = 0.5, icon = upv_39.config, suffix = "sec", callback = function(arg1)
+            _G.CrucifixAbuseDelay = arg1
+        end }
+        r_53 = r_53(upv_91, r_54)
+        r_53:Lock("Patched")
+        r_55 = { name = "Crucifix abuse", icon = upv_39.inf, value = false, callback = function()
+            _G.CrucifixAbuse = false
+        end }
+        upv_91:CreateToggle(r_55):Lock("Patched")
+        r_55 = upv_91.CreateSection
+        r_56 = { name = "Give item", icon = upv_39.inf }
+        r_55(upv_91, r_56)
+        upv_117 = nil
+        r_56 = upv_91.CreateDropdown
+        r_63 = {  }
+        r_56 = r_56(upv_91, { name = "Items", multiSelect = false, options = r_63, placeholder = "None", value = nil, icon = upv_39.config, callback = function(arg1)
+            upv_117 = upv_89.items[arg1]
+        end })
+        upv_118 = r_56
+        task.spawn(function()
+            local A = {  }
+            for key in pairs(upv_89.items) do
+                table.insert(A, key)
+            end
+            upv_118:Refresh(A)
+        end)
+        r_57 = upv_91.CreateButton
+        r_58 = { name = "Give current", icon = upv_39.cross, callback = function()
+            if upv_117 then
+                pcall(upv_89.give, upv_117)
+            end
+        end }
+        r_57(upv_91, r_58)
+        r_57 = upv_90.CreateButton
+        r_58 = { name = "Load last version.", description = "This button closes a window and launch lastest version.", icon = upv_39.online, callback = function()
+            local G = "title"
+            local M = "Destroy?"
+            local U = "content"
+            local q = "This option close a menu."
+            local H = "icon"
+            local W = upv_39.cross
+            local x = "options"
+            local V = { text = "Cancel" }
+            local h = upv_50.Popup
+            local A = { [G] = M, [U] = q, [H] = W, [x] = { V, { text = "Reload", style = "danger", callback = function()
+                upv_80()
+            end } } }
+            h(upv_50, A)
+        end }
+        r_57(upv_90, r_58)
+        upv_119 = function()
+            local upv_148, upv_149, H, U, W, x, y, V, B
+            local M = { pcall(function()
+                local G = "https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb="
+                local H = { math.random(1, 100000) }
+                return game:HttpGet(G .. tostring(unpack(H)))
+            end) }
+            local A = M[2]
+            if not M[1] or not A then
+                return
+            end
+            M = A:gsub("%s+$", "")
+            H = { pcall(function()
+                local G = "https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/changelog.txt?cb="
+                local H = { math.random(1, 100000) }
+                return game:HttpGet(G .. tostring(unpack(H)))
+            end) }
+            U = H[2]
+            if not H[1] or not U then
+                return
+            end
+            W = "name"
+            h = upv_90.CreateText
+            H = { [W] = string.format("Current version: %s", M), icon = upv_39.news }
+            h(upv_90, H)
+            upv_149 = nil
+            upv_148 = {  }
+            x = function()
+                local h, A, G
+                if not upv_149 then
+                    return
+                end
+                A = "\226\128\162 " .. table.concat(upv_148, "\n\226\128\162 ")
+                h = upv_90.CreateText
+                G = { name = upv_149, text = A, icon = upv_39.news }
+                h(upv_90, G)
+                upv_148 = {  }
+                return
+            end
+            for V in string.gmatch(U, "[^\r\n]+") do
+                B = V:gsub("^%s+", ""):gsub("%s+$", "")
+                y = B
+                if B:match("^%[V .-%]$") then
+                    x()
+                    upv_149 = y
+                    continue
+                end
+                if y == "" then
+                    continue
+                end
+                table.insert(upv_148, y)
+            end
+            x()
+            return
+        end
+        task.spawn(function()
+            upv_119()
+        end)
+        upv_120 = ""
+        upv_121 = function(arg1)
+            local V
+            local upv_150 = {  }
+            local upv_151 = nil
+            local upv_152 = {  }
+            local function q()
+                local G
+                if not upv_151 then
+                    return
+                end
+                G = { title = upv_151, description = "\226\128\162 " .. table.concat(upv_152, "\n\226\128\162 ") }
+                table.insert(upv_150, G)
+                upv_152 = {  }
+                return
+            end
+            for W in string.gmatch(arg1, "[^\r\n]+") do
+                V = W:gsub("^%s+", ""):gsub("%s+$", "")
+                k = V
+                if V:match("^%[V .-%]$") then
+                    q()
+                    upv_151 = k
+                    continue
+                end
+                if k == "" then
+                    continue
+                end
+                table.insert(upv_152, k)
+            end
+            q()
+            return upv_150
+        end
+        task.spawn(function()
+            local upv_153, h, A, G, M, t, H, U, q, W, x, k, V, Q, y, B, s, g, f, c, S, u, r, R
+            while true do
+                h = upv_36 and task.wait(60)
+                if h then
+                    if not upv_36 then
+                        break
+                    end
+                    A = "Searching for updates..."
+                    G = function()
+                        local G = "https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/version.txt?cb="
+                        local H = { math.random(1, 100000) }
+                        return game:HttpGet(G .. tostring(unpack(H)))
+                    end
+                    upv_55(A)
+                    M = { pcall(G) }
+                    A = M[2]
+                    G = M[1]
+                    h = G and A
+                    if h then
+                        t = string.gsub
+                        upv_153 = string.gsub(A, "%s+$", "")
+                        if upv_153 ~= upv_25 then
+                            H = { pcall(function()
+                                local G = "https://raw.githubusercontent.com/kissneko/CHAIN-by-neko/refs/heads/main/changelog.txt?cb="
+                                local H = { math.random(1, 100000) }
+                                return game:HttpGet(G .. tostring(unpack(H)))
+                            end) }
+                            U = H[2]
+                            q = H[1]
+                            h = q and U
+                            if h then
+                                H = upv_121(U)
+                            else
+                                W = { title = "Error", description = "Error loading changes.", icon = upv_39.error }
+                                t = { W }
+                                H = t
+                            end
+                            x = upv_52.Set
+                            k = { text = "X-x \226\128\162 Outdated.", icon = upv_39.error, color = Color3.fromRGB(163, 0, 0) }
+                            x(upv_52, k)
+                            k = { title = "Outdated!", content = string.format("A new version %s is available.", upv_153), duration = 10, icon = upv_39.error, important = true }
+                            upv_55(k)
+                            if upv_120 == upv_153 then
+                                continue
+                            end
+                            V = "title"
+                            Q = "What's new? OwO"
+                            y = "subtitle"
+                            s = string.format("Version: %s", upv_153)
+                            B = "boxes"
+                            g = "icon"
+                            f = upv_39.news
+                            c = "dismissable"
+                            S = "options"
+                            u = { text = "Ignore :<", style = "neutral", callback = function()
+                                upv_120 = upv_153
+                            end }
+                            x = upv_50.Popup
+                            r = { text = "Go it! ^^", style = "primary", callback = function()
+                                upv_80()
+                            end }
+                            R = { u, r }
+                            k = { [V] = Q, [y] = s, [B] = H, [g] = f, [c] = false, [S] = R }
+                            x(upv_50, k)
+                            continue
+                        end
+                        q = upv_52.Set
+                        H = { text = ":3 \226\128\162 Live.", icon = upv_39.kitty, color = Color3.fromRGB(108, 196, 255) }
+                        q(upv_52, H)
+                        continue
+                    end
+                    U = upv_52.Set
+                    q = { text = "o_0 \226\128\162 Offline.", icon = upv_39.error, color = Color3.fromRGB(168, 151, 0) }
+                    U(upv_52, q)
+                    continue
+                end
+                return
+            end
+        end)
+        return
+    end
+else
+    print("Place not supported!")
+    bT = "SendNotification"
+    ET = YT.SetCore
+    AT = { Title = "[ERROR]", Text = "Place not supported!", Duration = 5, Button1 = "OK" }
+    ET(YT, bT, AT)
+    AT = { PlaceId = 13977939077, usequeue = true }
+    upv_38(AT)
+    return
+end
