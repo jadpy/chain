@@ -1,0 +1,654 @@
+local upv_40, T4, i4
+T = Vector3.new(-369, -103, -191)
+i = Vector3.new(137, -114, -112)
+local upv_24 = { T, i, Vector3.new(218, -117, -292), Vector3.new(337, -112, -328), Vector3.new(17, -107, -303), Vector3.new(-218, -116, 3) }
+local upv_25 = 1
+local loadedModule = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+w = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local localPlayer = w.LocalPlayer
+local gamesections = workspace:WaitForChild("GameStuff"):WaitForChild("GameSections")
+local upv_30 = { ChainESP = false, PlayerESP = false, ScrapESP = false, LocationESP = false, InfStamina = false, NegateBlood = false, Fullbright = false, BigPrompt = false, AutoPickupScrap = false, ChainAlert = false, ScrapAutofarm = false, Gassy = false, AutoQTE = false, AutoFix = false }
+local upv_32 = {  }
+local upv_33 = {  }
+local upv_34 = {  }
+local upv_31 = {  }
+local activeTask = nil
+local function upv_38()
+    return localPlayer.Character
+end
+local function o(arg1)
+    local b = upv_40()
+    if not b then
+        return math.huge
+    end
+    return (b.Position - arg1).Magnitude
+end
+local function x(arg1)
+    local parent = Instance.new("BillboardGui")
+    parent.Name = "ESP"
+    parent.AlwaysOnTop = true
+    parent.LightInfluence = 0
+    parent.MaxDistance = 5000
+    parent.Size = UDim2.fromOffset(200, 50)
+    parent.StudsOffset = Vector3.new(0, 5, 0)
+    parent.Adornee = arg1
+    parent.Parent = arg1
+    local parent_2 = Instance.new("TextLabel")
+    parent_2.BackgroundTransparency = 1
+    parent_2.Size = UDim2.fromScale(1, 1)
+    parent_2.Font = Enum.Font.GothamBold
+    parent_2.TextScaled = true
+    parent_2.TextStrokeTransparency = 0
+    parent_2.Parent = parent
+    local uIStroke = Instance.new("UIStroke")
+    uIStroke.Thickness = 1.5
+    uIStroke.Parent = parent_2
+    local highlight = Instance.new("Highlight")
+    highlight.FillTransparency = 0.75
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+    highlight.Parent = arg1
+    return parent, parent_2, highlight
+end
+local function F()
+    local S = upv_38()
+    if not S then
+        return nil
+    end
+    return S:FindFirstChild("HumanoidRootPart")
+end
+local function W4(arg1)
+    if upv_30.BigPrompt then
+        arg1.MaxActivationDistance = 100
+        arg1.RequiresLineOfSight = false
+        arg1.HoldDuration = 0
+    end
+end
+local function setPerformanceMode()
+    if next(upv_31) == nil then
+        return
+    end
+    Lighting.Brightness = upv_31.Brightness
+    Lighting.ClockTime = upv_31.ClockTime
+    Lighting.FogEnd = upv_31.FogEnd
+    Lighting.GlobalShadows = upv_31.GlobalShadows
+    Lighting.OutdoorAmbient = upv_31.OutdoorAmbient
+end
+local function H(arg1)
+    return math.clamp(1 / (arg1 / 70), 0.45, 1.8)
+end
+local function Z(arg1)
+    if not arg1 then
+        return nil
+    elseif arg1:IsA("BasePart") then
+        return arg1
+    else
+        if arg1:IsA("Model") then
+            if arg1.PrimaryPart and arg1.PrimaryPart.Transparency < 1 then
+                return arg1.PrimaryPart
+            end
+            for i, val in ipairs(arg1:GetDescendants()) do
+                if val:IsA("BasePart") and val.Transparency < 1 then
+                    return val
+                end
+            end
+        end
+        return nil
+    end
+end
+local function setPerformanceMode_2()
+    if next(upv_31) == nil then
+        upv_31.Brightness = Lighting.Brightness
+        upv_31.ClockTime = Lighting.ClockTime
+        upv_31.FogEnd = Lighting.FogEnd
+        upv_31.GlobalShadows = Lighting.GlobalShadows
+        upv_31.OutdoorAmbient = Lighting.OutdoorAmbient
+    end
+    Lighting.Brightness = 3
+    Lighting.ClockTime = 14
+    Lighting.FogEnd = 100000
+    Lighting.GlobalShadows = false
+    Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+end
+local function upv_45(arg1)
+    local b = upv_32[arg1]
+    if b then
+        if b.billboard then
+            b.billboard:Destroy()
+        end
+        if b.highlight then
+            b.highlight:Destroy()
+        end
+        upv_32[arg1] = nil
+    end
+end
+local function upv_46(arg1, arg2, arg3, arg4)
+    if upv_32[arg1] then
+        return
+    end
+    local j = Z(arg1)
+    if not j then
+        return
+    end
+    local w_1, w_2, w_3 = x(j)
+    w_2.TextColor3 = arg3
+    w_3.FillColor = arg3
+    w_3.OutlineColor = arg3
+    if arg1:IsA("Model") then
+        w_3.Adornee = arg1
+    else
+        w_3.Adornee = j
+    end
+    upv_32[arg1] = { root = j, billboard = w_1, label = w_2, highlight = w_3, name = arg2, type = arg4 }
+end
+local function z4()
+    local S = workspace:FindFirstChild("Misc") and (workspace.Misc:FindFirstChild("AI") and workspace.Misc.AI:FindFirstChild("CHAIN"))
+    if S and not upv_32[S] then
+        upv_46(S, "CHAIN", Color3.fromRGB(255, 50, 50), "Chain")
+    end
+end
+local function y4()
+    for i, val in ipairs(gamesections:GetChildren()) do
+        if ({ Cabin1 = true, Cabin2 = true, POWERSTATION = true, SHOP = true, Warehouse = true, Workshop = true })[val.Name] then
+            upv_46(val, val.Name, Color3.fromRGB(255, 170, 0), "Location")
+        end
+    end
+end
+local function X4()
+    local S = F()
+    if not S then
+        return
+    end
+    for idx, val in ipairs(upv_34) do
+        if val and (val.Parent and (val.Parent.Parent and val.Enabled)) then
+            local i = Z(val.Parent)
+            if i then
+                if (S.Position - i.Position).Magnitude <= 12 then
+                    task.spawn(function()
+                        pcall(function()
+                            val:InputHoldBegin()
+                            if val.HoldDuration > 0 then
+                                task.wait(val.HoldDuration)
+                            end
+                            val:InputHoldEnd()
+                        end)
+                    end)
+                end
+            end
+        end
+    end
+end
+local function e4(arg1)
+    if arg1.Name ~= "GearMain" then
+        return
+    end
+    local parent = arg1.Parent
+    if not parent then
+        return
+    end
+    local D = Z(parent)
+    if not D then
+        return
+    elseif D.Transparency >= 1 then
+        return
+    else
+        upv_46(parent, "SCRAP", Color3.fromRGB(255, 255, 255), "Scrap")
+        return
+    end
+end
+local function S4()
+    for key, val in pairs(upv_32) do
+        if not key or (not key.Parent or not val.root) then
+            upv_45(key)
+        else
+            local T = false
+            if val.root:IsA("BasePart") and val.root.Transparency >= 1 then
+                T = true
+            end
+            local i = o(val.root.Position)
+            local w = H(i)
+            val.billboard.Size = UDim2.fromOffset(200 * w, 50 * w)
+            val.label.Text = val.name .. " [" .. math.floor(i) .. " studs]"
+            local L = false
+            if not T then
+                if val.type == "Chain" then
+                    L = upv_30.ChainESP
+                elseif val.type == "Player" then
+                    L = upv_30.PlayerESP
+                elseif val.type == "Scrap" then
+                    L = upv_30.ScrapESP
+                elseif val.type == "Location" then
+                    L = upv_30.LocationESP
+                end
+            end
+            val.billboard.Enabled = L
+            val.highlight.Enabled = L
+        end
+    end
+end
+local function upv_51(arg1)
+    if not arg1:IsA("ProximityPrompt") then
+        return
+    end
+    table.insert(upv_33, arg1)
+    if arg1.Parent and (arg1.Parent.Parent and arg1.Parent.Parent.Name == "ScrapNormal") then
+        table.insert(upv_34, arg1)
+    end
+    W4(arg1)
+end
+local function E4(arg1)
+    local upv_66 = arg1
+    if upv_66 == localPlayer then
+        return
+    end
+    local function b(arg1)
+        task.wait(1)
+        if Z(arg1) then
+            upv_46(arg1, upv_66.Name, Color3.fromRGB(85, 255, 127), "Player")
+        end
+    end
+    upv_66.CharacterAdded:Connect(b)
+    if upv_66.Character then
+        b(upv_66.Character)
+    end
+end
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local localPlayer_2 = Players.LocalPlayer
+local currentcamera = workspace.CurrentCamera
+local function tableContains(arg1, arg2)
+    for idx, val in ipairs(workspace:GetDescendants()) do
+        if val:IsA("Humanoid") then
+            local w = val.Parent
+            local L = w and w:FindFirstChild("HumanoidRootPart")
+            if L and w ~= localPlayer_2.Character then
+                if (L.Position - arg1).Magnitude <= arg2 then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+local function tableContains_2(arg1, arg2)
+    for idx, val in ipairs(Players:GetPlayers()) do
+        if val ~= localPlayer_2 then
+            local w = val.Character
+            local L = w and w:FindFirstChild("HumanoidRootPart")
+            if L and (L.Position - arg1).Magnitude <= arg2 then
+                return true
+            end
+        end
+    end
+    return false
+end
+local upv_57 = {  }
+local function upv_58(targetPos, targetPos_2, arg3)
+    local j = (targetPos.Position - targetPos_2.Position).Magnitude / arg3
+    local cframe = targetPos.CFrame
+    local i = 0
+    while i < j do
+        if not upv_30.ScrapAutofarm then
+            return false
+        end
+        i = i + RunService.Heartbeat:Wait()
+        targetPos.CFrame = cframe:Lerp(targetPos_2, math.clamp(i / j, 0, 1))
+    end
+    targetPos.CFrame = targetPos_2
+    return true
+end
+local function upv_61()
+    local S = F()
+    if not S then
+        return nil
+    end
+    local b = nil
+    local mathHuge = math.huge
+    for i, val in ipairs(workspace:GetDescendants()) do
+        if val:IsA("BasePart") and val.Name == "GearMain" then
+            local W = upv_57[val]
+            if (not W or os.clock() - W > 15) and not tableContains(val.Position, 100) then
+                local r = (val.Position - S.Position).Magnitude
+                if r < mathHuge then
+                    b = val
+                    mathHuge = r
+                end
+            end
+        end
+    end
+    return b
+end
+local function upv_63()
+    return task.spawn(function()
+        local b, D
+        while upv_30.ScrapAutofarm do
+            local S = F()
+            if not S then
+                task.wait(1)
+            else
+                S.Anchored = true
+                b = upv_61()
+                local N = false
+                if b then
+                    D = b.Position
+                    N = true
+                else
+                    D = upv_24[upv_25]
+                    if tableContains_2(D, 100) then
+                        if upv_25 < #upv_24 then
+                            upv_25 = upv_25 + 1
+                            continue
+                        end
+                        upv_25 = 1
+                        continue
+                    end
+                end
+                local j = D - Vector3.new(0, 24, 0)
+                upv_58(S, CFrame.new(S.Position - Vector3.new(0, 24, 0)), 45)
+                upv_58(S, CFrame.new(j), 45)
+                if N and (not b or not b.Parent) then
+                    S.Anchored = false
+                else
+                    upv_58(S, CFrame.new(D), 35)
+                    S.Anchored = false
+                    if N and (b and b.Parent) then
+                        do
+                            (function(targetPos)
+                            currentcamera.CameraType = Enum.CameraType.Scriptable
+                            currentcamera.CFrame = CFrame.lookAt(currentcamera.CFrame.Position, targetPos.Position)
+                            task.wait(1)
+                            currentcamera.CameraType = Enum.CameraType.Custom
+                        end)(b)
+                        end
+                        upv_57[b] = os.clock()
+                        task.wait(1)
+                    end
+                    if not N then
+                        if upv_25 < #upv_24 then
+                            upv_25 = upv_25 + 1
+                        else
+                            upv_25 = 1
+                        end
+                    end
+                    task.wait(0.2)
+                end
+            end
+        end
+        b = F()
+        if b then
+            b.Anchored = false
+        end
+        currentcamera.CameraType = Enum.CameraType.Custom
+    end)
+end
+workspace.DescendantAdded:Connect(function(arg1)
+    e4(arg1)
+    upv_51(arg1)
+end)
+workspace.DescendantRemoving:Connect(upv_45)
+for i, val in ipairs(workspace:GetDescendants()) do
+    e4(val)
+    upv_51(val)
+end
+for i, val in ipairs(Players:GetPlayers()) do
+    E4(val)
+end
+Players.PlayerAdded:Connect(E4)
+y4()
+task.spawn(function()
+    while task.wait(1) do
+        z4()
+    end
+end)
+task.spawn(function()
+    while task.wait(0.1) do
+        S4()
+    end
+end)
+task.spawn(function()
+    while task.wait(0.15) do
+        if upv_30.InfStamina then
+            local S = upv_38()
+            if S and S:FindFirstChild("Stats") then
+                local b = S.Stats:FindFirstChild("Stamina")
+                if b then
+                    b.Value = 100
+                end
+            end
+        end
+    end
+end)
+task.spawn(function()
+    while task.wait(0.15) do
+        if upv_30.NegateBlood then
+            local S = upv_38()
+            if S then
+                local W = S:FindFirstChildOfClass("Humanoid")
+                if W then
+                    W.Health = W.MaxHealth
+                end
+            end
+        end
+    end
+end)
+task.spawn(function()
+    while task.wait(1) do
+        if upv_30.Fullbright then
+            setPerformanceMode_2()
+        end
+    end
+end)
+task.spawn(function()
+    while task.wait(0.1) do
+        if upv_30.AutoPickupScrap then
+            X4()
+        end
+    end
+end)
+RunService.Heartbeat:Connect(function()
+    local S, b
+    if upv_30.Gassy then
+        S = upv_38()
+        if S then
+            local a = S:FindFirstChild("Items") and S.Items:FindFirstChild("XSaw")
+            b = a
+            if a then
+                b:SetAttribute("Gas", 1000000000000)
+            end
+        end
+    end
+    if upv_30.AutoQTE then
+        S = upv_38()
+        if S then
+            b = S:FindFirstChild("Stats")
+            if b then
+                if b:FindFirstChild("ClashStrength") then
+                    b.ClashStrength.Value = 100
+                end
+            end
+        end
+    end
+end)
+task.spawn(function()
+    local S = false
+    while task.wait(0.3) do
+        if upv_30.AutoFix and not S then
+            local b = upv_38()
+            if b then
+                local W = b:FindFirstChild("HumanoidRootPart")
+                if W then
+                    local a = workspace.GameStuff.GameSections:FindFirstChild("POWERSTATION")
+                    if a then
+                        local j = a:FindFirstChild("Hitbox")
+                        local T = a:FindFirstChild("AlertUI") and (a.AlertUI:FindFirstChild("GUI") and a.AlertUI.GUI)
+                        if j and T then
+                            local upv_67 = j:FindFirstChildOfClass("ProximityPrompt")
+                            if upv_67 and not T.Enabled then
+                                W.CFrame = CFrame.new(-206, -111, -127)
+                                task.wait(0.05)
+                                pcall(function()
+                                    upv_67:InputHoldBegin()
+                                    if upv_67.HoldDuration > 0 then
+                                        task.wait(upv_67.HoldDuration)
+                                    end
+                                    upv_67:InputHoldEnd()
+                                end)
+                                task.wait(0.05)
+                                S = false
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
+task.spawn(function()
+    local upv_68 = false
+    while task.wait(0.25) do
+        if upv_30.ChainAlert and not upv_68 then
+            local b = upv_38()
+            local D = workspace:FindFirstChild("Misc") and (workspace.Misc:FindFirstChild("AI") and workspace.Misc.AI:FindFirstChild("CHAIN"))
+            if b and D then
+                local T = (b:GetPivot().Position - D:GetPivot().Position).Magnitude
+                if T <= 100 then
+                    upv_68 = true
+                    local i
+                    loadedModule:Notify({ Title = "CHAIN ALERT", Content = "CHAIN is " .. math.floor(T) .. " studs away", Duration = 7, Image = "rewind" })
+                    i = Instance.new("Sound")
+                    i.SoundId = "rbxassetid://138056837427815"
+                    i.Volume = 2
+                    i.Parent = workspace
+                    i:Play()
+                    game.Debris:AddItem(i, 5)
+                    task.delay(8, function()
+                        upv_68 = false
+                    end)
+                end
+            end
+        end
+    end
+end)
+local Window = loadedModule:CreateWindow({ Name = "CHAIN HUB", LoadingTitle = "CHAIN HUB", LoadingSubtitle = "shain cex update when?", ConfigurationSaving = { Enabled = false } })
+local U4 = Window:CreateTab("ESP", "rewind")
+local K4 = Window:CreateTab("PLAYER", "rewind")
+i4 = Window:CreateTab("FARM", "rewind")
+T4 = Window:CreateTab("CHAIN", "rewind")
+local m4 = Window:CreateTab("LOCATIONS", "rewind")
+U4:CreateToggle({ Name = "CHAIN ESP", CurrentValue = false, Callback = function(arg1)
+    upv_30.ChainESP = arg1
+end })
+U4:CreateToggle({ Name = "PLAYER ESP", CurrentValue = false, Callback = function(arg1)
+    upv_30.PlayerESP = arg1
+end })
+U4:CreateToggle({ Name = "SCRAP ESP", CurrentValue = false, Callback = function(arg1)
+    upv_30.ScrapESP = arg1
+end })
+U4:CreateToggle({ Name = "LOCATION ESP", CurrentValue = false, Callback = function(arg1)
+    upv_30.LocationESP = arg1
+end })
+K4:CreateToggle({ Name = "INF STAMINA", CurrentValue = false, Callback = function(arg1)
+    upv_30.InfStamina = arg1
+end })
+K4:CreateToggle({ Name = "GET GASSY (INF GAS)", CurrentValue = false, Callback = function(arg1)
+    upv_30.Gassy = arg1
+end })
+K4:CreateToggle({ Name = "AUTO QTE ( EXPERIMENTAL )", CurrentValue = false, Callback = function(arg1)
+    upv_30.AutoQTE = arg1
+end })
+K4:CreateToggle({ Name = "AUTO FIX POWER (NEED TO BE AT POWER STATION)", CurrentValue = false, Callback = function(arg1)
+    upv_30.AutoFix = arg1
+end })
+K4:CreateToggle({ Name = "NEGATE BLOOD", CurrentValue = false, Callback = function(arg1)
+    upv_30.NegateBlood = arg1
+end })
+K4:CreateToggle({ Name = "FULLBRIGHT", CurrentValue = false, Callback = function(arg1)
+    upv_30.Fullbright = arg1
+    if not arg1 then
+        setPerformanceMode()
+    end
+end })
+K4:CreateToggle({ Name = "BIG PROMPTS", CurrentValue = false, Callback = function(arg1)
+    upv_30.BigPrompt = arg1
+    for i, val in ipairs(upv_33) do
+        W4(val)
+    end
+end })
+K4:CreateToggle({ Name = "AUTO PICKUP SCRAP", CurrentValue = false, Callback = function(arg1)
+    upv_30.AutoPickupScrap = arg1
+end })
+i4:CreateToggle({ Name = "SCRAP AUTOFARM", CurrentValue = false, Callback = function(arg1)
+    upv_30.ScrapAutofarm = arg1
+    if arg1 then
+        if activeTask then
+            task.cancel(activeTask)
+        end
+        activeTask = upv_63()
+    elseif activeTask then
+        task.cancel(activeTask)
+        activeTask = nil
+    end
+end })
+T4:CreateToggle({ Name = "CHAIN ALERT", CurrentValue = false, Callback = function(arg1)
+    upv_30.ChainAlert = arg1
+end })
+K4:CreateButton({ Name = "Remove Barriers", Callback = function()
+    local barriers = game.Workspace:FindFirstChild("Misc"):FindFirstChild("Barriers")
+    if barriers then
+        barriers:Destroy()
+    end
+end })
+m4:CreateButton({ Name = "WareHouse", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(317, -113, -269)
+    end
+end })
+m4:CreateButton({ Name = "Workshop", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(163, -104, -39)
+    end
+end })
+m4:CreateButton({ Name = "Cabin 1", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(171, -94, 232)
+    end
+end })
+m4:CreateButton({ Name = "Shop", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(-111, -86, 216)
+    end
+end })
+m4:CreateButton({ Name = "Cabin 2", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(-349, -89, 283)
+    end
+end })
+m4:CreateButton({ Name = "Radio Station", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(-413, -113, 44)
+    end
+end })
+m4:CreateButton({ Name = "Powerstation", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(-209, -111, -108)
+    end
+end })
+m4:CreateButton({ Name = "Ritual", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(-69, -103, -180)
+    end
+end })
+m4:CreateButton({ Name = "Safe-spot", Callback = function()
+    local S = F()
+    if S then
+        S.CFrame = CFrame.new(195, -119, -44)
+    end
+end })
